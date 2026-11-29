@@ -4205,7 +4205,7 @@ document.addEventListener("keydown",ev=>{ const bg=document.getElementById("evBg
   ajustarFijo(); abrir(false); marcarRail("viewDash");
 })();
 /* ---- Novedades: una vez por usuario y versión (se guarda en su cuenta, no en el navegador) ---- */
-const NOVEDADES_VER="2026-11-29";
+const NOVEDADES_VER="2026-11-29b";
 function abrirNovedades(){ const bg=document.getElementById("novBg"); bg.classList.add("open"); bg.scrollTop=0; setTimeout(()=>{ document.getElementById("novOk").focus({preventScroll:true}); bg.scrollTop=0; },40); }
 function cerrarNovedades(){
   document.getElementById("novBg").classList.remove("open");
