@@ -628,6 +628,16 @@
   .sync[data-estado=pendiente]::before,.sync[data-estado=guardando]::before{content:"● ";color:#ffd27a}
   .sync[data-estado=error],.sync[data-estado=conflicto]{background:#fbeae8;color:var(--no);font-weight:600}
   @media print{.sesion{display:none!important}}
+  .pasos-mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:14px 0 6px}
+  .pm{display:flex;gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;cursor:pointer;font:inherit;font-size:11px;line-height:1.2;color:var(--ink);transition:transform .15s,box-shadow .15s}
+  .pm:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+  .pm b{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:#eef2f6;color:#5a6a7a}
+  .pm span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .pm.cumple b{background:var(--ok);color:#fff}.pm.no b{background:var(--no);color:#fff}.pm.mejora b{background:var(--mej);color:#fff}.pm.na b{background:var(--na);color:#fff}
+  .pm.no{border-color:#e7b3ad}.pm.mejora{border-color:#ecd3a8}
+  .solo-pesv{display:none!important}
+  .modo-pesv .solo-pesv{display:grid!important}
+  .modo-pesv .solo-sst{display:none!important}
 </style>
 </head>
 <body class="bloqueado">
@@ -635,7 +645,7 @@
 <div id="acceso" data-modo="cargando" role="main">
   <div class="acc-card">
     <img class="acc-logo" id="accLogo" alt="">
-    <h1>Auditor SG-SST</h1>
+    <h1 class="tx-app">Auditor SG-SST</h1>
     <p class="acc-sub" id="accSub"></p>
     <form id="accForm" novalidate>
       <div class="acc-f m-login m-olvido">
@@ -664,7 +674,7 @@
   <div class="wrap">
     <a class="logo" href="./" title="Volver a Auditorías"><img src="data:image/jpeg;base64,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" alt="Saber Laboral"></a>
     <div>
-      <h1>Auditor SG-SST</h1>
+      <h1 class="tx-app">Auditor SG-SST</h1>
     </div>
     <div class="top-spacer"></div>
     <div class="top-actions" id="topActions">
@@ -877,7 +887,7 @@
       <div class="field"><label>N° de trabajadores</label><input id="fTrab" type="number" min="1" placeholder="Ej. 35"></div>
     </div>
     <div class="grid2">
-      <div class="field">
+      <div class="field solo-sst">
         <label>Clase de riesgo</label>
         <select id="fRiesgo">
           <option value="I">I</option><option value="II">II</option>
@@ -885,13 +895,17 @@
         </select>
       </div>
       <div class="field">
-        <label>N° de estándares aplicables</label>
+        <label id="fEstLbl">N° de estándares aplicables</label>
         <select id="fEst">
           <option value="7">7 estándares (≤10 trab. · riesgo I-III)</option>
           <option value="21">21 estándares (11-50 trab. · riesgo I-III)</option>
           <option value="60" selected>60 estándares (>50 trab. o riesgo IV-V)</option>
         </select>
       </div>
+    </div>
+    <div class="grid2 solo-pesv">
+      <div class="field"><label>N.° de vehículos (flota)</label><input id="fVeh" type="number" min="0" placeholder="Propios, arrendados o al servicio de la empresa"></div>
+      <div class="field"><label>N.° de conductores</label><input id="fCond" type="number" min="0" placeholder="Directos o contratados"></div>
     </div>
     <div class="stdinfo" id="fSugerencia"></div>
     <div class="grid2" style="margin-top:12px">
@@ -915,10 +929,10 @@
       <input type="checkbox" id="fReserv" style="margin-top:3px">
       <span><b>Visita reservada.</b> En la agenda del equipo se verá la fecha y el auditor, pero no el nombre del cliente ni el municipio.</span>
     </label>
-    <div class="field"><label>Responsable(s) del SG-SST y personas entrevistadas</label>
+    <div class="field"><label><span class="tx-resp">Responsable(s) del SG-SST</span> y personas entrevistadas</label>
       <div id="fEntHost"></div>
       <button class="btn sec sm" id="btnAddEnt" type="button">+ Agregar persona</button>
-      <div class="hint">Marca en cada fila si la persona es <b>responsable del SG-SST</b> o solo <b>entrevistado/a</b>. Esta lista alimenta el informe y las actas de apertura y cierre. Las filas vacías se descartan al guardar.</div></div>
+      <div class="hint">Marca en cada fila si la persona es <b class="tx-resp-l">responsable del SG-SST</b> o solo <b>entrevistado/a</b>. Esta lista alimenta el informe y las actas de apertura y cierre. Las filas vacías se descartan al guardar.</div></div>
 
     <div class="modal-divider">Equipo auditor</div>
     <div id="fAudHost"></div>
@@ -957,7 +971,7 @@
     <div class="field"><label>Asistentes</label>
       <div id="acHost"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec sm" id="acAdd" type="button">+ Agregar asistente</button><button class="btn sec sm" id="acReset" type="button">Restablecer desde la auditoría</button></div>
-      <div class="hint">Aparecen las personas registradas al crear la auditoría, marcadas como responsable del SG-SST o entrevistado. Desmarca la casilla de quien no asistió. El equipo auditor se incluye automáticamente.</div>
+      <div class="hint">Aparecen las personas registradas al crear la auditoría, marcadas como <span class="tx-resp-l">responsable del SG-SST</span> o entrevistado. Desmarca la casilla de quien no asistió. El equipo auditor se incluye automáticamente.</div>
     </div>
     <div class="field" id="acNotaWrap"><label for="acNota">Observaciones (opcional)</label><textarea id="acNota" rows="3" placeholder="Se incluyen en el acta. Si lo dejas vacío, en la apertura queda un espacio en blanco para escribir a mano"></textarea></div>
     <div class="modal-foot"><button class="btn sec" id="acCancel">Cancelar</button><button class="btn" id="acOk">Guardar y ver acta</button></div>
@@ -1039,7 +1053,7 @@
       <p>Un resumen de lo que cambió en la herramienta y de lo que viene.</p>
     </div>
     <div class="nov-body">
-      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y, más adelante, a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
+      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y, más adelante, a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
       <div><h3 class="nov-sec"><i></i>Cómo compartir una auditoría nueva</h3>
         <div class="nov-pasos">
           <div class="nov-paso"><em>1</em><div><b>Crea la auditoría</b>Botón «+ Nueva auditoría», como siempre.</div></div>
@@ -1052,7 +1066,6 @@
       </div>
       <div><h3 class="nov-sec fut"><i></i>Lo que viene</h3>
         <div class="nov-fut">
-          <div class="nov-f"><small>En desarrollo</small><b>Auditoría PESV</b>Plan Estratégico de Seguridad Vial, con la misma forma de trabajo de SG-SST.</div>
           <div class="nov-f"><small>Próximamente</small><b>Portada con tu sesión</b>La página de inicio con el logo real, tu nombre y acceso directo.</div>
           <div class="nov-f"><small>Más adelante</small><b>Resumen del equipo</b>Auditorías en curso, próximas fechas y carga de cada auditor desde el inicio.</div>
         </div></div>
@@ -1789,9 +1802,70 @@ const STANDARDS = [
  {"c": "7.1.4", "ciclo": "IV. ACTUAR", "cicloW": "10%", "est": "Mejoramiento (10%)", "val": 2.5, "sets": [60], "d": "Elaboración Plan de Mejoramiento e implementación de medidas y acciones correctivas solicitadas por autoridades y ARL", "crit": "Implementar las medidas y acciones correctivas derivadas de requerimientos o recomendaciones de autoridades administrativas y ARL.", "norma": "R.0312, art. 16; D.1072, art. 2.2.4.6.33 parágrafo 2; D.1072, arts. 2.2.4.6.33 y 34", "reqs": ["Se identifican requerimientos y recomendaciones emitidos por autoridades administrativas y de la ARL.", "Se formula plan de mejoramiento cuando corresponde.", "El plan contiene acciones concretas para atender cada requerimiento o recomendación.", "Las acciones tienen responsables y fechas de cumplimiento.", "Se evidencia implementación efectiva de las acciones.", "Se realiza seguimiento al cierre de las acciones."], "evid": "requerimientos, informes ARL, planes de mejoramiento, soportes de ejecución y cierre."}
 ];
 
-const CICLO_ORDER = ["I. PLANEAR","II. HACER","III. VERIFICAR","IV. ACTUAR"];
-function itemsForSet(set){ return STANDARDS.filter(s=>s.sets.includes(Number(set))); }
-function stdByCode(c){ return STANDARDS.find(s=>s.c===c); }
+/* =====================================================================
+   CATÁLOGO · LISTA DE VERIFICACIÓN DEL PESV (Resolución 40595 de 2022)
+   24 pasos en 4 fases; cada paso se verifica con sus criterios
+   (Cumple / No cumple / No aplica). Nivel de aplicación:
+   básico 18 pasos · estándar 22 pasos · avanzado 24 pasos.
+   Los conjuntos (18/22/24) no se cruzan con los del SG-SST (7/21/60),
+   por eso el número de la auditoría (e.set) identifica el catálogo.
+   ===================================================================== */
+const PESV_STEPS = [
+ {"c": "P1", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Líder del diseño e implementación del PESV", "crit": "Designar formalmente un líder del PESV con poder de decisión, funciones definidas y los recursos necesarios para coordinar su diseño e implementación.", "norma": "Res. 40595 de 2022, anexo, paso 1", "reqs": ["Existe designación formal del líder por parte del nivel directivo.", "La persona designada tiene poder de decisión en asuntos de seguridad vial.", "Las funciones y responsabilidades están documentadas y comunicadas.", "Dispone de tiempo, recursos y autoridad para coordinar el PESV.", "Conoce los requisitos legales y la metodología aplicables.", "Se evidencia coordinación con el responsable del SG-SST y las áreas pertinentes."], "evid": "acto o carta de designación firmada por el nivel directivo; perfil y funciones del líder; soportes de formación."},
+ {"c": "P2", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [22, 24], "d": "Comité de seguridad vial", "crit": "Conformar el Comité de Seguridad Vial con personas con poder de decisión y asegurar que funcione con la periodicidad definida.", "norma": "Res. 40595 de 2022, anexo, paso 2", "reqs": ["El nivel directivo designó formalmente el Comité de Seguridad Vial (CSV).", "El CSV está conformado por al menos tres personas con poder de decisión, incluido el líder del PESV.", "La conformación representa las áreas y procesos pertinentes.", "Están definidas las funciones, responsabilidades y reglas de funcionamiento.", "El CSV se reúne con la periodicidad definida y conserva actas.", "Analiza el desempeño del PESV y hace seguimiento a compromisos."], "evid": "acta de conformación del comité; funciones y reglas de funcionamiento; actas de reunión y seguimiento a compromisos."},
+ {"c": "P3", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Política de Seguridad Vial de la Organización", "crit": "Contar con una política de seguridad vial aprobada por el nivel directivo, divulgada y vigente.", "norma": "Res. 40595 de 2022, anexo, paso 3", "reqs": ["Existe política de seguridad vial documentada y aprobada por el nivel directivo.", "Expresa el compromiso de garantizar recursos para planificar, implementar, seguir y mejorar el PESV.", "Es apropiada al propósito, tamaño, misionalidad y contexto de la organización.", "Incluye el compromiso con la prevención de siniestros y la gestión de riesgos viales.", "Está divulgada y disponible para trabajadores, contratistas y partes interesadas pertinentes.", "Se revisa y mantiene vigente frente a cambios y necesidades."], "evid": "política firmada y fechada; registros de divulgación; evidencias de revisión."},
+ {"c": "P4", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Liderazgo, compromiso y corresponsabilidad del nivel directivo", "crit": "Demostrar el liderazgo y la corresponsabilidad del nivel directivo frente al PESV, con asignación de recursos y toma de decisiones.", "norma": "Res. 40595 de 2022, anexo, paso 4", "reqs": ["La alta dirección demuestra liderazgo y compromiso con el PESV.", "Se asignan recursos financieros, técnicos, humanos y tecnológicos.", "Se promueve la participación y corresponsabilidad de colaboradores y terceros.", "Se toman decisiones frente a riesgos viales prioritarios y se verifica la ejecución.", "La seguridad vial se integra en planeación, operación, compras y contratación, según corresponda.", "La dirección revisa el desempeño y comunica decisiones y prioridades."], "evid": "asignación de recursos o presupuesto; actas de revisión por la dirección; decisiones documentadas."},
+ {"c": "P5", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Diagnóstico", "crit": "Elaborar un diagnóstico que establezca la línea base de seguridad vial de la organización.", "norma": "Res. 40595 de 2022, anexo, paso 5", "reqs": ["Existe diagnóstico o evaluación inicial documentada que establece la línea base de seguridad vial.", "Identifica misionalidad, sedes, centros de trabajo y actividades relevantes para la movilidad.", "Identifica flota propia, afiliada, arrendada o puesta al servicio de la organización, según aplique.", "Identifica personal que realiza desplazamientos laborales y conductores contratados o administrados.", "Caracteriza colaboradores por tipo de actor vial: conductor, motociclista, ciclista, peatón u otros.", "Identifica contratistas, subcontratistas y terceros que impactan el PESV.", "Recopila y analiza información disponible sobre siniestros, infracciones, desplazamientos y exposición.", "Considera rutas, trayectos, horarios, condiciones de operación y contexto vial.", "Los resultados alimentan la priorización de riesgos, objetivos, programas y plan anual."], "evid": "documento de diagnóstico; caracterización de sedes, flota y actores viales; encuestas de movilidad; estadísticas de siniestros e infracciones."},
+ {"c": "P6", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Caracterización, evaluación y control de riesgos", "crit": "Identificar, evaluar, valorar y controlar los riesgos viales con una metodología documentada.", "norma": "Res. 40595 de 2022, anexo, paso 6", "reqs": ["Existe metodología documentada para identificar, analizar, valorar y tratar riesgos viales.", "La identificación contempla actividades, desplazamientos, actores viales, vehículos, vías y condiciones de operación.", "Se consideran factores de exposición y probabilidad para valorar los riesgos.", "La valoración permite priorizar riesgos y establecer niveles de intervención.", "Se identifican controles existentes y se evalúa su eficacia.", "Se definen medidas para eliminar, sustituir, reducir o controlar los riesgos.", "La evaluación se actualiza ante cambios que puedan afectar el riesgo vial.", "La caracterización y los controles se documentan y comunican a quienes deben aplicarlos."], "evid": "metodología de riesgos viales; matriz de riesgos; controles definidos y su seguimiento."},
+ {"c": "P7", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Objetivos y metas del PESV", "crit": "Definir objetivos y metas de seguridad vial medibles y coherentes con la política, el diagnóstico y los riesgos priorizados.", "norma": "Res. 40595 de 2022, anexo, paso 7", "reqs": ["Los objetivos de seguridad vial están documentados y aprobados por el nivel directivo.", "Son coherentes con la política, el diagnóstico y los riesgos priorizados.", "Se orientan a prevenir y reducir siniestros viales y mejorar el desempeño.", "Las metas son medibles, cuentan con línea base cuando corresponda y tienen plazo.", "Se establecen responsables, recursos y mecanismos para alcanzar objetivos y metas.", "Los objetivos y metas se comunican a los niveles y procesos pertinentes.", "Se realiza seguimiento y se ajustan cuando los resultados o cambios lo justifican."], "evid": "objetivos y metas aprobados; línea base; fichas de seguimiento."},
+ {"c": "P8", "ciclo": "Fase 1. Planificación", "cicloW": "Pasos 1 a 8", "est": "Fase 1. Planificación", "val": 1, "sets": [18, 22, 24], "d": "Programas de gestión de riesgos críticos y factores de desempeño", "crit": "Establecer y ejecutar programas para gestionar los riesgos críticos y los factores de desempeño priorizados.", "norma": "Res. 40595 de 2022, anexo, paso 8", "reqs": ["Se definieron programas para los riesgos críticos y factores de desempeño identificados.", "Los programas consideran los factores de desempeño pertinentes a la organización y operación.", "Cada programa establece propósito, alcance, actividades, responsables, recursos y seguimiento.", "Contemplan medidas para tratar los riesgos: eliminar, sustituir, reducir o controlar.", "Se incluyen controles para factores críticos pertinentes (velocidad, fatiga, distracción, protección, etc.).", "Se implementan en los procesos y población expuesta, incluidos contratistas cuando corresponda.", "Se evalúa su eficacia y se actualizan según resultados, cambios y tendencias."], "evid": "programas documentados con actividades, responsables, indicadores y registros de ejecución."},
+ {"c": "P9", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Plan anual de trabajo", "crit": "Contar con un plan anual de trabajo del PESV con actividades, responsables, recursos y cronograma, y hacerle seguimiento.", "norma": "Res. 40595 de 2022, anexo, paso 9", "reqs": ["Existe plan anual de trabajo del PESV para el periodo evaluado.", "Se construye considerando política, diagnóstico, riesgos, objetivos, metas y programas.", "Contiene actividades y resultados esperados.", "Se asignan responsables para cada actividad.", "Se definen fechas, plazos o cronograma.", "Se identifican recursos necesarios.", "Está aprobado por el nivel directivo y articulado con el SG-SST cuando corresponda.", "Se hace seguimiento y se documentan desviaciones y reprogramaciones."], "evid": "plan anual aprobado; cronograma; registros de avance."},
+ {"c": "P10", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Competencia y plan anual de formación", "crit": "Definir las competencias de los actores viales y ejecutar un plan anual de formación en seguridad vial.", "norma": "Res. 40595 de 2022, anexo, paso 10", "reqs": ["Se identifican competencias requeridas en seguridad vial para los roles y actividades.", "Se identifican necesidades de formación a partir de diagnóstico, riesgos y funciones.", "Existe plan anual de formación en seguridad vial para los colaboradores, independientemente del cargo o rol, según aplique.", "El contenido es pertinente para riesgos y actores viales identificados.", "Se incluyen contratistas y terceros pertinentes cuando su actividad incide en la seguridad vial.", "Se conservan registros de asistencia, contenidos, fechas, responsables y población capacitada.", "Se evalúa comprensión, competencia o eficacia de la formación.", "Se adoptan acciones ante brechas de competencia o baja eficacia."], "evid": "perfiles de competencia; plan de formación; registros de asistencia y evaluación."},
+ {"c": "P11", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [24], "d": "Responsabilidad y comportamiento seguro", "crit": "Definir responsabilidades y acciones que promuevan el comportamiento seguro de los colaboradores en la vía.", "norma": "Res. 40595 de 2022, anexo, paso 11", "reqs": ["Están definidas y comunicadas las responsabilidades de los colaboradores frente al PESV.", "Las responsabilidades corresponden a roles, funciones y exposición al riesgo.", "Se establecen mecanismos para evaluar el comportamiento de los colaboradores en seguridad vial.", "La evaluación considera hábitos, comportamientos y conductas de los actores viales con criterios verificables.", "Se analizan resultados para identificar necesidades de intervención.", "Se implementan acciones de sensibilización, acompañamiento o intervención.", "Se hace seguimiento a la eficacia y se conservan registros."], "evid": "reglamentos o procedimientos; seguimiento a comportamientos e infracciones; acciones tomadas."},
+ {"c": "P12", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Plan de preparación y respuesta ante emergencias viales", "crit": "Contar con un plan de preparación y respuesta ante emergencias viales, divulgado y puesto a prueba.", "norma": "Res. 40595 de 2022, anexo, paso 12", "reqs": ["Existe plan, protocolo o capítulo documentado para preparación y respuesta ante emergencias viales.", "Identifica escenarios de emergencia vial relacionados con la operación y los desplazamientos.", "Define procedimientos de actuación, activación, notificación y coordinación.", "Establece roles, responsabilidades y contactos de quienes intervienen.", "Define recursos, equipos, elementos y medios de comunicación requeridos.", "Contempla atención inicial, protección de la escena y coordinación con autoridades y organismos de socorro.", "Se articula con el plan general de emergencias del SG-SST sin perder los elementos viales específicos.", "Los colaboradores y terceros pertinentes conocen los procedimientos.", "Se realizan ejercicios o simulacros cuando corresponda y se documentan resultados y mejoras."], "evid": "plan de emergencias viales; protocolos; simulacros; directorio de contactos."},
+ {"c": "P13", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [22, 24], "d": "Investigación interna de siniestros viales", "crit": "Investigar internamente los siniestros viales para identificar sus causas y definir acciones.", "norma": "Res. 40595 de 2022, anexo, paso 13", "reqs": ["Existe procedimiento para reporte, registro e investigación interna de siniestros viales.", "Se investigan los siniestros relacionados con la operación y se conserva trazabilidad.", "La investigación se inicia oportunamente y participan personas con conocimiento de la operación.", "Se recopilan datos del evento: lugar, fecha, hora, actores, vehículos, vía, entorno y operación.", "El análisis identifica causas inmediatas y causas raíz o básicas, incluidos factores dinámicos viales.", "No se limita a atribuir la causa al error del conductor; analiza factores organizacionales y del sistema.", "Se establecen acciones con responsables y plazos.", "Se divulgan lecciones aprendidas y se verifica implementación y eficacia de las acciones.", "Se conserva el análisis específico del riesgo dinámico vial aunque se articule con el reporte del SG-SST."], "evid": "procedimiento de investigación; informes de investigación; seguimiento a las acciones."},
+ {"c": "P14", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Vías seguras administradas por la organización", "crit": "Gestionar la seguridad de las vías internas o administradas por la organización.", "norma": "Res. 40595 de 2022, anexo, paso 14", "reqs": ["Se identifican vías internas o áreas de circulación administradas por la organización.", "Se evalúan las condiciones de seguridad de las vías bajo su administración o control.", "Se identifican riesgos asociados a diseño, estado, señalización, iluminación y circulación.", "Se establecen medidas de intervención para los riesgos identificados.", "Se implementa señalización y demarcación pertinente.", "Se definen controles para interacción entre vehículos, peatones, ciclistas y otros actores.", "Se inspeccionan y mantienen vías y elementos de infraestructura bajo responsabilidad de la organización.", "Se verifica la eficacia y se documentan las intervenciones."], "evid": "plano de vías internas; inspecciones; registros de señalización y mantenimiento."},
+ {"c": "P15", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Planificación de desplazamientos laborales", "crit": "Planificar los desplazamientos laborales para reducir la exposición al riesgo vial.", "norma": "Res. 40595 de 2022, anexo, paso 15", "reqs": ["Existe procedimiento para planificar desplazamientos laborales al servicio de la organización.", "Define antelación de planificación, responsables y autorización del viaje.", "Establece requisitos para iniciar el viaje y condiciones del conductor y vehículo.", "Considera horarios, duración, tiempos de conducción, pausas y velocidades seguras.", "Evalúa rutas, condiciones de vía, clima, riesgos dinámicos y alternativas.", "Identifica sitios de parada segura, descanso, alimentación, alojamiento y parqueo cuando aplique.", "Define controles durante el recorrido y mecanismos de comunicación o monitoreo.", "Establece medidas para prevenir fatiga, velocidad inadecuada, distracción y otros riesgos.", "Determina documentos que deben portarse y registros que deben diligenciarse.", "Establece requisitos para finalizar el viaje y reportar novedades.", "Se forma a los colaboradores en identificación y análisis de riesgos dinámicos en vías externas."], "evid": "procedimiento de planificación; registros de rutas, horarios y autorizaciones de desplazamiento."},
+ {"c": "P16", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Inspección de vehículos y equipos", "crit": "Inspeccionar los vehículos y equipos antes de su uso y periódicamente, y gestionar las fallas encontradas.", "norma": "Res. 40595 de 2022, anexo, paso 16", "reqs": ["Existe procedimiento o listas de chequeo para inspeccionar vehículos y equipos al servicio de la organización.", "La inspección se realiza con la periodicidad definida y antes del uso cuando corresponda.", "Las listas incluyen elementos de seguridad activa y pasiva y componentes críticos según el tipo de vehículo.", "Se incluyen vehículos propios, contratados y de trabajadores puestos al servicio de la organización, cuando corresponda.", "Las inspecciones las realizan personas competentes y registran vehículo, fecha y responsable.", "Se registran defectos y condiciones que puedan comprometer la seguridad vial.", "Hay criterios para impedir la operación de vehículos o equipos inseguros.", "Se hace seguimiento al cierre de defectos y acciones derivadas."], "evid": "formatos de inspección diligenciados; listas de chequeo; acciones sobre fallas."},
+ {"c": "P17", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [18, 22, 24], "d": "Mantenimiento y control de vehículos seguros y equipos", "crit": "Ejecutar el mantenimiento preventivo y correctivo de vehículos y equipos y controlar su documentación.", "norma": "Res. 40595 de 2022, anexo, paso 17", "reqs": ["Existe plan de mantenimiento preventivo y correctivo para vehículos y equipos al servicio de la organización.", "El plan considera fabricante, kilometraje, tiempo, uso, estado y criticidad, según corresponda.", "Incluye vehículos propios, contratados y de trabajadores puestos al servicio, cuando aplique.", "Existen hojas de vida o registros individuales de mantenimiento.", "Los mantenimientos los realiza personal o talleres competentes y se conservan soportes.", "Se controlan vigencias de documentos y requisitos técnico-mecánicos y legales aplicables.", "Se corrigen fallas identificadas en inspecciones, reportes o mantenimientos.", "Se evita poner en operación vehículos o equipos con condiciones críticas.", "Se evalúa el cumplimiento del plan y se gestionan desviaciones."], "evid": "plan y hojas de vida de mantenimiento; documentos vigentes de los vehículos; registros de taller."},
+ {"c": "P18", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [22, 24], "d": "Gestión del cambio y gestión de contratistas", "crit": "Gestionar los cambios que puedan afectar el riesgo vial y exigir requisitos de seguridad vial a contratistas.", "norma": "Res. 40595 de 2022, anexo, paso 18", "reqs": ["Existe procedimiento para identificar y evaluar cambios que puedan afectar la seguridad vial.", "Se evalúan riesgos antes de cambios en rutas, procesos, instalaciones, flota, tecnología u horarios.", "Se definen controles y responsables para gestionar riesgos derivados de cambios.", "Se informa y capacita a los colaboradores afectados antes de cambios relevantes.", "Se identifican contratistas, subcontratistas y proveedores con impacto en la seguridad vial.", "Se establecen requisitos viales para selección, contratación, evaluación y seguimiento.", "Los contratos incorporan obligaciones y controles de seguridad vial pertinentes.", "Se verifica el cumplimiento de requisitos por contratistas y se gestionan incumplimientos.", "Se conserva evidencia de evaluación, aprobación y seguimiento."], "evid": "procedimiento de gestión del cambio; requisitos de seguridad vial en contratos; evaluaciones a contratistas."},
+ {"c": "P19", "ciclo": "Fase 2. Implementación", "cicloW": "Pasos 9 a 19", "est": "Fase 2. Implementación", "val": 1, "sets": [22, 24], "d": "Archivo y retención documental", "crit": "Conservar y controlar la información documentada del PESV durante los tiempos de retención definidos.", "norma": "Res. 40595 de 2022, anexo, paso 19", "reqs": ["Existe mecanismo para controlar documentos y registros del PESV.", "Los documentos están identificados, actualizados, legibles y disponibles.", "Se controla aprobación, revisión, versión y distribución documental.", "Los registros son recuperables y están protegidos contra pérdida, daño o acceso no autorizado.", "Se definieron tiempos de retención y disposición documental.", "Se conserva trazabilidad de registros de implementación, seguimiento, auditoría y mejora.", "La documentación se articula con el sistema de gestión documental cuando corresponda."], "evid": "listado maestro de documentos; tablas de retención; sistema de archivo."},
+ {"c": "P20", "ciclo": "Fase 3. Seguimiento", "cicloW": "Pasos 20 a 22", "est": "Fase 3. Seguimiento", "val": 1, "sets": [18, 22, 24], "d": "Indicadores y reporte de autogestión PESV", "crit": "Medir el desempeño del PESV con indicadores y realizar el reporte de autogestión ante la autoridad competente.", "norma": "Res. 40595 de 2022, anexo, paso 20", "reqs": ["Existe protocolo para definir, medir, analizar y evaluar indicadores del PESV.", "Los indicadores cubren planificación, implementación, seguimiento y mejora.", "Permiten evaluar impacto y resultados de acciones y estrategias del plan anual.", "Cada indicador tiene definición, fórmula, fuente, periodicidad, responsable, meta y método de análisis.", "Se recopilan datos confiables y trazables y se conservan soportes de cálculo.", "Se analizan periódicamente los indicadores por responsables y CSV cuando aplique.", "Se investigan desviaciones frente a metas y se definen acciones.", "Se elabora y conserva el reporte de autogestión con la información requerida."], "evid": "fichas de indicadores; mediciones; constancia del reporte de autogestión."},
+ {"c": "P21", "ciclo": "Fase 3. Seguimiento", "cicloW": "Pasos 20 a 22", "est": "Fase 3. Seguimiento", "val": 1, "sets": [24], "d": "Registro y análisis estadístico de siniestros viales", "crit": "Registrar y analizar estadísticamente los siniestros viales para orientar la toma de decisiones.", "norma": "Res. 40595 de 2022, anexo, paso 21", "reqs": ["Existe mecanismo para registrar y consolidar siniestros viales de la organización.", "El registro contiene información suficiente para caracterizar eventos y consecuencias.", "Se clasifican siniestros por variables pertinentes: actor, vehículo, ubicación, fecha, severidad y tipo.", "Se analiza la información para identificar tendencias, patrones, recurrencias y factores asociados.", "Se utiliza metodología para identificar niveles de pérdida y priorizar intervenciones.", "Se comparan resultados por periodos y se relacionan con exposición y operación.", "El análisis estadístico se presenta y revisa periódicamente.", "Los resultados alimentan diagnóstico, riesgos, programas, objetivos y mejora."], "evid": "base de datos de siniestros; análisis de tendencias; informes estadísticos."},
+ {"c": "P22", "ciclo": "Fase 3. Seguimiento", "cicloW": "Pasos 20 a 22", "est": "Fase 3. Seguimiento", "val": 1, "sets": [18, 22, 24], "d": "Auditoría anual", "crit": "Realizar la auditoría anual del PESV con personal competente e independiente y gestionar sus resultados.", "norma": "Res. 40595 de 2022, anexo, paso 22", "reqs": ["Existe programa o planificación de auditoría interna del PESV con periodicidad anual.", "La auditoría cubre requisitos aplicables de los 24 pasos según el nivel de la organización.", "Se definen criterios, alcance, métodos, responsables y cronograma.", "Los auditores tienen competencia y se garantiza objetividad e imparcialidad.", "Se verifica existencia documental, implementación y eficacia de controles.", "Se recopilan evidencias mediante revisión documental, entrevistas, observación y muestreo.", "Los resultados se documentan en informe con conformidades, no conformidades y oportunidades de mejora.", "Los resultados se comunican a responsables y alta dirección.", "Se hace seguimiento al cierre y eficacia de acciones de auditorías anteriores."], "evid": "programa y plan de auditoría; informe de auditoría; plan de acción."},
+ {"c": "P23", "ciclo": "Fase 4. Mejora continua", "cicloW": "Pasos 23 a 24", "est": "Fase 4. Mejora continua", "val": 1, "sets": [18, 22, 24], "d": "Mejora continua, acciones preventivas y correctivas", "crit": "Definir e implementar acciones preventivas, correctivas y de mejora a partir de los resultados del PESV.", "norma": "Res. 40595 de 2022, anexo, paso 23", "reqs": ["Existe mecanismo para gestionar hallazgos, incidentes, desviaciones y oportunidades de mejora.", "Las acciones se basan en indicadores, auditorías, investigaciones, simulacros y seguimiento del plan.", "Se analiza la causa y se determina la necesidad de acciones correctivas, preventivas o de mejora.", "Cada acción tiene responsable, recursos, plazo y resultado esperado.", "Se implementan las acciones dentro de los plazos establecidos.", "Se verifica la eficacia antes de cerrar los hallazgos.", "Se actualizan documentos, controles, programas y evaluación de riesgos cuando se requiere.", "Se evidencia evolución del desempeño y mejora continua del PESV."], "evid": "registro de acciones; análisis de causas; verificación de eficacia."},
+ {"c": "P24", "ciclo": "Fase 4. Mejora continua", "cicloW": "Pasos 23 a 24", "est": "Fase 4. Mejora continua", "val": 1, "sets": [18, 22, 24], "d": "Mecanismos de comunicación y participación", "crit": "Establecer mecanismos de comunicación y participación de colaboradores y partes interesadas en el PESV.", "norma": "Res. 40595 de 2022, anexo, paso 24", "reqs": ["Se definieron mecanismos para comunicar asuntos del PESV a niveles y partes interesadas.", "Se comunican política, objetivos, riesgos, programas, responsabilidades y resultados pertinentes.", "Los canales y contenidos se adaptan a los actores viales y población destinataria.", "Existen mecanismos para recibir, documentar y responder inquietudes, reportes y propuestas.", "Se promueve participación de trabajadores, contratistas y otros actores en identificación de riesgos y mejora.", "Se conserva evidencia de comunicaciones, campañas, reuniones, consultas y participación.", "Se evalúa la eficacia de los mecanismos y se realizan ajustes cuando sea necesario."], "evid": "plan de comunicaciones; campañas; registros de participación y de respuesta a sugerencias."}
+];
+
+const CICLO_ORDER = ["I. PLANEAR","II. HACER","III. VERIFICAR","IV. ACTUAR","Fase 1. Planificación","Fase 2. Implementación","Fase 3. Seguimiento","Fase 4. Mejora continua"];
+const PESV_SETS=[18,22,24];
+const esPesv=e=>!!e&&(e.tipo==="pesv"||PESV_SETS.includes(Number(e.set)));
+const tipoDe=e=>esPesv(e)?"pesv":"sst";
+const MODO=/(^|[?&])tipo=pesv(&|$)/.test(location.search)?"pesv":"sst";
+const NIVEL_PESV={18:"básico",22:"estándar",24:"avanzado"};
+const TIPOS={
+  sst:{app:"Auditor SG-SST", corto:"SG-SST", del:"del SG-SST", sistema:"Sistema de Gestión de la Seguridad y Salud en el Trabajo", normas:"Decreto 1072 de 2015 · Resolución 0312 de 2019", norma:"la Resolución 0312 de 2019",
+    resp:"Responsable del SG-SST", respC:"Responsable SG-SST", unidad:"estándares", item:"ítem", aplicables:"estándares mínimos aplicables", fase:"ciclo PHVA", porFase:"Cumplimiento por ciclo PHVA (%)", porGrupo:"Cumplimiento por estándar (%)", colGrupo:"Estándar", colFase:"Ciclo PHVA",
+    setTxt:e=>`${e.set} estándares`, setLargo:e=>`${e.set} (Resolución 0312 de 2019)`, archivo:"SGSST"},
+  pesv:{app:"Auditor PESV", corto:"PESV", del:"del PESV", sistema:"Plan Estratégico de Seguridad Vial", normas:"Ley 1503 de 2011 · Ley 2050 de 2020 · Resolución 40595 de 2022", norma:"la Resolución 40595 de 2022",
+    resp:"Líder del PESV", respC:"Líder del PESV", unidad:"pasos", item:"paso", aplicables:"pasos aplicables de la metodología", fase:"fase", porFase:"Cumplimiento por fase (%)", porGrupo:"Cumplimiento por fase (%)", colGrupo:"Fase", colFase:"Fase",
+    setTxt:e=>`Nivel ${NIVEL_PESV[e.set]||""} · ${e.set} pasos`, setLargo:e=>`Nivel ${NIVEL_PESV[e.set]||""} · ${e.set} pasos (Resolución 40595 de 2022)`, archivo:"PESV"}
+};
+const TX=e=>TIPOS[e?tipoDe(e):MODO];
+function catalogoDe(set){ return PESV_SETS.includes(Number(set))?PESV_STEPS:STANDARDS; }
+function itemsForSet(set){ return catalogoDe(set).filter(s=>s.sets.includes(Number(set))); }
+function stdByCode(c){ return STANDARDS.find(s=>s.c===c)||PESV_STEPS.find(s=>s.c===c); }
+// Ajusta la interfaz según el tipo de auditoría que se abrió (sst.html o sst.html?tipo=pesv)
+(function aplicarModo(){
+  document.documentElement.classList.add("modo-"+MODO);
+  if(MODO!=="pesv") return;
+  document.title="Auditor PESV · Herramienta técnica de auditoría";
+  document.querySelectorAll(".tx-app").forEach(x=>x.textContent="Auditor PESV");
+  document.querySelectorAll(".tx-resp").forEach(x=>x.textContent="Líder del PESV");
+  document.querySelectorAll(".tx-resp-l").forEach(x=>x.textContent="líder del PESV");
+  document.getElementById("fEstLbl").textContent="Nivel del PESV";
+  document.getElementById("fEst").innerHTML='<option value="18">Básico · 18 pasos</option><option value="22">Estándar · 22 pasos</option><option value="24" selected>Avanzado · 24 pasos</option>';
+})();
 
 /* =====================================================================
    CRITERIOS DE VALIDACIÓN (por requisito verificable)
@@ -1886,6 +1960,10 @@ const ESTANDAR_GROUPS = [
   {key:"H - Gestión de Amenazas",  match:"Gestión de amenazas (10%)",          peso:10, ciclo:"Hacer"},
   {key:"V - Verificación",         match:"Verificación del SG-SST (5%)",        peso:5,  ciclo:"Verificar"},
   {key:"A - Mejoramiento",         match:"Mejoramiento (10%)",                 peso:10, ciclo:"Actuar"},
+  {key:"Planificación",            match:"Fase 1. Planificación",              peso:8,  ciclo:"Planificación"},
+  {key:"Implementación",           match:"Fase 2. Implementación",             peso:11, ciclo:"Implementación"},
+  {key:"Seguimiento",              match:"Fase 3. Seguimiento",                peso:3,  ciclo:"Seguimiento"},
+  {key:"Mejora continua",          match:"Fase 4. Mejora continua",            peso:2,  ciclo:"Mejora continua"},
 ];
 const SUMA = v => v==="cumple"||v==="na"||v==="mejora";
 
@@ -1915,7 +1993,7 @@ function computeScore(emp){
     return {key:g.key, ciclo:g.ciclo, obt, max, pct: max>0?obt/max*100:0};
   }).filter(Boolean);
 
-  const porCiclo = ["Planear","Hacer","Verificar","Actuar"].map(cy=>{
+  const porCiclo = [...new Set(porEstandar.map(g=>g.ciclo))].map(cy=>{
     const gs=porEstandar.filter(g=>g.ciclo===cy);
     if(!gs.length) return null;
     const obt=gs.reduce((a,g)=>a+g.obt,0), max=gs.reduce((a,g)=>a+g.max,0);
@@ -1924,10 +2002,11 @@ function computeScore(emp){
 
   return {maxPosible,obtenido,pct,nCumple,nNo,nMej,nNa,nPend,total:items.length,evaluados,porEstandar,porCiclo,reqC,reqNC,reqNA};
 }
-function categoria(pct){
-  if(pct>=86) return {k:"ace",label:"Aceptable", color:"var(--ok)"};
-  if(pct>=61) return {k:"mod",label:"Moderadamente aceptable", color:"var(--mej)"};
-  return {k:"crit",label:"Crítico", color:"var(--no)"};
+function categoria(pct,e){
+  const p=esPesv(e);   // PESV: la Res. 40595 no fija rangos; se usa la misma escala como nivel de implementación de la herramienta
+  if(pct>=86) return {k:"ace",label:p?"Implementación alta":"Aceptable", color:"var(--ok)"};
+  if(pct>=61) return {k:"mod",label:p?"Implementación media":"Moderadamente aceptable", color:"var(--mej)"};
+  return {k:"crit",label:p?"Implementación baja":"Crítico", color:"var(--no)"};
 }
 
 /* =====================================================================
@@ -1956,7 +2035,7 @@ let dashAlcance="equipo";
 window.setDashAlcance=function(k){ dashAlcance=k; renderDash(); };
 function renderDash(){
   renderWelcome();
-  const todas = NUBE.empresasEquipo();
+  const todas = NUBE.empresasEquipo().filter(x=>tipoDe(x.e)===MODO);
   const filas = dashAlcance==="mias" ? todas.filter(x=>x.propia) : todas;
   const emps = filas.map(x=>x.e);
   const info = new Map(filas.map(x=>[x.e,x]));
@@ -1989,14 +2068,14 @@ function renderDash(){
   const host=document.getElementById("cardsHost");
   if(!lista.length){
     host.innerHTML = !emps.length
-      ? `<div class="empty"><h3>Aún no hay auditorías</h3><p>Crea la primera para empezar a auditar contra la Resolución 0312 de 2019.</p><button class="btn" style="margin-top:12px" onclick="openModal()">+ Nueva auditoría</button></div>`
+      ? `<div class="empty"><h3>Aún no hay auditorías</h3><p>Crea la primera para empezar a auditar contra ${TX().norma}.</p><button class="btn" style="margin-top:12px" onclick="openModal()">+ Nueva auditoría</button></div>`
       : dashTab==="fin"
         ? `<div class="empty"><h3>Aún no hay auditorías finalizadas</h3><p>Cuando cierres una auditoría con «Cerrar auditoría», pasará a esta pestaña.</p></div>`
         : `<div class="empty"><h3>No tienes auditorías en curso</h3><p>Crea una nueva auditoría o reabre una finalizada.</p><button class="btn" style="margin-top:12px" onclick="openModal()">+ Nueva auditoría</button></div>`;
     return;
   }
   const cardHtml = e=>{
-    const s=computeScore(e); const cat=categoria(s.pct);
+    const s=computeScore(e); const cat=categoria(s.pct,e);
     const x = info.get(e), propia = x.propia;
     const badge = s.nPend===0 ? `<span class="badge ${cat.k}">${cat.label}</span>` : `<span class="badge mod" style="background:var(--na-bg);color:var(--na)">${s.evaluados}/${s.total} evaluados</span>`;
     return `<div class="card">
@@ -2005,8 +2084,8 @@ function renderDash(){
         <div class="encargado${propia&&x.dueno?" yo":""}">Encargado: <b>${esc(x.encargado)}</b>${!propia?` <span>· solo lectura</span>`:!x.dueno?` <span>· puedes editarla</span>`:""}</div>
         ${x.editores&&x.editores.length?`<div class="encargado">También editan: <b>${x.editores.map(esc).join(", ")}</b></div>`:""}</div>
       <div class="meta">
-        <span class="tag risk">Riesgo ${e.riesgo}</span>
-        <span class="tag">${e.set} estándares</span>
+        ${esPesv(e)?'':`<span class="tag risk">Riesgo ${e.riesgo}</span>`}
+        <span class="tag">${TX(e).setTxt(e)}</span>
         <span class="tag">${e.trab||'—'} trab.</span>
         ${e.estado==='cerrada'?'<span class="tag cerr">Cerrada</span>':''}
         ${e.baseId?'<span class="tag">Seguimiento</span>':''}
@@ -2063,6 +2142,10 @@ window.delEmp=async function(id){
    MODAL AUDITORÍA (datos)
    ===================================================================== */
 function sugerirEstandares(){
+  if(MODO==="pesv"){
+    document.getElementById("fSugerencia").innerHTML=`El <b>nivel del PESV</b> lo determina la Resolución 40595 de 2022 según la misionalidad de la organización y su tamaño (vehículos y conductores). Elige el nivel con el que la empresa diseñó su PESV: básico (18 pasos), estándar (22) o avanzado (24).`;
+    return;
+  }
   const trab=Number(document.getElementById("fTrab").value)||0;
   const riesgo=document.getElementById("fRiesgo").value;
   let sug;
@@ -2088,7 +2171,7 @@ function renderModalEnt(){
       <input placeholder="Nombre" value="${esc(x.n)}" oninput="modalEnt[${i}].n=this.value" aria-label="Nombre de la persona entrevistada">
       <input placeholder="N° de documento" value="${esc(x.d)}" oninput="modalEnt[${i}].d=this.value" inputmode="numeric" aria-label="Número de documento">
       <input placeholder="Cargo / rol" value="${esc(x.c)}" oninput="modalEnt[${i}].c=this.value" aria-label="Cargo o rol">
-      <select onchange="modalEnt[${i}].r=this.value" aria-label="Condición de la persona"><option value="resp" ${x.r==='resp'?'selected':''}>Responsable SG-SST</option><option value="ent" ${x.r!=='resp'?'selected':''}>Entrevistado/a</option></select>
+      <select onchange="modalEnt[${i}].r=this.value" aria-label="Condición de la persona"><option value="resp" ${x.r==='resp'?'selected':''}>${TX().respC}</option><option value="ent" ${x.r!=='resp'?'selected':''}>Entrevistado/a</option></select>
       <button class="btn sec sm" type="button" onclick="modalEntDel(${i})" title="Quitar" aria-label="Quitar persona">✕</button>
     </div>`).join("");
 }
@@ -2181,7 +2264,8 @@ window.openModal=function(id){
   const e = id? DB.empresas.find(x=>x.id===id):{};
   const hoy=new Date().toISOString().slice(0,10);
   fRazon.value=e.razon||""; fNit.value=e.nit||""; fTrab.value=e.trab||"";
-  fRiesgo.value=e.riesgo||"III"; fEst.value=e.set||"60"; fAct.value=e.actividad||"";
+  fRiesgo.value=e.riesgo||"III"; fEst.value=e.set||(MODO==="pesv"?"24":"60"); fAct.value=e.actividad||"";
+  document.getElementById("fVeh").value=e.veh||""; document.getElementById("fCond").value=e.cond||"";
   fDir.value=e.dir||"";
   llenarDepto(e.depto||""); llenarMuni(e.depto||"",e.muni||"");
   fFecha.value=e.fecha||hoy; fFechaInf.value=e.fechaInf||hoy; document.getElementById("fReserv").checked=!!e.reservada;
@@ -2198,7 +2282,7 @@ window.openModal=function(id){
     ? `<div class="stdinfo">Esta auditoría tiene auditor(es) escritos a mano: <b>${legacy.map(esc).join(", ")}</b>. Si seleccionas un perfil arriba, lo reemplazará.</div>` : "";
   fApert.value=e.apertura||""; fCierre.value=e.cierre||"";
   modalEnt=entrevistasDe(e).map(x=>({...x,r:x.r==='resp'?'resp':'ent'}));
-  if(e.resp && !modalEnt.some(x=>x.r==='resp')) modalEnt.unshift({n:e.resp,d:"",c:"Responsable del SG-SST",r:"resp"});   // responsable escrito en versiones anteriores
+  if(e.resp && !modalEnt.some(x=>x.r==='resp')) modalEnt.unshift({n:e.resp,d:"",c:TX().resp,r:"resp"});   // responsable escrito en versiones anteriores
   if(!modalEnt.length) modalEnt=[{n:"",d:"",c:"",r:"resp"}];
   renderModalEnt();
   sugerirEstandares(); if(e.set) fEst.value=e.set;
@@ -2214,7 +2298,8 @@ document.getElementById("mSave").onclick=async function(){
   if(!razon){toast("Escribe el nombre de la empresa auditada");return;}
   if(!fDepto.value||!fMuni.value){toast("Selecciona el departamento y el municipio");return;}
   const data={
-    razon, nit:fNit.value.trim(), trab:fTrab.value, riesgo:fRiesgo.value,
+    razon, nit:fNit.value.trim(), trab:fTrab.value, riesgo:MODO==="pesv"?"":fRiesgo.value, tipo:MODO,
+    veh:document.getElementById("fVeh").value, cond:document.getElementById("fCond").value,
     set:Number(fEst.value), actividad:fAct.value.trim(), dir:fDir.value.trim(), depto:fDepto.value, muni:fMuni.value,
     fecha:fFecha.value, fechaInf:fFechaInf.value, reservada:document.getElementById("fReserv").checked,
     apertura:fApert.value, cierre:fCierre.value,
@@ -2306,16 +2391,16 @@ function medirBarras(){
 window.addEventListener("resize",()=>medirBarras());
 function renderHead(){
   const e=curEmp(); if(!e)return;
-  const s=computeScore(e); const cat=categoria(s.pct);
+  const s=computeScore(e); const cat=categoria(s.pct,e);
   const w=(x)=> s.evaluados? (x/s.evaluados*100):0;
   document.getElementById("audHead").innerHTML=`
     <div class="line1">
       <div>
         <h2>${esc(e.razon)}</h2>
         <div class="facts">
-          <span class="tag risk">Riesgo ${e.riesgo}</span>
+          ${esPesv(e)?'':`<span class="tag risk">Riesgo ${e.riesgo}</span>`}
           <span class="tag">NIT ${esc(e.nit||'—')}</span>
-          <span class="tag">${e.set} estándares</span>
+          <span class="tag">${TX(e).setTxt(e)}</span>
           <span class="tag">${e.trab||'—'} trabajadores</span>
           <span class="tag">${e.fecha||''}</span>
           ${e.estado==='cerrada'?'<span class="tag cerr">Cerrada</span>':''}
@@ -2333,6 +2418,7 @@ function renderHead(){
         <div class="cat" style="background:${cat.k==='ace'?'var(--ok-bg)':cat.k==='mod'?'var(--mej-bg)':'var(--no-bg)'};color:${cat.color}">${cat.label}</div>
       </div>
     </div>
+    ${esPesv(e)?`<div class="pasos-mapa no-print" aria-label="Mapa de pasos del PESV">${itemsForSet(e.set).map(it=>{ const v=e.ratings?.[it.c]?.v; return `<button type="button" class="pm ${v||'pend'}" onclick="abrirItem('${it.c}')" title="${esc(it.c+' · '+it.d)} · ${v?ITEM_LABEL[v]:'Pendiente'}"><b>${it.c.slice(1)}</b><span>${esc(it.d)}</span></button>`; }).join("")}</div>`:''}
     <div class="scoreband">
       <div>
         <div class="bar-stack">
@@ -2403,7 +2489,7 @@ function itemHtml(it, e){
   return `<div class="item ${v?'done':''} ${isNA?'is-na':''} ${open?'open':''}" id="it-${it.c}">
     <div class="top-row" role="button" tabindex="0" aria-expanded="${open}" onclick="toggleItem('${it.c}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleItem('${it.c}')}">
       <div class="title-wrap"><div><span class="chev">▸</span><span class="code">${it.c}</span> <span class="desc"><b>${esc(it.d)}</b></span></div></div>
-      <div class="status">${pill}<span class="prog-txt">${isNA?'':pr.done+'/'+pr.n+' req.'}</span><span class="val">· valor ${it.val}</span></div>
+      <div class="status">${pill}<span class="prog-txt">${isNA?'':pr.done+'/'+pr.n+' req.'}</span>${esPesv(e)?'':`<span class="val">· valor ${it.val}</span>`}</div>
     </div>
     <div class="item-body">
     ${it.crit?`<div class="crit-line"><b>Criterio:</b> ${esc(it.crit)}</div>`:''}
@@ -2420,7 +2506,7 @@ function itemHtml(it, e){
       </div>
     </div>
     <div class="res-box">
-      <div class="lbl">Resultado del ítem ${it.c}</div>
+      <div class="lbl">Resultado del ${TX(e).item} ${it.c}</div>
       <div class="res-row">${resBoxes}</div>
       ${sugHtml}
       ${isNA?`<textarea rows="2" placeholder="Justificación de por qué no aplica..." oninput="setField('${it.c}','naJust',this.value)">${esc(r.naJust||'')}</textarea>`:''}
@@ -2519,7 +2605,7 @@ function renderAudit(){
   const c=cats[audPage], n=cats.length;
   const evaluados=c.items.filter(it=>e.ratings[it.c]?.v).length;
   const prev=cats[audPage-1], next=cats[audPage+1];
-  host.innerHTML=`<div class="cycle"><div class="cycle-h">${c.ciclo}<span class="w">Ciclo ${c.cicloW}</span></div>
+  host.innerHTML=`<div class="cycle"><div class="cycle-h">${c.ciclo}<span class="w">${/^\d/.test(c.cicloW)?'Ciclo '+c.cicloW:c.cicloW}</span></div>
     <div class="std-group"><div class="std-title">${esc(c.est)}<span class="cat-prog">${evaluados} de ${c.items.length} ítems evaluados</span><span class="exp-tools no-print" id="audTools">${expToolsHtml()}</span></div>
     ${c.items.map(it=>itemHtml(it,e)).join("")}</div></div>
     <div class="pager-bottom no-print">
@@ -2573,7 +2659,7 @@ function faltantesCierre(e){
   const out=[], items=itemsForSet(e.set), R=it=>e.ratings?.[it.c]||{};
   const lista=a=>a.length>10?a.slice(0,10).join(', ')+` y ${a.length-10} más`:a.join(', ');
   const add=(t,arr)=>{ if(arr.length) out.push({t:`${t} (${arr.length})`,d:lista(arr)}); };
-  const dat=[['razón social',e.razon],['NIT',e.nit],['fecha de auditoría',e.fecha],['fecha del informe',e.fechaInf],['responsable del SG-SST',e.resp],['departamento',e.depto],['municipio',e.muni]].filter(x=>!(x[1]||'').toString().trim()).map(x=>x[0]);
+  const dat=[['razón social',e.razon],['NIT',e.nit],['fecha de auditoría',e.fecha],['fecha del informe',e.fechaInf],[TX(e).resp.toLowerCase(),e.resp],['departamento',e.depto],['municipio',e.muni]].filter(x=>!(x[1]||'').toString().trim()).map(x=>x[0]);
   if(dat.length) out.push({t:'Datos de la auditoría',d:dat.join(', ')+' (usa «Editar datos»)'});
   add('Ítems sin resultado',items.filter(it=>!R(it).v).map(it=>it.c));
   add('Ítems con requisitos sin calificar',items.filter(it=>R(it).v && R(it).v!=='na' && it.reqs.some((_,i)=>!R(it).req?.[i])).map(it=>it.c));
@@ -2594,7 +2680,7 @@ window.toggleEstado=function(){
   if(e.estado==='cerrada'){ e.estado='ejecucion'; delete e.cerradaEn; save(); renderAudit(); dashTab="curso"; toast("Auditoría reabierta: vuelve a «Auditorías en curso»"); return; }
   const falta=faltantesCierre(e), bloq=falta.length>0;
   document.getElementById("cierreAviso").innerHTML= bloq
-    ? `<div style="color:var(--no);font-weight:700;margin-bottom:6px">No se puede cerrar la auditoría: falta completar lo siguiente.</div><div style="font-size:12px;color:var(--muted);margin-bottom:6px">Esta auditoría evalúa <b>${itemsForSet(e.set).length}</b> estándares; solo se exigen esos ítems.</div><ul style="margin:0;padding-left:18px">${falta.map(f=>`<li><b>${f.t}</b>${f.d?': '+f.d:''}</li>`).join('')}</ul>`
+    ? `<div style="color:var(--no);font-weight:700;margin-bottom:6px">No se puede cerrar la auditoría: falta completar lo siguiente.</div><div style="font-size:12px;color:var(--muted);margin-bottom:6px">Esta auditoría evalúa <b>${itemsForSet(e.set).length}</b> ${TX(e).unidad}; solo se exigen esos ítems.</div><ul style="margin:0;padding-left:18px">${falta.map(f=>`<li><b>${f.t}</b>${f.d?': '+f.d:''}</li>`).join('')}</ul>`
     : '';
   document.getElementById("cierreFortBox").style.display=bloq?'none':'';
   document.getElementById("cierreOk").style.display=bloq?'none':'';
@@ -2649,7 +2735,7 @@ function borradorHallazgo(it,r){
   const C=it.reqs.filter((_,i)=>est(i)==='c'), NC=it.reqs.filter((_,i)=>est(i)==='nc');
   const NA=it.reqs.filter((_,i)=>est(i)==='na'), SC=it.reqs.filter((_,i)=>!est(i));
   const aplic=C.length+NC.length;
-  const norma=it.norma?`${it.norma.split(';')[0].trim()}${it.norma.includes(';')?' y demás normas aplicables':''}`:'la Resolución 0312 de 2019';
+  const norma=it.norma?`${it.norma.split(';')[0].trim()}${it.norma.includes(';')?' y demás normas aplicables':''}`:TX().norma;
   const met=METODOS.filter(m=>r.met?.[m.k]).map(m=>m.l.toLowerCase());
   const intro=met.length?`mediante ${listaY(met)}${r.docs?`, con base en ${r.docs}`:''}, `:(r.docs?`con base en ${r.docs}, `:'');
   const v=r.v||(NC.length?'no':null);
@@ -2681,9 +2767,9 @@ function borradorFortalezas(e){
   const estConNC=new Set(items.filter(it=>e.ratings[it.c]?.v==='no').map(it=>it.est));
   const fuertes=s.porEstandar.filter(g=>g.pct>=80 && !estConNC.has(matchEst(g.key))).sort((a,b)=>b.pct-a.pct);
   const ciclos=s.porCiclo.filter(c=>c.pct>=80).sort((a,b)=>b.pct-a.pct);
-  const p=[`${e.razon} alcanza un cumplimiento global de ${pctTxt(s.pct)} frente a los ${e.set} estándares mínimos aplicables, con ${plural(s.nCumple,'ítem conforme','ítems conformes')}${s.reqC?` y ${plural(s.reqC,'requisito verificable que cumple','requisitos verificables que cumplen')}`:''}.`];
-  if(ciclos.length) p.push(`Los mejores resultados por ciclo se presentan en ${listaY(ciclos.map(c=>`${c.ciclo} (${pctTxt(c.pct)})`))}.`);
-  if(fuertes.length) p.push(`Se destacan los estándares de ${listaY(fuertes.slice(0,4).map(g=>`${nombreEst(g)} (${pctTxt(g.pct)})`))}, sin no conformidades en ${fuertes.length===1?'ese estándar':'esos estándares'}.`);
+  const p=[`${e.razon} alcanza un cumplimiento global de ${pctTxt(s.pct)} frente a los ${e.set} ${TX(e).aplicables}, con ${plural(s.nCumple,'ítem conforme','ítems conformes')}${s.reqC?` y ${plural(s.reqC,'requisito verificable que cumple','requisitos verificables que cumplen')}`:''}.`];
+  if(ciclos.length && !esPesv(e)) p.push(`Los mejores resultados por ciclo se presentan en ${listaY(ciclos.map(c=>`${c.ciclo} (${pctTxt(c.pct)})`))}.`);
+  if(fuertes.length) p.push(esPesv(e)?`Se destacan las fases de ${listaY(fuertes.slice(0,4).map(g=>`${nombreEst(g)} (${pctTxt(g.pct)})`))}, sin no conformidades en ${fuertes.length===1?'esa fase':'esas fases'}.`:`Se destacan los estándares de ${listaY(fuertes.slice(0,4).map(g=>`${nombreEst(g)} (${pctTxt(g.pct)})`))}, sin no conformidades en ${fuertes.length===1?'ese estándar':'esos estándares'}.`);
   const ej=conformes.filter(it=>fuertes.some(g=>matchEst(g.key)===it.est)).slice(0,4);
   if(ej.length) p.push(`Entre los aspectos verificados como conformes están: ${ej.map(it=>lc(it.d)).join('; ')}.`);
   return p.join(' ');
@@ -2755,7 +2841,7 @@ window.applyProp=function(c){
 window.discardProp=function(c){ delete R(c).iaProp; save(); refreshItem(c); };
 const ncDe=e=>itemsForSet(e.set).filter(it=>e.ratings?.[it.c]?.v==='no');
 // criterio de la norma para un ítem (el escrito por el auditor o el predeterminado)
-function critTxt(e,it){ return e.ratings[it.c]?.crit || [it.norma?it.norma+'.':`Resolución 0312 de 2019, ítem ${it.c}.`, it.crit||it.d].join(' '); }
+function critTxt(e,it){ return e.ratings[it.c]?.crit || [it.norma?it.norma+'.':`Resolución 0312 de 2019, ítem ${it.c}.`, it.crit||it.d].join(' '); }   // el catálogo PESV trae su norma por paso
 
 /* =====================================================================
    INFORME
@@ -2768,8 +2854,11 @@ window.openReport=function(id){ reportEmpId=id; actaMode=null; actaUi(false); sh
    ===================================================================== */
 const TEXTO_OBJETIVO="Establecer el nivel de conformidad del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) de {empresa} frente a los estándares mínimos de la Resolución 0312 de 2019 y a los requisitos aplicables del Decreto 1072 de 2015, e identificar fortalezas, no conformidades y oportunidades de mejora.";
 const TEXTO_ALCANCE="La auditoría abarca el SG-SST de {empresa} frente a los {estandares} estándares mínimos aplicables (Resolución 0312 de 2019, art. 27), organizados por ciclo PHVA: recursos, gestión integral, gestión de la salud, gestión de peligros y riesgos, gestión de amenazas, verificación y mejoramiento. Se desarrolla con revisión documental, entrevistas a las personas indicadas y recorrido de observación en campo. Se limita a la información y evidencias disponibles durante la auditoría.";
+const TEXTO_OBJETIVO_PESV="Verificar el diseño e implementación del Plan Estratégico de Seguridad Vial (PESV) de {empresa} frente a la metodología de la Resolución 40595 de 2022 del Ministerio de Transporte, en el marco de la Ley 1503 de 2011 y la Ley 2050 de 2020, e identificar fortalezas, no conformidades y oportunidades de mejora.";
+const TEXTO_ALCANCE_PESV="La auditoría abarca el PESV de {empresa} frente a los {estandares} pasos que le aplican según su nivel, organizados en cuatro fases: planificación, implementación y ejecución, seguimiento y mejora continua. Se desarrolla con revisión de información documentada, entrevistas a las personas indicadas y recorrido por instalaciones, vehículos y vías internas. Se limita a la información y evidencias disponibles durante la auditoría.";
 function textoDe(clave,e){
   const propio=(e&&e[clave]||"").trim();
+  if(!propio && esPesv(e)) return (clave==="objetivo"?TEXTO_OBJETIVO_PESV:TEXTO_ALCANCE_PESV).replace(/\{empresa\}/gi,(e&&e.razon)||"la empresa").replace(/\{estandares\}/gi,e.set);
   const base=propio||((DB.textos&&DB.textos[clave])||(clave==="objetivo"?TEXTO_OBJETIVO:TEXTO_ALCANCE));
   return base.replace(/\{empresa\}/gi,(e&&e.razon)||"la empresa").replace(/\{estandares\}/gi,(e&&e.set)||"7, 21 o 60");
 }
@@ -2912,7 +3001,7 @@ function auditoresDe(e){
 function renderReport(){
   const e=DB.empresas.find(x=>x.id===reportEmpId); if(!e)return;
   e.ratings=e.ratings||{};
-  const s=computeScore(e); const cat=categoria(s.pct);
+  const s=computeScore(e); const cat=categoria(s.pct,e);
   const items=itemsForSet(e.set);
   const nc=items.filter(i=>e.ratings[i.c]?.v==="no");
   const om=items.filter(i=>e.ratings[i.c]?.v==="mejora");
@@ -2923,7 +3012,7 @@ function renderReport(){
   const hallazgoBloque=(lista,titulo,val,vacio)=> lista.length? lista.map((it,i)=>{
       const rq=reqsCon(it,val);
       return `
-      <div style="margin:10px 0"><b style="font-size:13px">${i+1}. ${titulo} · Ítem ${it.c} ${esc(it.d)}</b>
+      <div style="margin:10px 0"><b style="font-size:13px">${i+1}. ${titulo} · ${esPesv(e)?'Paso':'Ítem'} ${it.c} ${esc(it.d)}</b>
       <table class="rep" style="margin-top:5px"><thead><tr>
         <th style="width:34%">Criterio</th><th style="width:34%">Hallazgo</th><th>Recomendación</th>
       </tr></thead><tbody><tr>
@@ -2956,7 +3045,7 @@ function renderReport(){
   <div class="cover-wrap" style="page-break-after:always;margin-bottom:24px">
   <table class="cover" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="width:100%;height:560px;background:#FFFFFF;color:#000000;border-collapse:collapse;border:0">
     <tr><td align="center" valign="top" style="padding:70px 40px 10px;color:#000000;background:#FFFFFF;border:0;height:25%">
-      <div style="font-size:30px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#000000">INFORME DE AUDITORÍA<br>AL SG-SST</div></td></tr>
+      <div style="font-size:30px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#000000">INFORME DE AUDITORÍA<br>${esPesv(e)?'AL PLAN ESTRATÉGICO<br>DE SEGURIDAD VIAL':'AL SG-SST'}</div></td></tr>
     <tr><td align="center" valign="middle" style="padding:10px 40px;background:#FFFFFF;border:0;height:50%">
       ${logosSel.length?`<table cellspacing="0" cellpadding="0" style="margin:0 auto"><tr>${logosSel.map(l=>`<td align="center" valign="middle" style="padding:10px 24px;background:#FFFFFF;border:0"><img src="${l.data}" alt="${esc(l.nombre)}" style="max-height:150px;max-width:280px;display:block"></td>`).join("")}</tr></table>`:'&nbsp;'}
     </td></tr>
@@ -2966,8 +3055,8 @@ function renderReport(){
   </table></div>`;
   document.getElementById("reportArea").innerHTML=portada+`
   <div class="rep-h">
-    <h2>Informe de auditoría al Sistema de Gestión (SG-SST)</h2>
-    <div class="m">Decreto 1072 de 2015 · Resolución 0312 de 2019</div>
+    <h2>${esPesv(e)?'Informe de auditoría al Plan Estratégico de Seguridad Vial (PESV)':'Informe de auditoría al Sistema de Gestión (SG-SST)'}</h2>
+    <div class="m">${TX(e).normas}</div>
   </div>
 
   <div class="rep-sec">
@@ -2979,9 +3068,10 @@ function renderReport(){
       <tr><th>Dirección</th><td>${esc(e.dir||'—')}</td></tr>
       <tr><th>Actividad económica</th><td>${esc(e.actividad||'—')}</td></tr>
       <tr><th>Número de empleados</th><td>${esc(e.trab||'—')}</td></tr>
-      <tr><th>Nivel de riesgo</th><td>${e.riesgo}</td></tr>
-      <tr><th>Estándares aplicables</th><td>${e.set}</td></tr>
-      <tr><th>Responsable del SG-SST</th><td>${esc(e.resp||'—')}</td></tr>
+      ${esPesv(e)?`<tr><th>Vehículos / conductores</th><td>${esc(e.veh||'—')} vehículos · ${esc(e.cond||'—')} conductores</td></tr>
+      <tr><th>Nivel del PESV</th><td>${TX(e).setTxt(e)}</td></tr>`:`<tr><th>Nivel de riesgo</th><td>${e.riesgo}</td></tr>
+      <tr><th>Estándares aplicables</th><td>${e.set}</td></tr>`}
+      <tr><th>${TX(e).resp}</th><td>${esc(e.resp||'—')}</td></tr>
     </table>
   </div>
 
@@ -3009,40 +3099,41 @@ function renderReport(){
 
   <div class="rep-sec">
     <h3>Metodología y criterios</h3>
-    <p style="font-size:13px">La evaluación tomó como referencia los requisitos aplicables del Decreto 1072 de 2015 y la Resolución 0312 de 2019, organizados según el ciclo PHVA. Cada ítem se verificó a través de sus requisitos verificables, contrastados con la evidencia esperada mediante revisión documental, entrevistas y recorrido de verificación.</p>
-    <p style="font-size:13px">Cada requisito de la lista de chequeo se calificó con uno de tres criterios: <b>cumple</b>, <b>no cumple</b> o <b>no aplica</b>. El resultado de cada ítem lo define el equipo auditor con base en esa lista y la evidencia revisada: <b>conforme</b>, <b>no conforme</b>, <b>conforme con oportunidad de mejora</b> o <b>no aplica</b>. Para el puntaje se aplica la tabla de valores del artículo 27: los ítems conformes, conformes con oportunidad de mejora y los que no aplican obtienen su valor máximo, y los no conformes obtienen cero. La calificación final es responsabilidad del equipo auditor.</p>
+    ${esPesv(e)?`<p style="font-size:13px">La evaluación tomó como referencia la metodología para el diseño, implementación y verificación de los Planes Estratégicos de Seguridad Vial adoptada por la Resolución 40595 de 2022 del Ministerio de Transporte, en el marco de la Ley 1503 de 2011 y la Ley 2050 de 2020. Se verificaron los ${e.set} pasos que aplican al nivel ${NIVEL_PESV[e.set]||''}, organizados en cuatro fases. Cada paso se verificó a través de sus criterios, contrastados con la evidencia esperada mediante revisión documental, entrevistas y recorrido por instalaciones, vehículos y vías internas.</p>
+    <p style="font-size:13px">Cada criterio se calificó como <b>cumple</b>, <b>no cumple</b> o <b>no aplica</b>. El resultado de cada paso lo define el equipo auditor con base en esa lista y la evidencia revisada: <b>conforme</b>, <b>no conforme</b>, <b>conforme con oportunidad de mejora</b> o <b>no aplica</b>. Todos los pasos tienen el mismo peso: los conformes, conformes con oportunidad de mejora y los que no aplican suman, y los no conformes no suman. El porcentaje se interpreta con la escala de la herramienta (alta ≥ 86 %, media 61–85 %, baja ≤ 60 %), que no es una clasificación establecida por la norma. La calificación final es responsabilidad del equipo auditor.</p>`:`<p style="font-size:13px">La evaluación tomó como referencia los requisitos aplicables del Decreto 1072 de 2015 y la Resolución 0312 de 2019, organizados según el ciclo PHVA. Cada ítem se verificó a través de sus requisitos verificables, contrastados con la evidencia esperada mediante revisión documental, entrevistas y recorrido de verificación.</p>
+    <p style="font-size:13px">Cada requisito de la lista de chequeo se calificó con uno de tres criterios: <b>cumple</b>, <b>no cumple</b> o <b>no aplica</b>. El resultado de cada ítem lo define el equipo auditor con base en esa lista y la evidencia revisada: <b>conforme</b>, <b>no conforme</b>, <b>conforme con oportunidad de mejora</b> o <b>no aplica</b>. Para el puntaje se aplica la tabla de valores del artículo 27: los ítems conformes, conformes con oportunidad de mejora y los que no aplican obtienen su valor máximo, y los no conformes obtienen cero. La calificación final es responsabilidad del equipo auditor.</p>`}
   </div>
 
   <div class="rep-sec">
     <h3>Fortalezas</h3>
-    <p style="font-size:13px">${e.fortalezas? esc(e.fortalezas) : `Se destaca un resultado global del <b>${s.pct.toFixed(1)}%</b> de cumplimiento de los estándares mínimos aplicables${s.porEstandar.filter(g=>g.pct>=99.9).length?', con resultado del 100% en '+s.porEstandar.filter(g=>g.pct>=99.9).map(g=>g.key.replace(/^[PHVA] - /,'')).join(', ')+'.':'.'}`}</p>
+    <p style="font-size:13px">${e.fortalezas? esc(e.fortalezas) : `Se destaca un resultado global del <b>${s.pct.toFixed(1)}%</b> de cumplimiento de los ${TX(e).aplicables}${s.porEstandar.filter(g=>g.pct>=99.9).length?', con resultado del 100% en '+s.porEstandar.filter(g=>g.pct>=99.9).map(g=>g.key.replace(/^[PHVA] - /,'')).join(', ')+'.':'.'}`}</p>
   </div>
 
   <div class="rep-sec">
     <h3>Debilidades</h3>
-    <p style="font-size:13px">${e.debilidades? esc(e.debilidades) : (nc.length||om.length? `Se identificaron <b>${nc.length}</b> no conformidad(es) y <b>${om.length}</b> conformidad(es) con oportunidad de mejora${s.porEstandar.filter(g=>g.pct<100).sort((a,b)=>a.pct-b.pct).slice(0,3).length?', con menor nivel de cumplimiento en '+s.porEstandar.filter(g=>g.pct<100).sort((a,b)=>a.pct-b.pct).slice(0,3).map(g=>g.key.replace(/^[PHVA] - /,'')+' ('+Math.round(g.pct)+'%)').join(', '):''}. El detalle de cada hallazgo se presenta en los apartados siguientes.`:'No se identificaron no conformidades ni oportunidades de mejora en los estándares evaluados.')}</p>
+    <p style="font-size:13px">${e.debilidades? esc(e.debilidades) : (nc.length||om.length? `Se identificaron <b>${nc.length}</b> no conformidad(es) y <b>${om.length}</b> conformidad(es) con oportunidad de mejora${s.porEstandar.filter(g=>g.pct<100).sort((a,b)=>a.pct-b.pct).slice(0,3).length?', con menor nivel de cumplimiento en '+s.porEstandar.filter(g=>g.pct<100).sort((a,b)=>a.pct-b.pct).slice(0,3).map(g=>g.key.replace(/^[PHVA] - /,'')+' ('+Math.round(g.pct)+'%)').join(', '):''}. El detalle de cada hallazgo se presenta en los apartados siguientes.`:'No se identificaron no conformidades ni oportunidades de mejora en los ${TX(e).unidad} evaluados.')}</p>
   </div>
 
   <div class="rep-sec">
-    <h3>Resultados del SG-SST</h3>
+    <h3>Resultados ${TX(e).del}</h3>
     <div class="rep-charts">
-      <figure>${radarSVG(s.porEstandar)}<figcaption>Cumplimiento por estándar (%)</figcaption></figure>
-      <figure>${barsSVG(s.porCiclo)}<figcaption>Cumplimiento por ciclo PHVA (%)</figcaption></figure>
+      <figure>${radarSVG(s.porEstandar)}<figcaption>${TX(e).porGrupo}</figcaption></figure>
+      ${esPesv(e)?`<figure>${pasosSVG(e,items)}<figcaption>Resultado de cada paso</figcaption></figure>`:`<figure>${barsSVG(s.porCiclo)}<figcaption>Cumplimiento por ciclo PHVA (%)</figcaption></figure>`}
     </div>
     <div class="rep-tables2">
       <table class="rep">
-        <thead><tr><th>Estándar</th><th>Result.</th><th>Máx</th><th>%</th></tr></thead>
+        <thead><tr><th>${TX(e).colGrupo}</th><th>Result.</th><th>Máx</th><th>%</th></tr></thead>
         <tbody>
         ${s.porEstandar.map(g=>`<tr><td>${g.key}</td><td>${g.obt.toFixed(2)}</td><td>${g.max}</td><td>${Math.round(g.pct)}%</td></tr>`).join("")}
         <tr style="font-weight:700;background:var(--brand-2);color:#fff"><td>TOTAL</td><td>${s.obtenido.toFixed(2)}</td><td>${(+s.maxPosible.toFixed(2))}</td><td>${Math.round(s.pct)}%</td></tr>
         </tbody>
       </table>
-      <table class="rep">
+      ${esPesv(e)?'':`<table class="rep">
         <thead><tr><th>Ciclo PHVA</th><th>Result.</th><th>Máx</th><th>%</th></tr></thead>
         <tbody>
         ${s.porCiclo.map(c=>`<tr><td>${c.ciclo}</td><td>${c.obt.toFixed(2)}</td><td>${c.max}</td><td>${Math.round(c.pct)}%</td></tr>`).join("")}
         </tbody>
-      </table>
+      </table>`}
     </div>
     <table class="rep res-item" style="margin-top:10px">
       <thead><tr><th>Número de requisitos evaluados</th><th>Conformidad (incl. con oportunidad de mejora)</th><th>No conformidad</th><th>No aplica</th><th>Resultado global</th></tr></thead>
@@ -3086,14 +3177,14 @@ function renderReport(){
 
   <div class="rep-sec">
     <h3>Conclusiones</h3>
-    <p style="font-size:13px">La auditoría al SG-SST de <b>${esc(e.razon)}</b> evidencia un resultado global de <b style="color:${cat.color}">${s.pct.toFixed(1)}%</b> de cumplimiento de los estándares mínimos aplicables, clasificándose como <b style="color:${cat.color}">${cat.label}</b>. ${cat.k==='ace'?'Refleja un sistema estructurado; se recomienda mantenerlo y dar seguimiento a los aspectos por fortalecer, definiendo acciones con responsables y fechas.':cat.k==='mod'?'Se recomienda establecer un plan de mejoramiento con las no conformidades y oportunidades detectadas, con responsables, fechas y seguimiento.':'Se requiere un plan de mejoramiento inmediato sobre las no conformidades detectadas, con seguimiento prioritario.'}</p>
+    <p style="font-size:13px">La auditoría ${esPesv(e)?'al PESV':'al SG-SST'} de <b>${esc(e.razon)}</b> evidencia un resultado global de <b style="color:${cat.color}">${s.pct.toFixed(1)}%</b> de cumplimiento de los ${TX(e).aplicables}, ${esPesv(e)?'que corresponde a un nivel de':'clasificándose como'} <b style="color:${cat.color}">${esPesv(e)?cat.label.toLowerCase():cat.label}</b>. ${cat.k==='ace'?'Refleja un sistema estructurado; se recomienda mantenerlo y dar seguimiento a los aspectos por fortalecer, definiendo acciones con responsables y fechas.':cat.k==='mod'?'Se recomienda establecer un plan de mejoramiento con las no conformidades y oportunidades detectadas, con responsables, fechas y seguimiento.':'Se requiere un plan de mejoramiento inmediato sobre las no conformidades detectadas, con seguimiento prioritario.'}</p>
   </div>
 
   <div class="rep-sec" style="page-break-before:always">
-    <h3>Tabla de valores y calificación — Artículo 27 (Res. 0312 de 2019) · Decreto 1072 de 2015 (Libro 2 - Parte 2 - Título 4 - Capítulo 6)</h3>
-    <p style="font-size:11px;color:var(--muted)">Empresa: ${esc(e.razon)} · NIT ${esc(e.nit||'—')} · Riesgo ${e.riesgo} · ${e.trab||'—'} trabajadores · Fecha ${esc(e.fecha||'—')}</p>
+    <h3>${esPesv(e)?'Lista de verificación del PESV — Resolución 40595 de 2022 · '+esc(TX(e).setTxt(e)):'Tabla de valores y calificación — Artículo 27 (Res. 0312 de 2019) · Decreto 1072 de 2015 (Libro 2 - Parte 2 - Título 4 - Capítulo 6)'}</h3>
+    <p style="font-size:11px;color:var(--muted)">Empresa: ${esc(e.razon)} · NIT ${esc(e.nit||'—')} · ${esPesv(e)?`${esc(e.veh||'—')} vehículos · ${esc(e.cond||'—')} conductores`:`Riesgo ${e.riesgo}`} · ${e.trab||'—'} trabajadores · Fecha ${esc(e.fecha||'—')}</p>
     <table class="rep tabla-int">
-      <thead><tr><th style="width:44px">Ítem</th><th>Estándar / requisito</th><th>Valor</th><th>Cumple</th><th>No cumple</th><th>No aplica</th></tr></thead>
+      <thead><tr><th style="width:44px">${esPesv(e)?'Paso':'Ítem'}</th><th>${esPesv(e)?'Paso / criterio de verificación':'Estándar / requisito'}</th><th>${esPesv(e)?'Peso':'Valor'}</th><th>Cumple</th><th>No cumple</th><th>No aplica</th></tr></thead>
       <tbody>
       ${items.map(it=>{const r=e.ratings[it.c]||{}, v=r.v;
         const cumple=(v==='cumple'||v==='mejora')?it.val:'';
@@ -3118,7 +3209,7 @@ function renderReport(){
     <h3>Anexo — Plan de acción</h3>
     <p style="font-size:12px;color:var(--muted)">Generado a partir de las recomendaciones registradas por el equipo auditor para cada no conformidad. La prioridad, los responsables y los plazos de ejecución son definidos por la empresa según sus procesos internos.</p>
     ${nc.length?`<table class="rep"><thead><tr><th style="width:36px">N.º</th><th style="width:38%">No conformidad (criterio de la norma)</th><th>Acciones tendientes al cumplimiento</th></tr></thead><tbody>
-    ${nc.map((it,i)=>{const rc=((e.ratings[it.c]||{}).rec||'').trim(); return `<tr><td>${i+1}</td><td><b>Ítem ${it.c} · ${esc(it.d)}</b><br><i>${esc(critLegal(it))}</i></td><td style="white-space:pre-line">${rc?esc(rc):'<span style="color:#999">(sin recomendación registrada)</span>'}</td></tr>`;}).join('')}
+    ${nc.map((it,i)=>{const rc=((e.ratings[it.c]||{}).rec||'').trim(); return `<tr><td>${i+1}</td><td><b>${esPesv(e)?'Paso':'Ítem'} ${it.c} · ${esc(it.d)}</b><br><i>${esc(critLegal(it))}</i></td><td style="white-space:pre-line">${rc?esc(rc):'<span style="color:#999">(sin recomendación registrada)</span>'}</td></tr>`;}).join('')}
     </tbody></table>`:'<p style="font-size:13px;color:var(--muted)">No se registraron no conformidades; no se requiere plan de acción.</p>'}
   </div>
 
@@ -3127,8 +3218,8 @@ function renderReport(){
   <div class="firmas firmas-final">
     <div class="rep-sec" style="margin-bottom:6px"><h3>Firmas</h3></div>
     <div class="sign">
-      <div class="sig"><div class="sig-box"></div><div class="sig-line">${esc(e.resp||'')}<br><span style="color:var(--muted)">Firma del responsable de la ejecución del SG-SST</span></div></div>
-      <div class="sig"><div class="sig-box"></div><div class="sig-line"><br><span style="color:var(--muted)">Firma del empleador o contratante</span></div></div>
+      <div class="sig"><div class="sig-box"></div><div class="sig-line">${esc(e.resp||'')}<br><span style="color:var(--muted)">${esPesv(e)?'Firma del líder del PESV':'Firma del responsable de la ejecución del SG-SST'}</span></div></div>
+      <div class="sig"><div class="sig-box"></div><div class="sig-line"><br><span style="color:var(--muted)">${esPesv(e)?'Firma del representante legal o nivel directivo':'Firma del empleador o contratante'}</span></div></div>
     </div>
     ${auditores.length?`<div class="sign" style="margin-top:14px">
       ${auditores.map(a=>`<div class="sig"><div class="sig-box">${a.firma?`<img src="${a.firma}" alt="Firma de ${esc(a.n)}">`:''}</div><div class="sig-line">${esc(a.n)}${a.doc?`<br>C.C. ${esc(a.doc)}`:''}<br><span style="color:var(--muted)">Equipo auditor</span></div></div>`).join("")}
@@ -3214,6 +3305,20 @@ async function construirAnexos(e){
 function wrapTxt(t,n){ const w=t.split(' '), out=[]; let cur='';
   w.forEach(x=>{ if((cur+' '+x).trim().length>n && cur){ out.push(cur); cur=x; } else cur=(cur+' '+x).trim(); });
   if(cur) out.push(cur); return out; }
+/* ---- PESV: mapa de los pasos con su resultado (SVG, colores fijos para Word/PDF) ---- */
+const COL_RES={cumple:"#2f7d4f",no:"#c0392b",mejora:"#c58a2e",na:"#7a7a72"};
+function pasosSVG(e,items){
+  const cols=6, w=62, h=50, g=8, x0=10, y0=10, rows=Math.ceil(items.length/cols);
+  const W=x0*2+cols*w+(cols-1)*g, H=y0+rows*(h+g)+30;
+  let t='';
+  items.forEach((it,i)=>{
+    const v=e.ratings?.[it.c]?.v, x=x0+(i%cols)*(w+g), y=y0+Math.floor(i/cols)*(h+g), col=COL_RES[v]||"#e3e8ee", fg=v?"#ffffff":"#5a6a7a";
+    t+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${col}"/><text x="${x+w/2}" y="${y+22}" font-size="15" font-weight="700" fill="${fg}" text-anchor="middle">${it.c}</text><text x="${x+w/2}" y="${y+39}" font-size="9.5" fill="${fg}" text-anchor="middle">${v?({cumple:"Conforme",no:"No conforme",mejora:"Conf. O.M.",na:"No aplica"})[v]:"Pendiente"}</text>`;
+  });
+  const ley=[["cumple","Conforme"],["mejora","Con O.M."],["no","No conforme"],["na","No aplica"]];
+  ley.forEach(([k,l],i)=>{ const x=x0+i*104, y=H-16; t+=`<rect x="${x}" y="${y-9}" width="11" height="11" rx="2" fill="${COL_RES[k]}"/><text x="${x+16}" y="${y}" font-size="11" fill="#33475b">${l}</text>`; });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Plus Jakarta Sans, Arial, sans-serif">${t}</svg>`;
+}
 function radarSVG(grupos){
   if(!grupos.length) return '';
   const cx=200,cy=170,R=100,n=grupos.length;
@@ -3269,7 +3374,7 @@ function barsSVG(ciclos){
 let actaMode=null, actaSt=null;
 function asistSemilla(e){
   const l=entrevistasDe(e).filter(x=>x.n||x.d||x.c).map(x=>({n:x.n||"",d:x.d||"",c:x.c||"",r:x.r==='resp'?'resp':'ent',on:true}));
-  if(e.resp && !l.some(x=>x.r==='resp')) l.unshift({n:e.resp,d:"",c:"Responsable del SG-SST",r:"resp",on:true});
+  if(e.resp && !l.some(x=>x.r==='resp')) l.unshift({n:e.resp,d:"",c:TX(e).resp,r:"resp",on:true});
   return l;
 }
 function actaDatos(e,tipo){ const a=(e.actas&&e.actas[tipo])||{}; return {asist:Array.isArray(a.asist)?a.asist.map(x=>({...x})):asistSemilla(e), dur:a.dur||{}, nota:a.nota||"", guardada:!!(e.actas&&e.actas[tipo])}; }
@@ -3284,7 +3389,7 @@ function durTxt(d){
   const dd=+d.d||0, hh=+d.h||0; if(!dd&&!hh) return "";
   return [dd?pl(dd,"día","días"):"", hh?pl(hh,"hora","horas"):""].filter(Boolean).join(" y ");
 }
-const ROL_TXT=(tipo,r)=> r==='resp'?'Responsable del SG-SST':(tipo==='apertura'?'Entrevistado/a':'Otro asistente');
+const ROL_TXT=(tipo,r)=> r==='resp'?TX(curEmp()||DB.empresas.find(x=>x.id===reportEmpId)).resp:(tipo==='apertura'?'Entrevistado/a':'Otro asistente');
 
 function actaSelDur(){
   const v=document.getElementById("acDur").value;
@@ -3299,7 +3404,7 @@ function renderActaRows(){
       <input placeholder="N° de documento" value="${esc(x.d)}" oninput="actaSt.asist[${i}].d=this.value" inputmode="numeric" aria-label="Documento">
       <input placeholder="Cargo / rol" value="${esc(x.c)}" oninput="actaSt.asist[${i}].c=this.value" aria-label="Cargo">
       <select onchange="actaSt.asist[${i}].r=this.value" aria-label="Condición">
-        <option value="resp" ${x.r==='resp'?'selected':''}>Responsable SG-SST</option>
+        <option value="resp" ${x.r==='resp'?'selected':''}>${TX(DB.empresas.find(x=>x.id===(reportEmpId||currentId))).respC}</option>
         <option value="ent" ${x.r!=='resp'?'selected':''}>${tipo==='apertura'?'Entrevistado/a':'Otro asistente'}</option>
       </select>
       <button class="btn sec sm" type="button" onclick="actaSt.asist.splice(${i},1);renderActaRows()" title="Quitar" aria-label="Quitar">✕</button>
@@ -3373,9 +3478,16 @@ function renderActa(){
   const kv=(rows)=>`<table class="rep"><tbody>${rows.map(r=>`<tr><th style="width:32%">${r[0]}</th><td>${r[1]||por}</td></tr>`).join("")}</tbody></table>`;
   const tabla=(cols,rows,vacio)=> rows.length?`<table class="rep"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c||por}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<p style="font-size:13px;color:var(--muted)">${vacio}</p>`;
   let n=0; const sec=(t,body)=>`<div class="rep-sec"><h3>${++n}. ${t}</h3>${body}</div>`;
-  const s=computeScore(e), cat=categoria(s.pct), items=itemsForSet(e.set);
+  const s=computeScore(e), cat=categoria(s.pct,e), items=itemsForSet(e.set);
   const nc=items.filter(i=>e.ratings[i.c]?.v==="no"), om=items.filter(i=>e.ratings[i.c]?.v==="mejora");
-  const metodologia = ap ? `
+  const metodologia = esPesv(e) ? (ap ? `
+    <p>La auditoría verifica el diseño e implementación del Plan Estratégico de Seguridad Vial de la empresa frente a la metodología de la Resolución 40595 de 2022 del Ministerio de Transporte (<b>${esc(TX(e).setTxt(e))}</b>), en el marco de la Ley 1503 de 2011 y la Ley 2050 de 2020. Se aplican las siguientes técnicas:</p>
+    <ul><li><b>Revisión documental:</b> designaciones, política, diagnóstico, matriz de riesgos viales, programas, plan anual, registros de inspección y mantenimiento, indicadores y demás información del PESV.</li>
+    <li><b>Entrevistas:</b> al líder del PESV, a integrantes del comité de seguridad vial y a conductores y demás actores viales.</li>
+    <li><b>Observación directa:</b> recorrido por instalaciones, parqueaderos, vías internas, vehículos y equipos, cuando aplique.</li>
+    <li><b>Verificación de registros y muestreo</b> de evidencias que respalden cada criterio.</li></ul>
+    <p>Cada paso se desglosa en criterios de verificación que se califican como cumple, no cumple o no aplica. Toda calificación debe quedar soportada en evidencia objetiva.</p>`
+  : `<p>La auditoría se desarrolló como una verificación del diseño e implementación del PESV (<b>${esc(TX(e).setTxt(e))}</b>, Resolución 40595 de 2022) mediante revisión documental, entrevistas, observación directa y verificación de registros, con calificación por criterios de verificación. Las calificaciones se soportan en evidencia objetiva.</p>`) : ap ? `
     <p>La auditoría verifica el cumplimiento de los estándares mínimos del Sistema de Gestión de la Seguridad y Salud en el Trabajo que le corresponden a la empresa (<b>${e.set} estándares</b>, Resolución 0312 de 2019), en el marco del Decreto 1072 de 2015 (Libro 2, Parte 2, Título 4, Capítulo 6). Se aplican las siguientes técnicas:</p>
     <ul><li><b>Revisión documental:</b> políticas, procedimientos, matrices, programas, actas, indicadores y demás registros del SG-SST.</li>
     <li><b>Entrevistas:</b> a la persona responsable del SG-SST y a las demás personas que el equipo auditor considere necesarias.</li>
@@ -3388,11 +3500,11 @@ function renderActa(){
     ["<b>No conformidad</b>","Incumplimiento de un requisito legal, del estándar evaluado o de lo definido por la propia empresa. Obliga a plantear acciones para corregirlo y hace parte del plan de acción."],
     ["<b>Oportunidad de mejora</b>","El requisito se cumple, pero se observa una práctica que puede fortalecerse o que, de no atenderse, podría llevar a un incumplimiento futuro."],
     ["<b>Evidencia objetiva</b>","Información verificable (documentos, registros, observaciones o entrevistas) que respalda la calificación del requisito."]],"");
-  const noAplica=`<p>Un ítem o requisito se marca como <b>«No aplica»</b> únicamente cuando, por la actividad económica, el tamaño o las condiciones reales de la empresa, el requisito no puede exigirse. En todos los casos debe quedar una <b>justificación escrita</b> y, de ser posible, un soporte que la respalde. Conforme a la Tabla de valores y calificación (artículo 27, Resolución 0312 de 2019), el ítem que no aplica con justificación se califica con el valor máximo en la columna «No aplica». No se marca «No aplica» por falta de evidencia o por desconocimiento del requisito.</p>`;
+  const noAplica=esPesv(e)?`<p>Un paso o criterio se marca como <b>«No aplica»</b> únicamente cuando, por el nivel del PESV, la misionalidad o las condiciones reales de la empresa, no puede exigirse. En todos los casos debe quedar una <b>justificación escrita</b> y, de ser posible, un soporte que la respalde. No se marca «No aplica» por falta de evidencia o por desconocimiento del requisito.</p>`:`<p>Un ítem o requisito se marca como <b>«No aplica»</b> únicamente cuando, por la actividad económica, el tamaño o las condiciones reales de la empresa, el requisito no puede exigirse. En todos los casos debe quedar una <b>justificación escrita</b> y, de ser posible, un soporte que la respalde. Conforme a la Tabla de valores y calificación (artículo 27, Resolución 0312 de 2019), el ítem que no aplica con justificación se califica con el valor máximo en la columna «No aplica». No se marca «No aplica» por falta de evidencia o por desconocimiento del requisito.</p>`;
   const reglas=`<ol>
     <li><b>Información veraz.</b> Los documentos y respuestas entregados deben ser reales y estar vigentes.</li>
     <li><b>Evidencia objetiva.</b> Cada calificación se sustenta en evidencia presentada durante la auditoría o dentro del plazo que el equipo auditor y la empresa acuerden por escrito.</li>
-    <li><b>Disponibilidad.</b> La persona responsable del SG-SST y quienes sean requeridos estarán disponibles en el horario acordado.</li>
+    <li><b>Disponibilidad.</b> ${esPesv(e)?'El líder del PESV':'La persona responsable del SG-SST'} y quienes sean requeridos estarán disponibles en el horario acordado.</li>
     <li><b>Acceso.</b> El equipo auditor tendrá acceso a la información, instalaciones y personal necesarios, y cumplirá las normas de seguridad de la empresa durante los recorridos.</li>
     <li><b>Registro de evidencias.</b> Las fotografías, copias o capturas se toman con autorización de la empresa y se usan solo para la auditoría.</li>
     <li><b>Respeto y puntualidad.</b> Se mantiene un trato cordial, se respetan los tiempos y los celulares permanecen en silencio.</li>
@@ -3400,7 +3512,7 @@ function renderActa(){
     <li><b>Comunicación de resultados.</b> Los hallazgos preliminares se presentan en la reunión de cierre; la calificación definitiva consta en el informe.</li>
     <li><b>Cambios.</b> Cualquier ajuste al alcance, horario o participantes se acuerda y se deja por escrito.</li></ol>`;
   const conf=`<p>Durante la auditoría el equipo auditor accederá a información de la empresa y de sus trabajadores (documentos, registros y datos personales, incluidos datos sensibles relacionados con la salud). Las partes acuerdan lo siguiente:</p>
-    <ol><li>El equipo auditor usará la información <b>únicamente para los fines de la auditoría del SG-SST</b> y no la divulgará a terceros sin autorización de la empresa, salvo requerimiento de autoridad competente.</li>
+    <ol><li>El equipo auditor usará la información <b>únicamente para los fines de la auditoría ${TX(e).del}</b> y no la divulgará a terceros sin autorización de la empresa, salvo requerimiento de autoridad competente.</li>
     <li>Los datos personales se tratarán conforme a la <b>Ley 1581 de 2012</b> y sus normas reglamentarias.</li>
     <li>Los soportes se custodiarán con medidas razonables de seguridad y se conservarán, devolverán o eliminarán según lo pactado con la empresa.</li>
     <li>El informe y sus anexos son de <b>uso y custodia exclusiva de la empresa auditada</b>, que se abstendrá de publicarlos en páginas públicas de internet o repositorios abiertos.</li>
@@ -3415,26 +3527,26 @@ function renderActa(){
     <p style="margin-top:8px;font-size:12.5px"><i>Los hallazgos aquí presentados son <b>preliminares</b>. Podrán modificarse según el análisis del auditor al elaborar el informe, cuando se encuentren elementos que permitan reevaluar las evidencias objetivas.</i></p>`;
 
   const info = kv([["Fecha y hora",esc(fh)],["Departamento",esc(e.depto)],["Ciudad / municipio",esc(e.muni)],["Lugar",esc(e.dir)],
-    ["Tipo de reunión",ap?"Apertura de la auditoría del SG-SST":"Cierre de la auditoría del SG-SST"]].concat(ap?[["Tiempo estimado de la auditoría",esc(durTxt(d.dur))||'<span style="color:#999">Por definir</span>']]:[]));
-  const empresa = kv([["Razón social",esc(e.razon)],["NIT",esc(e.nit)],["Actividad económica",esc(e.actividad)],["Clase de riesgo",e.riesgo?`Riesgo ${esc(e.riesgo)}`:""],
-    ["N.° de trabajadores",esc(e.trab)],["Estándares aplicables",`${e.set} (Resolución 0312 de 2019)`],["Dirección",esc(e.dir)]]);
+    ["Tipo de reunión",(ap?"Apertura de la auditoría ":"Cierre de la auditoría ")+TX(e).del]].concat(ap?[["Tiempo estimado de la auditoría",esc(durTxt(d.dur))||'<span style="color:#999">Por definir</span>']]:[]));
+  const empresa = kv([["Razón social",esc(e.razon)],["NIT",esc(e.nit)],["Actividad económica",esc(e.actividad)],...(esPesv(e)?[["Vehículos / conductores",[e.veh&&`${esc(e.veh)} vehículos`,e.cond&&`${esc(e.cond)} conductores`].filter(Boolean).join(" · ")]]:[["Clase de riesgo",e.riesgo?`Riesgo ${esc(e.riesgo)}`:""]]),
+    ["N.° de trabajadores",esc(e.trab)],[esPesv(e)?"Nivel del PESV":"Estándares aplicables",TX(e).setLargo(e)],["Dirección",esc(e.dir)]]);
   const equipo = tabla(["Nombre","Documento","Profesión / formación"],aud.map(a=>[esc(a.nombre),a.doc?`C.C. ${esc(a.doc)}`:"",esc([a.prof,a.curso?`Curso de SG-SST${a.cursoHoras?' de '+a.cursoHoras+' horas':''}`:'',a.audCurso?'Curso de auditor':''].filter(Boolean).join(' · '))]),"Sin equipo auditor registrado (selecciónalo en «Editar datos»).");
-  const tResp = tabla(["Nombre","Documento","Cargo"],resp.map(x=>[esc(x.n),x.d?`C.C. ${esc(x.d)}`:"",esc(x.c)]),"Sin responsable del SG-SST registrado.");
+  const tResp = tabla(["Nombre","Documento","Cargo"],resp.map(x=>[esc(x.n),x.d?`C.C. ${esc(x.d)}`:"",esc(x.c)]),`Sin ${TX(e).resp.toLowerCase()} registrado.`);
   const tEnt = tabla(["Nombre","Documento","Cargo / rol"],otros.map(x=>[esc(x.n),x.d?`C.C. ${esc(x.d)}`:"",esc(x.c)]),ap?"Sin personas entrevistadas registradas.":"Sin otros asistentes registrados.");
 
-  let body = sec("Información general",info)+sec("Datos de la empresa",empresa)+sec("Equipo auditor",equipo)+sec("Responsable(s) del SG-SST",tResp)
+  let body = sec("Información general",info)+sec("Datos de la empresa",empresa)+sec("Equipo auditor",equipo)+sec(esPesv(e)?"Líder del PESV":"Responsable(s) del SG-SST",tResp)
     +sec(ap?"Personas entrevistadas":"Otros asistentes",tEnt)+sec("Metodología de la auditoría",metodologia);
   if(ap) body += sec("Conceptos básicos",conceptos)+sec("Casos en que se marca «No aplica»",noAplica)+sec("Reglas mínimas esenciales",reglas);
   else body += sec("Hallazgos preliminares",hall);
   body += sec("Acuerdo de confidencialidad",conf);
   if(ap) body += sec("Observaciones", `<div id="actaObs" class="acta-obs" contenteditable="true" role="textbox" aria-label="Observaciones del acta" data-ph="Haz clic aquí para escribir observaciones…">${esc(d.nota)}</div><div class="no-print" style="font-size:11.5px;color:var(--muted)">Escribe directamente; se guarda automáticamente. Si lo dejas vacío, se imprime con renglones para escribir a mano.</div>`);
 
-  const firmantes=[...aud.map(a=>({n:a.nombre,d:a.doc,r:"Equipo auditor"})),...resp.map(x=>({n:x.n,d:x.d,r:"Responsable del SG-SST"+(x.c?` · ${x.c}`:"")})),...otros.map(x=>({n:x.n,d:x.d,r:ROL_TXT(tipo,x.r)+(x.c?` · ${x.c}`:"")}))];
+  const firmantes=[...aud.map(a=>({n:a.nombre,d:a.doc,r:"Equipo auditor"})),...resp.map(x=>({n:x.n,d:x.d,r:TX(e).resp+(x.c?` · ${x.c}`:"")})),...otros.map(x=>({n:x.n,d:x.d,r:ROL_TXT(tipo,x.r)+(x.c?` · ${x.c}`:"")}))];
   const firmas=`<div class="firmas multi"><div class="rep-sec" style="margin-bottom:0"><h3>${++n}. Firmas de los asistentes</h3></div>
     <div class="sign">${firmantes.map(f=>`<div class="sig"><div class="sig-box"></div><div class="sig-line">${esc(f.n)||'&nbsp;'}${f.d?`<br>C.C. ${esc(f.d)}`:''}<br><span style="color:var(--muted)">${esc(f.r)}</span></div></div>`).join("")||'<p style="font-size:13px;color:var(--muted)">Sin asistentes registrados.</p>'}</div></div>`;
 
   document.getElementById("reportArea").innerHTML=`<div class="acta">
-    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:''}<div class="t">ACTA DE ${ap?'APERTURA':'CIERRE'} DE AUDITORÍA<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">Sistema de Gestión de la Seguridad y Salud en el Trabajo</span></div></div>
+    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:''}<div class="t">ACTA DE ${ap?'APERTURA':'CIERRE'} DE AUDITORÍA<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${TX(e).sistema}</span></div></div>
     ${body}${firmas}
     <div class="footer-note"><b>Documento generado por la empresa Saber Laboral S.A.S.</b> · Confidencial; de uso y custodia exclusiva de la empresa que lo recibe.</div></div>`;
   const ob=document.getElementById("actaObs");
@@ -3530,7 +3642,7 @@ async function exportWord(){
   const blob=new Blob([mht],{type:"application/msword"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download=`${actaMode?'Acta_'+actaMode:'Informe_SGSST'}_${(e?.razon||'auditoria').replace(/[^a-z0-9]/gi,'_')}.doc`;
+  a.download=`${actaMode?'Acta_'+actaMode:'Informe_'+TX(e).archivo}_${(e?.razon||'auditoria').replace(/[^a-z0-9]/gi,'_')}.doc`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   toast(actaMode?"Acta Word descargada":"Informe Word descargado");
@@ -3809,7 +3921,7 @@ document.addEventListener("keydown",ev=>{ const bg=document.getElementById("evBg
   ajustarFijo(); abrir(false); marcarRail("viewDash");
 })();
 /* ---- Novedades: una vez por usuario y versión (se guarda en su cuenta, no en el navegador) ---- */
-const NOVEDADES_VER="2026-11-22";
+const NOVEDADES_VER="2026-11-29";
 function abrirNovedades(){ const bg=document.getElementById("novBg"); bg.classList.add("open"); bg.scrollTop=0; setTimeout(()=>{ document.getElementById("novOk").focus({preventScroll:true}); bg.scrollTop=0; },40); }
 function cerrarNovedades(){
   document.getElementById("novBg").classList.remove("open");
