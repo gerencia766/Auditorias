@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saber Laboral · Plataforma de auditorías SG-SST y PESV</title>
+<meta name="description" content="Audita el SG-SST con la Resolución 0312 de 2019 y el Decreto 1072 de 2015: evaluación ítem por ítem, hallazgos, plan de acción, actas con firmas e informe en Word y PDF. Software + consultoría de Saber Laboral.">
+<meta name="theme-color" content="#0b2440">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saber Laboral">
+<meta property="og:title" content="Auditorías SST claras, trazables y a tiempo · Saber Laboral">
+<meta property="og:description" content="Plataforma de auditoría SG-SST y PESV con el respaldo de consultores expertos.">
+<meta property="og:url" content="https://gerencia766.github.io/Auditorias/plataforma.html">
+<meta property="og:image" content="https://gerencia766.github.io/Auditorias/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo-transparente.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2440; --navy-2:#0f3157; --navy-3:#14528a;
+  --blue:#1D71B8; --blue-2:#15578f; --sky:#e8f2fa;
+  --turq:#05DEC2; --teal:#0b8f99;
+  --ink:#0f1d31; --muted:#56667c; --line:#e2e9f2; --bg:#f6f8fb; --white:#fff;
+  --ok:#14a37f; --warn:#e3a21a; --bad:#e2554b;
+  --r:20px; --shadow:0 30px 60px -30px rgba(11,36,64,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--turq))}
+h2.title{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:14px 0 16px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--navy-3));color:#fff;box-shadow:0 14px 30px -12px rgba(29,113,184,.7)}
+.btn-primary:hover{box-shadow:0 18px 36px -12px rgba(29,113,184,.85)}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#c7d4e4}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-outline-light{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.nav .logo img{height:58px;width:auto}
+.nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:600;color:#33445b}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta .btn{padding:11px 18px;font-size:14px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;border-radius:12px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--navy);margin:4px auto;border-radius:2px;transition:.3s}
+.mobile-menu{display:none}
+
+/* HERO */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden;background:
+  radial-gradient(800px 500px at 88% 8%, rgba(29,113,184,.16), transparent 60%),
+  radial-gradient(700px 420px at 0% 30%, rgba(5,222,194,.12), transparent 60%),
+  linear-gradient(180deg,#f3f8fd 0%,#fff 75%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,36,64,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,36,64,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:56px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-size:13.5px;font-weight:600;color:#33445b;box-shadow:0 8px 24px -16px rgba(11,36,64,.4)}
+.pill b{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:24px auto 22px;max-width:980px;color:var(--navy)}
+.hero h1 .serif{font-size:1.08em;background:linear-gradient(100deg,var(--blue) 10%,var(--teal) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:720px;margin:0 auto}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.norms{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.norm{font-size:12.5px;font-weight:600;color:var(--navy-3);background:rgba(29,113,184,.08);border:1px solid rgba(29,113,184,.16);padding:6px 12px;border-radius:999px}
+
+/* MOCKUP */
+.mock-wrap{position:relative;max-width:1080px;margin:0 auto;perspective:1800px}
+.mock{position:relative;border-radius:18px;background:#fff;border:1px solid #dbe4ef;box-shadow:0 50px 100px -40px rgba(11,36,64,.45),0 0 0 8px rgba(255,255,255,.6);overflow:hidden;transform:rotateX(8deg) scale(.97);transform-origin:center top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);text-align:left}
+.mock.in{transform:rotateX(0) scale(1)}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f8fafc}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#e5e9ef}
+.mock-bar i:nth-child(1){background:#ff6058}.mock-bar i:nth-child(2){background:#ffbd2e}.mock-bar i:nth-child(3){background:#28c941}
+.mock-url{margin-left:14px;flex:1;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;color:#7b8aa0;padding:5px 12px;display:flex;align-items:center;gap:8px}
+.mock-body{display:grid;grid-template-columns:200px 1fr;min-height:470px}
+.mock-side{background:var(--navy);color:#c9d6e6;padding:18px 12px;font-size:13px}
+.mock-side .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;padding:4px 8px 18px;font-size:14px}
+.mock-side .brand span{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--turq));display:grid;place-items:center;font-size:12px}
+.mock-side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;margin-bottom:3px}
+.mock-side a.on{background:rgba(255,255,255,.1);color:#fff}
+.mock-side a i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+.mock-main{padding:22px 24px;background:#fbfcfe}
+.mock-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.mock-head h4{font-size:18px;color:var(--navy);letter-spacing:-.01em}
+.mock-head small{color:#7b8aa0;font-size:12.5px}
+.tag{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#e6f7f1;color:#0d7a5e;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{display:block;font-size:11.5px;color:#7b8aa0;font-weight:600;margin-bottom:6px}
+.kpi b{font-size:24px;color:var(--navy);letter-spacing:-.02em}
+.kpi .sub{font-size:11.5px;color:var(--ok);font-weight:700}
+.gauge{display:flex;align-items:center;gap:14px}
+.gauge svg{width:70px;height:70px;flex:none}
+.gauge circle{fill:none;stroke-width:9}
+.gauge .trk{stroke:#e8eef5}
+.gauge .val{stroke:url(#g1);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) .4s}
+.mock.in .gauge .val{stroke-dashoffset:27}
+.mock-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h5{font-size:12.5px;color:var(--navy);margin-bottom:12px;display:flex;justify-content:space-between}
+.panel h5 span{color:#7b8aa0;font-weight:600}
+.bar{margin-bottom:11px}
+.bar div{display:flex;justify-content:space-between;font-size:12px;color:#44546a;margin-bottom:5px;font-weight:600}
+.bar u{display:block;height:7px;border-radius:9px;background:#edf2f7;overflow:hidden;text-decoration:none}
+.bar u em{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--turq));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.mock.in .bar u em{width:var(--w)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.row:last-child{border:0}
+.row .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.row p{flex:1;color:#33445b;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:#7b8aa0;font-size:11.5px;white-space:nowrap}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--navy);text-align:left;animation:bob 6s ease-in-out infinite}
+.float small{display:block;color:#7b8aa0;font-weight:500;font-size:11.5px}
+.float .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.float.f1{left:-46px;top:150px}
+.float.f2{right:-40px;top:70px;animation-delay:-2s}
+.float.f3{right:-24px;bottom:40px;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* LOGOS / NORMAS STRIP */
+.strip{padding:34px 0;border-block:1px solid var(--line);background:#fff}
+.strip .wrap{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:center}
+.strip p{font-size:13px;color:var(--muted);font-weight:600}
+.strip .items{display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
+.strip .items span{font-weight:800;color:#8a99ad;font-size:15px;letter-spacing:-.01em}
+.strip .items span em{font-style:normal;font-weight:500;font-size:12.5px;display:block;color:#a6b3c3}
+
+/* SECTIONS */
+section{position:relative}
+.sec{padding:110px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head.center .lead{margin-inline:auto}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfdbea;background:#fff}
+.card h3{font-size:20px;letter-spacing:-.015em;color:var(--navy);margin:16px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--blue)}
+.ico svg{width:22px;height:22px}
+.c-3{grid-column:span 3}.c-2{grid-column:span 2}.c-4{grid-column:span 4}
+.card.dark{background:linear-gradient(150deg,var(--navy) 0%,#123a66 100%);border-color:transparent;color:#d3dfee}
+.card.dark h3{color:#fff}.card.dark p{color:#b5c6db}
+.card.dark .ico{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:var(--turq)}
+.card.dark:hover{background:linear-gradient(150deg,var(--navy) 0%,#123a66 100%)}
+.mini{margin-top:22px;display:grid;gap:8px}
+.mini-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;color:#33445b}
+.mini-item b{margin-left:auto;white-space:nowrap;flex:none;font-size:11.5px;padding:3px 9px;border-radius:999px}
+.b-ok{background:#e6f7f1;color:#0d7a5e}.b-no{background:#fdeceb;color:#b8392f}.b-na{background:#eef2f7;color:#5d6d82}
+.card.dark .mini-item{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#dce6f2}
+.doc{margin-top:22px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px;display:grid;gap:7px;box-shadow:0 20px 30px -24px rgba(11,36,64,.5)}
+.doc i{display:block;height:7px;border-radius:5px;background:#e8eef5}
+.doc i.h{height:10px;width:55%;background:var(--navy)}
+.doc .chips{display:flex;gap:6px;margin-top:4px}
+.doc .chips span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:7px;background:var(--sky);color:var(--blue-2)}
+.cal{margin-top:20px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal span{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.06);font-size:11px;display:grid;place-items:center;color:#9fb3cc}
+.cal span.ev{background:linear-gradient(135deg,var(--blue),var(--turq));color:#fff;font-weight:700}
+.cal span.ev2{background:rgba(5,222,194,.25);color:#fff;font-weight:700}
+.avatars{display:flex;margin-top:20px}
+.avatars span{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.avatars span:first-child{margin-left:0}
+.card:hover .avatars span{border-color:#fff}
+
+/* STEPS */
+.steps-sec{background:linear-gradient(180deg,var(--navy) 0%,#0a1d35 100%);color:#c9d6e6;overflow:hidden}
+.steps-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0%,rgba(29,113,184,.35),transparent 70%),radial-gradient(500px 300px at 10% 100%,rgba(5,222,194,.15),transparent 70%);pointer-events:none}
+.steps-sec .eyebrow{color:var(--turq)}
+.steps-sec h2.title{color:#fff}
+.steps-sec .lead{color:#a9bbd1}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps::before{content:"";position:absolute;top:31px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,rgba(5,222,194,.5),rgba(29,113,184,.5),transparent)}
+.step{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--r);padding:26px 22px;backdrop-filter:blur(6px)}
+.step .n{width:62px;height:62px;border-radius:18px;margin:-58px 0 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-weight:800;font-size:20px;box-shadow:0 14px 30px -12px rgba(5,222,194,.6);position:relative}
+.step h3{color:#fff;font-size:18.5px;margin-bottom:8px}
+.step p{font-size:14.5px;color:#a9bbd1}
+.steps-wrap{padding-top:40px}
+
+/* MODULES */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mod{position:relative;border-radius:24px;padding:36px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.mod::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;top:-140px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.mod.sst{--glow:rgba(29,113,184,.18)}.mod.pesv{--glow:rgba(11,143,153,.18)}
+.mod-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mod-badge{font-weight:800;font-size:13px;padding:8px 14px;border-radius:12px;color:#fff}
+.sst .mod-badge{background:var(--blue)}.pesv .mod-badge{background:var(--teal)}
+.status{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.live{background:#e6f7f1;color:#0d7a5e}
+.status.soon{background:#fff5e0;color:#a5700b}
+.mod h3{font-size:26px;letter-spacing:-.02em;color:var(--navy);margin-bottom:10px}
+.mod p{color:var(--muted)}
+.mod ul{list-style:none;margin:22px 0 0;display:grid;gap:10px}
+.mod li{display:flex;gap:10px;font-size:15px;color:#33445b;font-weight:500}
+.mod li svg{flex:none;width:20px;height:20px;color:var(--ok);margin-top:2px}
+.mod .laws{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.mod .laws span{font-size:12px;font-weight:600;color:#44546a;background:var(--bg);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+
+/* RATING SCALE */
+.scale{margin-top:64px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:44px}
+.scale h3{font-size:28px;letter-spacing:-.02em;color:var(--navy);line-height:1.15;margin:12px 0}
+.scale p{color:var(--muted)}
+.levels{display:grid;gap:12px}
+.level{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.level b{font-size:15px;font-weight:800;text-align:center;padding:8px 0;border-radius:10px;color:#fff}
+.level strong{display:block;color:var(--navy);font-size:15.5px}
+.level small{color:var(--muted);font-size:13.5px}
+
+/* CONSULTING */
+.duo{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .3s,transform .3s}
+.svc:hover{border-color:#bcd0e6;transform:translateY(-2px)}
+.svc .ico{width:40px;height:40px;border-radius:12px;flex:none;background:var(--sky);border:0}
+.svc .ico svg{width:20px;height:20px}
+.svc h4{font-size:15.5px;color:var(--navy);margin-bottom:3px}
+.svc p{font-size:13.5px;color:var(--muted)}
+.pillars{display:grid;gap:16px;margin-top:32px}
+.pillar{display:flex;gap:16px;align-items:flex-start}
+.pillar .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;line-height:1;color:var(--blue);min-width:40px}
+.pillar h4{color:var(--navy);font-size:17px;margin-bottom:3px}
+.pillar p{color:var(--muted);font-size:15px}
+
+/* FAQ */
+.faq-sec{background:var(--bg)}
+.faq{max-width:840px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 24px;transition:box-shadow .3s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:16.5px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:28px;height:28px;flex:none;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D71B8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--muted);font-size:15.5px;max-width:720px}
+
+/* CTA */
+.cta{padding:110px 0}
+.cta-box{position:relative;overflow:hidden;border-radius:32px;padding:72px 48px;text-align:center;color:#fff;background:linear-gradient(135deg,#0b2440 0%,#14528a 55%,#0b8f99 100%)}
+.cta-box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%)}
+.cta-box > *{position:relative}
+.cta-box h2{font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:760px;margin:0 auto 18px}
+.cta-box h2 .serif{color:var(--turq)}
+.cta-box p{color:#c9d9ec;font-size:18px;max-width:560px;margin:0 auto 32px}
+.cta-box .hero-ctas{margin-top:0}
+
+/* FOOTER */
+footer{background:#081a30;color:#93a7c0;padding:64px 0 34px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot img{height:74px;width:auto;margin-bottom:16px}
+.foot h5{color:#fff;font-size:14px;margin-bottom:14px}
+.foot a{display:block;margin-bottom:9px;transition:color .2s}
+.foot a:hover{color:#fff}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:13px}
+
+/* WHATSAPP FAB */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:none;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.mock{transform:none}}
+
+/* RESPONSIVE */
+@media (max-width:1100px){.float{display:none}}
+@media (max-width:980px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .burger{display:block}
+  .mobile-menu{position:fixed;inset:76px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 22px;display:grid;gap:4px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s;z-index:49;box-shadow:0 20px 40px -20px rgba(11,36,64,.3)}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:10px;justify-content:center}
+  .bento{grid-template-columns:1fr 1fr}
+  .c-2,.c-3,.c-4{grid-column:span 1}
+  .c-wide{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr;row-gap:56px}
+  .steps::before{display:none}
+  .mods,.duo,.scale{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .hero{padding:120px 0 64px}
+  .nav-cta .btn-primary{display:none}
+  .sec,.cta{padding:76px 0}
+  .bento,.services{grid-template-columns:1fr}
+  .c-wide{grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .kpis .kpi:first-child{grid-column:span 3}
+  .kpi b{font-size:20px}
+  .mock-grid{grid-template-columns:1fr}
+  .mock-main{padding:16px}
+  .mock-url{display:none}
+  .mod,.scale{padding:26px}
+  .level{grid-template-columns:78px 1fr}
+  .cta-box{padding:52px 22px;border-radius:24px}
+  .foot{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Saber Laboral, inicio"><img src="logo-transparente.png" alt="Saber Laboral"></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#plataforma">Plataforma</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#consultoria">Consultoría</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="index.html" class="btn btn-ghost">Ingresar</a>
+      <a href="#" class="btn btn-primary js-demo">Agenda una demo</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="#plataforma">Plataforma</a>
+  <a href="#como-funciona">Cómo funciona</a>
+  <a href="#modulos">Módulos</a>
+  <a href="#consultoria">Consultoría</a>
+  <a href="#preguntas">Preguntas</a>
+  <a href="index.html">Ingresar a la plataforma</a>
+  <a href="#" class="btn btn-primary js-demo">Agenda una demo</a>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv"><b>NUEVO</b> Plataforma de auditorías SG-SST · PESV en camino</span>
+      <h1 class="rv d1">Auditorías SST <span class="serif">claras, trazables</span> y a tiempo.</h1>
+      <p class="sub rv d2">Evalúa el Sistema de Gestión ítem por ítem, registra hallazgos con evidencia y entrega un informe profesional en Word o PDF. Todo tu equipo trabaja sobre la misma auditoría, con el respaldo de los consultores de Saber Laboral.</p>
+      <div class="hero-ctas rv d3">
+        <a href="#" class="btn btn-primary js-demo">Agenda tu demo guiada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#plataforma" class="btn btn-ghost">Ver la plataforma</a>
+      </div>
+      <div class="norms rv d4">
+        <span class="norm">Decreto 1072 de 2015</span>
+        <span class="norm">Resolución 0312 de 2019</span>
+        <span class="norm">Resolución 40595 de 2022 · PESV</span>
+      </div>
+    </div>
+
+    <div class="mock-wrap rv d2">
+      <div class="mock" id="mock" aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D71B8"/><stop offset="1" stop-color="#05DEC2"/></linearGradient></defs></svg>
+        <div class="mock-bar"><i></i><i></i><i></i>
+          <div class="mock-url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9aa8ba" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>auditorias · saber laboral</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <div class="brand"><span>SL</span>Auditor SG-SST</div>
+            <a class="on"><i></i>Panel de auditorías</a>
+            <a><i></i>Auditar</a>
+            <a><i></i>Hallazgos</a>
+            <a><i></i>Plan de acción</a>
+            <a><i></i>Acta y firmas</a>
+            <a><i></i>Informe</a>
+            <a><i></i>Calendario</a>
+            <a><i></i>Perfiles de auditores</a>
+          </div>
+          <div class="mock-main">
+            <div class="mock-head">
+              <div><h4>Empresa de ejemplo S.A.S.</h4><small>Auditoría al SG-SST · Res. 0312 de 2019 · Estándares para empresas de más de 50 trabajadores</small></div>
+              <span class="tag">● En curso</span>
+            </div>
+            <div class="kpis">
+              <div class="kpi gauge">
+                <svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="32"/><circle class="val" cx="40" cy="40" r="32"/></svg>
+                <div><small>Calificación</small><b>86,5%</b><div class="sub">Aceptable</div></div>
+              </div>
+              <div class="kpi"><small>Ítems evaluados</small><b>60/60</b></div>
+              <div class="kpi"><small>No conformidades</small><b>4</b></div>
+              <div class="kpi"><small>Oport. de mejora</small><b>7</b></div>
+            </div>
+            <div class="mock-grid">
+              <div class="panel">
+                <h5>Cumplimiento por ciclo PHVA <span>peso</span></h5>
+                <div class="bar"><div><span>I. Planear</span><span>22 / 25</span></div><u><em style="--w:88%"></em></u></div>
+                <div class="bar"><div><span>II. Hacer</span><span>52 / 60</span></div><u><em style="--w:86%"></em></u></div>
+                <div class="bar"><div><span>III. Verificar</span><span>5 / 5</span></div><u><em style="--w:100%"></em></u></div>
+                <div class="bar"><div><span>IV. Actuar</span><span>7,5 / 10</span></div><u><em style="--w:75%"></em></u></div>
+              </div>
+              <div class="panel">
+                <h5>Hallazgos recientes <span>estado</span></h5>
+                <div class="row"><span class="dot" style="background:var(--bad)"></span><p>Matriz de peligros sin actualizar</p><small>NC</small></div>
+                <div class="row"><span class="dot" style="background:var(--warn)"></span><p>Plan de emergencias sin simulacro</p><small>OM</small></div>
+                <div class="row"><span class="dot" style="background:var(--ok)"></span><p>Acción anterior verificada eficaz</p><small>Cerrada</small></div>
+                <div class="row"><span class="dot" style="background:var(--warn)"></span><p>Indicadores sin análisis de tendencia</p><small>OM</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1" aria-hidden="true"><span class="ic" style="background:#e6f7f1;color:#0d7a5e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div>Informe listo<small>Word · PDF con logos</small></div></div>
+      <div class="float f2" aria-hidden="true"><span class="ic" style="background:var(--sky);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div>3 auditores<small>editando la misma auditoría</small></div></div>
+      <div class="float f3" aria-hidden="true"><span class="ic" style="background:#fff5e0;color:#a5700b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div>Acta firmada<small>por los asistentes</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRIP ===== -->
+<div class="strip">
+  <div class="wrap">
+    <p>Construida sobre la normatividad colombiana vigente</p>
+    <div class="items">
+      <span>Decreto 1072<em>de 2015</em></span>
+      <span>Res. 0312<em>de 2019</em></span>
+      <span>Ley 1503<em>de 2011</em></span>
+      <span>Ley 2050<em>de 2020</em></span>
+      <span>Res. 40595<em>de 2022</em></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PLATAFORMA ===== -->
+<section class="sec" id="plataforma">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">La plataforma</span>
+      <h2 class="title">Todo lo que una auditoría necesita, <span class="serif" style="color:var(--blue)">en un solo lugar.</span></h2>
+      <p class="lead">Dejas atrás la hoja de cálculo, el Word armado a mano y las fotos perdidas en el chat. Desde la planeación hasta el informe final, cada paso queda registrado.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card c-3 c-wide rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Evaluación ítem por ítem</h3>
+        <p>Los estándares mínimos de la Resolución 0312 con su tabla de valores (Artículo 27). La calificación se calcula sola mientras auditas, un ítem a la vez o todos a la vista.</p>
+        <div class="mini">
+          <div class="mini-item">1.1.1 Responsable del SG-SST <b class="b-ok">Cumple</b></div>
+          <div class="mini-item">2.1.1 Política de SST firmada y divulgada <b class="b-ok">Cumple</b></div>
+          <div class="mini-item">4.1.2 Identificación de peligros con participación <b class="b-no">No cumple</b></div>
+        </div>
+      </article>
+
+      <article class="card dark c-3 c-wide rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Hallazgos con evidencia y plan de acción</h3>
+        <p>Clasifica no conformidades y oportunidades de mejora, adjunta fotos como soporte y convierte cada hallazgo en una acción con responsable y fecha.</p>
+        <div class="mini">
+          <div class="mini-item">NC · Matriz de peligros desactualizada <b class="b-no">Abierta</b></div>
+          <div class="mini-item">OM · Divulgación del plan de emergencias <b class="b-na">En plan</b></div>
+          <div class="mini-item">📷 3 evidencias fotográficas adjuntas <b class="b-ok">Anexo</b></div>
+        </div>
+      </article>
+
+      <article class="card c-2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Informe profesional</h3>
+        <p>Portada con tu logo y el del cliente, metodología, fortalezas, debilidades, conclusiones y anexos. Se descarga en Word o PDF.</p>
+        <div class="doc"><i class="h"></i><i></i><i style="width:85%"></i><i style="width:70%"></i><div class="chips"><span>.docx</span><span>.pdf</span></div></div>
+      </article>
+
+      <article class="card c-2 rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>Actas con firmas</h3>
+        <p>Registra asistentes de la apertura y el cierre, carga las firmas y genera el acta lista para archivar.</p>
+        <div class="avatars"><span style="background:#1D71B8">MA</span><span style="background:#0b8f99">CR</span><span style="background:#14528a">EM</span><span style="background:#e3a21a">+2</span></div>
+      </article>
+
+      <article class="card dark c-2 c-wide rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Calendario del equipo</h3>
+        <p>Ve quién audita qué y cuándo. Se sincroniza con Google Calendar.</p>
+        <div class="cal"><span>3</span><span>4</span><span class="ev">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="ev2">12</span><span>13</span><span class="ev">14</span><span>15</span><span>16</span></div>
+      </article>
+
+      <article class="card c-4 c-wide rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
+        <h3>Mejora continua que se puede demostrar</h3>
+        <p>Compara automáticamente con la auditoría anterior y verifica la eficacia de las acciones que quedaron abiertas. Tu cliente ve en cifras cuánto avanzó de un año a otro.</p>
+      </article>
+
+      <article class="card c-2 c-wide rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Trabajo en equipo</h3>
+        <p>Panel con el encargado de cada auditoría, varios auditores sobre la misma y perfiles con soportes de competencia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CÓMO FUNCIONA ===== -->
+<section class="sec steps-sec" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="title">De la planeación al informe, <span class="serif">en cuatro pasos.</span></h2>
+      <p class="lead">La herramienta te guía en el orden en que se hace una auditoría real, así nadie se salta un requisito.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps">
+        <div class="step rv"><div class="n">01</div><h3>Planea</h3><p>Datos de la empresa, objetivo, alcance, criterios y equipo auditor. Queda agendada en el calendario.</p></div>
+        <div class="step rv d1"><div class="n">02</div><h3>Audita</h3><p>Evalúa cada estándar con su peso. La herramienta te lleva al siguiente pendiente para que no se escape nada.</p></div>
+        <div class="step rv d2"><div class="n">03</div><h3>Documenta</h3><p>Hallazgos, evidencias fotográficas, plan de acción y acta de cierre firmada por los asistentes.</p></div>
+        <div class="step rv d3"><div class="n">04</div><h3>Entrega</h3><p>Descarga el informe con la calificación, el comparativo con el año anterior y todos los anexos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MÓDULOS ===== -->
+<section class="sec" id="modulos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Módulos</span>
+      <h2 class="title">Una herramienta por <span class="serif" style="color:var(--blue)">cada sistema</span> que auditas.</h2>
+      <p class="lead">Cada módulo sigue la norma que le corresponde y comparte el mismo equipo, calendario y perfiles de auditor.</p>
+    </div>
+    <div class="mods">
+      <article class="mod sst rv">
+        <div class="mod-top"><span class="mod-badge">SG-SST</span><span class="status live">Disponible</span></div>
+        <h3>Auditoría al Sistema de Gestión de SST</h3>
+        <p>Evalúa el sistema frente a los requisitos legales vigentes y entrega la calificación oficial de los estándares mínimos.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tabla de valores y calificación del Artículo 27</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hallazgos, plan de acción y registro fotográfico</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Actas, cierre e informe con logos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Comparativo con la auditoría anterior</li>
+        </ul>
+        <div class="laws"><span>Decreto 1072 de 2015</span><span>Resolución 0312 de 2019</span></div>
+      </article>
+      <article class="mod pesv rv d1">
+        <div class="mod-top"><span class="mod-badge">PESV</span><span class="status soon">En desarrollo</span></div>
+        <h3>Plan Estratégico de Seguridad Vial</h3>
+        <p>Verifica el diseño e implementación del PESV de la organización, paso a paso según la metodología oficial.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Evaluación por pasos de la metodología</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hallazgos y plan de acción</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Informe final de auditoría</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mismo equipo, calendario y perfiles</li>
+        </ul>
+        <div class="laws"><span>Ley 1503 de 2011</span><span>Ley 2050 de 2020</span><span>Resolución 40595 de 2022</span></div>
+      </article>
+    </div>
+
+    <div class="scale rv">
+      <div>
+        <span class="eyebrow">Calificación automática</span>
+        <h3>El resultado que tu cliente necesita, sin hacer cuentas.</h3>
+        <p>Cada ítem suma su peso y la plataforma clasifica el sistema según los rangos de la Resolución 0312 de 2019, con las acciones que corresponden a cada nivel.</p>
+      </div>
+      <div class="levels">
+        <div class="level"><b style="background:var(--bad)">&lt; 60%</b><div><strong>Crítico</strong><small>Plan de mejoramiento inmediato y seguimiento de la ARL.</small></div></div>
+        <div class="level"><b style="background:var(--warn)">60 – 85%</b><div><strong>Moderadamente aceptable</strong><small>Plan de mejoramiento y reporte a la ARL.</small></div></div>
+        <div class="level"><b style="background:var(--ok)">&gt; 85%</b><div><strong>Aceptable</strong><small>Mantener la calificación e incluir mejoras en el plan anual.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSULTORÍA ===== -->
+<section class="sec" id="consultoria" style="padding-top:20px">
+  <div class="wrap duo">
+    <div class="rv">
+      <span class="eyebrow">Software + expertos</span>
+      <h2 class="title">No es solo una herramienta. <span class="serif" style="color:var(--blue)">Es un equipo.</span></h2>
+      <p class="lead">Detrás de la plataforma está Saber Laboral, una consultora especializada en asuntos laborales. Puedes usarla con tu propio equipo o contratarnos para que auditemos contigo.</p>
+      <div class="pillars">
+        <div class="pillar"><span class="n">i.</span><div><h4>Hecha por auditores</h4><p>La diseñamos a partir de nuestra propia herramienta técnica de auditoría, no de una plantilla genérica.</p></div></div>
+        <div class="pillar"><span class="n">ii.</span><div><h4>Acompañamiento real</h4><p>Te ayudamos a cerrar los hallazgos, no solo a encontrarlos.</p></div></div>
+        <div class="pillar"><span class="n">iii.</span><div><h4>Crece contigo</h4><p>Nuevos módulos según lo que auditan nuestros clientes, empezando por el PESV.</p></div></div>
+      </div>
+    </div>
+    <div class="services">
+      <div class="svc rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h4>Seguridad y salud en el trabajo</h4><p>Diseño, implementación y auditoría del SG-SST.</p></div></div>
+      <div class="svc rv d1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h4>Gestión de riesgos</h4><p>Identificación de peligros y valoración de riesgos.</p></div></div>
+      <div class="svc rv d2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><div><h4>Auditorías ISO</h4><p>Auditorías internas a sistemas de gestión.</p></div></div>
+      <div class="svc rv d1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><h4>Riesgo psicosocial</h4><p>Evaluación y programas de intervención.</p></div></div>
+      <div class="svc rv d2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span><div><h4>Derecho laboral</h4><p>Asesoría en asuntos laborales para la empresa.</p></div></div>
+      <div class="svc rv d3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></span><div><h4>Gestión ambiental</h4><p>Acompañamiento en el sistema de gestión ambiental.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec faq-sec" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="title">Lo que suelen preguntarnos</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>¿Qué normas cubre la plataforma?</summary><p>El módulo SG-SST evalúa los estándares mínimos de la Resolución 0312 de 2019 en el marco del Decreto 1072 de 2015. El módulo PESV, en desarrollo, sigue la Ley 1503 de 2011, la Ley 2050 de 2020 y la Resolución 40595 de 2022.</p></details>
+      <details><summary>¿Tengo que instalar algo?</summary><p>No. Funciona desde el navegador en computador, tableta o celular. Cada persona entra con su propio usuario y contraseña.</p></details>
+      <details><summary>¿Varias personas pueden trabajar en la misma auditoría?</summary><p>Sí. Quien crea la auditoría elige qué miembros del equipo pueden editarla, y el panel muestra el encargado de cada una. También puedes usar los perfiles de auditor de tus compañeros en el informe.</p></details>
+      <details><summary>¿Cómo se entrega el informe?</summary><p>Se descarga en Word, para ajustarlo si lo necesitas, o en PDF listo para enviar. Lleva tu logo y el de la empresa auditada en la portada, más los anexos de plan de acción, registro fotográfico y soportes de competencia de los auditores.</p></details>
+      <details><summary>¿Puedo contratar solo la consultoría?</summary><p>Claro. Puedes contratar a Saber Laboral para que haga la auditoría, usar la plataforma con tu propio equipo o combinar ambas cosas. Agenda una demo y te contamos cuál opción te conviene.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <h2>Lleva tus auditorías SST <span class="serif">al siguiente nivel.</span></h2>
+      <p>En una demo de 30 minutos te mostramos una auditoría completa, de la planeación al informe.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-light js-demo">Agenda tu demo guiada</a>
+        <a href="#" class="btn btn-outline-light js-wa" hidden>Escribir por WhatsApp</a>
+        <a href="index.html" class="btn btn-outline-light">Ya tengo cuenta · Ingresar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="logo-claro.png" alt="Saber Laboral">
+        <p>Consultorías especializadas en asuntos laborales. Plataforma de auditorías SG-SST y PESV.</p>
+      </div>
+      <div><h5>Plataforma</h5><a href="#plataforma">Funciones</a><a href="#como-funciona">Cómo funciona</a><a href="#modulos">Módulos</a><a href="index.html">Ingresar</a></div>
+      <div><h5>Empresa</h5><a href="#consultoria">Consultoría</a><a href="https://saberlaboral.com" target="_blank" rel="noopener">saberlaboral.com</a><a href="#preguntas">Preguntas</a></div>
+      <div><h5>Contacto</h5><a href="mailto:gerencia@saberlaboral.com">gerencia@saberlaboral.com</a><a href="#" class="js-wa" hidden>WhatsApp</a><a href="#" class="js-demo">Agendar demo</a></div>
+    </div>
+    <div class="legal"><span>© <span id="y"></span> Saber Laboral. Todos los derechos reservados.</span><span>Hecho en Colombia</span></div>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" aria-label="Escribir por WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+/* ===================== CONFIGURACIÓN =====================
+   WHATSAPP: número con indicativo, sin espacios ni "+" (ej. 573001234567).
+   Si queda vacío, los botones de WhatsApp no se muestran.
+   CORREO_DEMO: a dónde llegan las solicitudes de demo.
+=========================================================== */
+const WHATSAPP = '573103735959';
+const CORREO_DEMO = 'gerencia@saberlaboral.com';
+const MENSAJE = 'Hola, quiero agendar una demo de la plataforma de auditorías de Saber Laboral.';
+
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Enlaces de demo y WhatsApp
+const demoHref = WHATSAPP
+  ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`
+  : `mailto:${CORREO_DEMO}?subject=${encodeURIComponent('Quiero una demo de la plataforma de auditorías')}&body=${encodeURIComponent(MENSAJE + '\n\nEmpresa:\nNombre:\nTeléfono:')}`;
+document.querySelectorAll('.js-demo').forEach(a => { a.href = demoHref; if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; } });
+if (WHATSAPP) document.querySelectorAll('.js-wa').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
+  a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
+  if (a.classList.contains('fab')) a.style.display = 'grid';
+});
+
+// Barra de navegación al hacer scroll
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// Menú móvil
+const burger = document.getElementById('burger'), mm = document.getElementById('mmenu');
+burger.addEventListener('click', () => {
+  const open = mm.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  nav.classList.toggle('scrolled', open || scrollY > 10);
+});
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+// Animaciones al aparecer
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv, #mock').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

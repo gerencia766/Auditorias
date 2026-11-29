@@ -111,6 +111,9 @@
   .hero h1{margin-top:22px;font-size:clamp(40px,7vw,68px);font-weight:800;line-height:1.02;letter-spacing:-.035em}
   .hero h1 span{background:linear-gradient(90deg,#7fd0ff,#5ff0dc);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.lead{margin-top:20px;font-size:clamp(16px,2vw,19px);opacity:.82;max-width:580px}
+  .hero-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:var(--white);font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+  .hero-link:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+  .hero-link b{background:var(--turq);color:var(--navy);font-size:11px;padding:2px 8px;border-radius:999px;letter-spacing:.04em}
 
   /* ---------- TARJETAS ---------- */
   main{flex:1}
@@ -240,6 +243,7 @@
       <span class="eyebrow"><span class="pulse"></span> Herramientas técnicas de auditoría</span>
       <h1>Auditorías<br><span>claras, trazables y a tiempo.</span></h1>
       <p class="lead">Elige el sistema que vas a auditar. Cada herramienta te guía desde la planeación hasta el informe final, con el equipo trabajando sobre la misma información.</p>
+      <a class="hero-link" href="plataforma.html"><b>NUEVO</b> Conoce la plataforma y agenda una demo →</a>
     </div>
   </div>
 </header>
@@ -251,8 +255,9 @@
   <a class="rail-it" style="--i:1" href="sst.html"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M4 18v-2a8 8 0 0 1 16 0v2"/><path d="M12 8V5"/></svg></span><span class="rail-tx">Auditoría SG-SST</span></a>
   <a class="rail-it" style="--i:2" href="pesv.html" id="railPesv"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></span><span class="rail-tx">Auditoría PESV<small id="railPesvTag">Pronto</small></span></a>
   <span class="rail-sep" aria-hidden="true"></span>
-  <a class="rail-it" style="--i:3" href="mailto:gerencia@saberlaboral.com?subject=Soporte%20plataforma%20de%20auditor%C3%ADas"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="rail-tx">Soporte</span></a>
-  <a class="rail-it" style="--i:4" href="https://saberlaboral.com" target="_blank" rel="noopener"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span><span class="rail-tx">saberlaboral.com</span></a>
+  <a class="rail-it" style="--i:3" href="plataforma.html"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg></span><span class="rail-tx">Conoce la plataforma</span></a>
+  <a class="rail-it" style="--i:4" href="mailto:gerencia@saberlaboral.com?subject=Soporte%20plataforma%20de%20auditor%C3%ADas"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="rail-tx">Soporte</span></a>
+  <a class="rail-it" style="--i:5" href="https://saberlaboral.com" target="_blank" rel="noopener"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span><span class="rail-tx">saberlaboral.com</span></a>
 </nav>
 
 <main class="wrap">
@@ -327,7 +332,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Saber Laboral · Consultoría en Seguridad y Salud en el Trabajo</span>
-    <a href="https://saberlaboral.com" target="_blank" rel="noopener">saberlaboral.com</a>
+    <span><a href="plataforma.html">Conoce la plataforma</a> · <a href="https://saberlaboral.com" target="_blank" rel="noopener">saberlaboral.com</a></span>
   </div>
 </footer>
 
