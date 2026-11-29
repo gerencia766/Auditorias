@@ -743,6 +743,27 @@
   .card-h{padding-right:0}
   .card h3{padding-right:0}
   @media (max-width:760px){.aud-head .line1{flex-wrap:wrap}}
+  /* ===== Informe y documentos (nov. 2026) ===== */
+  #reportArea .cover2 td,#reportArea .cover2 div{text-align:left}
+  #reportArea .cover2 td[align=right],#reportArea .cover2 td[align=right] div{text-align:right}
+  .rep-h{border-bottom:0;padding-bottom:0;margin-bottom:14px}
+  .rep-k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0b8f99}
+  .rep-h h2{font-size:23px;color:#0B2440;letter-spacing:-.01em;margin-top:4px}
+  .rep-h .m{padding-bottom:12px;border-bottom:3px solid #1D71B8;box-shadow:0 3px 0 #05DEC2}
+  table.rep-kpis{border-collapse:separate;margin:18px -8px 6px;width:calc(100% + 16px)}
+  table.rep-kpis td{background:#f5f8fb;border-radius:10px;padding:12px 14px;vertical-align:top;width:25%}
+  .rep-kpis .kn{font-size:24px;font-weight:800;color:#0B2440;line-height:1.1}
+  .rep-kpis .kl{font-size:11.5px;color:#56667c;margin-top:3px;font-weight:600}
+  #reportArea .rep-kpis td,#reportArea .rep-kpis div{text-align:left}
+  .rep-sec h3{border-left:0;padding:0 0 6px;font-size:15.5px;color:#0B2440;border-bottom:2px solid #e3ecf5;display:flex;align-items:center;gap:9px}
+  .rep-sec h3::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:#05DEC2;box-shadow:3px 3px 0 #1D71B8}
+  table.rep th{background:#eef5fc;color:#0B2440}
+  table.rep th,table.rep td{border-color:#d9e3ee}
+  .acta-head{border-bottom:3px solid #1D71B8;box-shadow:0 3px 0 #05DEC2;padding-bottom:12px;margin-bottom:6px}
+  .acta-head .t{text-align:right;color:#0B2440;font-size:16px;letter-spacing:.02em}
+  .membrete-sub{font-size:11px;color:#6a7a8c;text-align:right;margin:8px 0 14px}
+  #reportArea .membrete-sub{text-align:right}
+  @media print{.rep-kpis td,.rep-sec h3::before,.acta-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   .solo-pesv{display:none!important}
   .modo-pesv .solo-pesv{display:grid!important}
   .modo-pesv .solo-sst{display:none!important}
@@ -3442,23 +3463,49 @@ function renderReport(){
   const pillReq=v=> v? `<span class="pill ${ {c:'cumple',nc:'no',na:'na'}[v] }">${REQ_LABEL[v]}</span>` : `<span class="pill na">Sin calificar</span>`;
 
   const logosSel=logosDe(e);
+  const colRes={ace:'#2f7d4f',mod:'#c58a2e',crit:'#c0392b'}[cat.k]||'#1D71B8';
+  const liderN=(auditoresDe(e)[0]||{}).nombre||'';
+  const sisTit=esPesv(e)?'Plan Estratégico de Seguridad Vial':'Sistema de Gestión de la Seguridad y Salud en el Trabajo';
+  const L='text-align:left;', R='text-align:right;';
   const portada=`
   <div class="cover-wrap" style="page-break-after:always;margin-bottom:24px">
-  <table class="cover" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="width:100%;height:560px;background:#FFFFFF;color:#000000;border-collapse:collapse;border:0">
-    <tr><td align="center" valign="top" style="padding:70px 40px 10px;color:#000000;background:#FFFFFF;border:0;height:25%">
-      <div style="font-size:30px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#000000">INFORME DE AUDITORÍA<br>${esPesv(e)?'AL PLAN ESTRATÉGICO<br>DE SEGURIDAD VIAL':'AL SG-SST'}</div></td></tr>
-    <tr><td align="center" valign="middle" style="padding:10px 40px;background:#FFFFFF;border:0;height:50%">
-      ${logosSel.length?`<table cellspacing="0" cellpadding="0" style="margin:0 auto"><tr>${logosSel.map(l=>`<td align="center" valign="middle" style="padding:10px 24px;background:#FFFFFF;border:0"><img src="${l.data}" alt="${esc(l.nombre)}" style="max-height:150px;max-width:280px;display:block"></td>`).join("")}</tr></table>`:'&nbsp;'}
+  <table class="cover cover2" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="width:100%;height:560px;background:#FFFFFF;border-collapse:collapse;border:0">
+    <tr><td bgcolor="#0B2440" align="left" valign="bottom" style="${L}background:#0B2440;padding:48px 50px 40px;border:0;height:36%">
+      <div style="${L}font-size:12px;font-weight:700;letter-spacing:.22em;color:#05DEC2">INFORME DE AUDITORÍA</div>
+      <div style="${L}font-size:30px;line-height:1.15;font-weight:800;color:#FFFFFF;margin-top:10px">${sisTit}</div>
+      <div style="${L}font-size:13px;color:#A9C3DC;margin-top:10px">${TX(e).normas}</div></td></tr>
+    <tr><td bgcolor="#05DEC2" style="background:#05DEC2;height:6px;padding:0;border:0;font-size:1px;line-height:1px">&nbsp;</td></tr>
+    <tr><td align="left" valign="middle" style="${L}padding:40px 50px;border:0;background:#FFFFFF;height:38%">
+      <div style="${L}font-size:12px;font-weight:700;letter-spacing:.16em;color:#6A7A8C">EMPRESA AUDITADA</div>
+      <div style="${L}font-size:27px;line-height:1.2;font-weight:800;color:#0B2440;margin-top:6px">${esc(e.razon)}</div>
+      <div style="${L}font-size:13px;color:#56667C;margin-top:5px">NIT ${esc(e.nit||'—')}${(e.depto||e.muni)?' · '+esc([e.muni,e.depto].filter(Boolean).join(', ')):''}</div>
+      ${logosSel.length?`<table cellspacing="0" cellpadding="0" style="margin-top:28px;border-collapse:collapse"><tr>${logosSel.map(l=>`<td valign="middle" style="padding:0 34px 0 0;border:0;background:#FFFFFF"><img src="${l.data}" alt="${esc(l.nombre)}" style="max-height:92px;max-width:220px;display:block"></td>`).join("")}</tr></table>`:''}
     </td></tr>
-    <tr><td align="center" valign="bottom" style="padding:10px 40px 60px;color:#000000;background:#FFFFFF;border:0;height:25%">
-      <div style="font-size:18px;font-weight:600;color:#000000">${esc(fechaLarga(e.fechaInf||e.fecha))}</div>
-      ${(e.depto||e.muni)?`<div style="font-size:16px;font-weight:600;color:#000000;margin-top:6px">${esc([e.depto,e.muni].filter(Boolean).join(', '))}</div>`:''}</td></tr>
+    <tr><td valign="bottom" style="padding:0 50px 48px;border:0;background:#FFFFFF;height:26%">
+      <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse"><tr>
+        <td valign="middle" style="${L}border:0;border-left:5px solid ${colRes};padding:6px 16px;background:#FFFFFF">
+          <div style="${L}font-size:11px;letter-spacing:.14em;color:#6A7A8C;font-weight:700">RESULTADO GLOBAL</div>
+          <div style="${L}font-size:32px;font-weight:800;color:${colRes};line-height:1.1">${s.pct.toFixed(1).replace('.',',')} %</div>
+          <div style="${L}font-size:13px;font-weight:700;color:${colRes}">${cat.label}</div></td>
+        <td align="right" valign="bottom" style="${R}border:0;background:#FFFFFF">
+          <div style="${R}font-size:15px;font-weight:700;color:#0B2440">${esc(fechaLarga(e.fechaInf||e.fecha))}</div>
+          ${(e.depto||e.muni)?`<div style="${R}font-size:12.5px;color:#56667C">${esc([e.muni,e.depto].filter(Boolean).join(', '))}</div>`:''}
+          ${liderN?`<div style="${R}font-size:12.5px;color:#56667C;margin-top:3px">Auditor líder: ${esc(liderN)}</div>`:''}
+          <div style="${R}font-size:12.5px;font-weight:700;color:#1D71B8;margin-top:8px">Saber Laboral S.A.S.</div></td>
+      </tr></table></td></tr>
   </table></div>`;
   document.getElementById("reportArea").innerHTML=portada+`
   <div class="rep-h">
+    <div class="rep-k">Informe de auditoría · ${esc(e.razon)}</div>
     <h2>${esPesv(e)?'Informe de auditoría al Plan Estratégico de Seguridad Vial (PESV)':'Informe de auditoría al Sistema de Gestión (SG-SST)'}</h2>
     <div class="m">${TX(e).normas}</div>
   </div>
+  <table class="rep-kpis" width="100%" cellspacing="8" cellpadding="0"><tr>
+    <td style="border-top:4px solid ${colRes}"><div class="kn" style="color:${colRes}">${s.pct.toFixed(1).replace('.',',')} %</div><div class="kl">Resultado global · ${cat.label}</div></td>
+    <td style="border-top:4px solid #2f7d4f"><div class="kn">${s.nCumple}</div><div class="kl">${esPesv(e)?'Pasos':'Ítems'} conformes</div></td>
+    <td style="border-top:4px solid #c0392b"><div class="kn">${s.nNo}</div><div class="kl">No conformidades</div></td>
+    <td style="border-top:4px solid #c58a2e"><div class="kn">${s.nMej}</div><div class="kl">Oportunidades de mejora</div></td>
+  </tr></table>
 
   <div class="rep-sec">
     <h3>Datos de la empresa</h3>
@@ -3947,7 +3994,7 @@ function renderActa(){
     <div class="sign">${firmantes.map(f=>`<div class="sig"><div class="sig-box"></div><div class="sig-line">${esc(f.n)||'&nbsp;'}${f.d?`<br>C.C. ${esc(f.d)}`:''}<br><span style="color:var(--muted)">${esc(f.r)}</span></div></div>`).join("")||'<p style="font-size:13px;color:var(--muted)">Sin asistentes registrados.</p>'}</div></div>`;
 
   document.getElementById("reportArea").innerHTML=`<div class="acta">
-    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:''}<div class="t">ACTA DE ${ap?'APERTURA':'CIERRE'} DE AUDITORÍA<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${TX(e).sistema}</span></div></div>
+    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:''}<div class="t">ACTA DE ${ap?'APERTURA':'CIERRE'} DE AUDITORÍA<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${TX(e).sistema}</span></div></div><div class="membrete-sub">Saber Laboral S.A.S. · Consultorías especializadas en asuntos laborales · saberlaboral.com</div>
     ${body}${firmas}
     <div class="footer-note"><b>Documento generado por la empresa Saber Laboral S.A.S.</b> · Confidencial; de uso y custodia exclusiva de la empresa que lo recibe.</div></div>`;
   const ob=document.getElementById("actaObs");
@@ -4711,7 +4758,7 @@ function renderPlanDoc(){
     ["Confidencialidad","La información conocida durante la auditoría es reservada y solo se utiliza para sus fines. Los datos personales se tratan conforme a la Ley 1581 de 2012."],
     ["Entrega del informe","El informe de auditoría se entregará en la fecha acordada en la reunión de cierre."]]);
   document.getElementById("reportArea").innerHTML=`<div class="acta plan-doc">
-    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:""}<div class="t">PLAN DE AUDITORÍA EN SITIO<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${esc(sisNom)} · ${esc(e.razon)} · ${esc(p.fechas.map(f=>{ const d=new Date(f+"T12:00:00"); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }).join(" y "))}</span></div></div>
+    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:""}<div class="t">PLAN DE AUDITORÍA EN SITIO<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${esc(sisNom)} · ${esc(e.razon)} · ${esc(p.fechas.map(f=>{ const d=new Date(f+"T12:00:00"); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }).join(" y "))}</span></div></div><div class="membrete-sub">Saber Laboral S.A.S. · Consultorías especializadas en asuntos laborales · saberlaboral.com</div>
     <div class="rep-sec"><h3>A. Información general</h3>${info}</div>
     <div class="rep-sec"><h3>B. Objetivos de auditoría</h3><ol class="plan-obj">${objetivos.map(o=>`<li>${esc(o)}</li>`).join("")}</ol></div>
     <div class="rep-sec"><h3>C. Programación de actividades (cronograma)</h3>${crono}</div>
