@@ -635,6 +635,38 @@
   .pm span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .pm.cumple b{background:var(--ok);color:#fff}.pm.no b{background:var(--no);color:#fff}.pm.mejora b{background:var(--mej);color:#fff}.pm.na b{background:var(--na);color:#fff}
   .pm.no{border-color:#e7b3ad}.pm.mejora{border-color:#ecd3a8}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:640px){.grid3{grid-template-columns:1fr}}
+  .plan-modal{max-width:860px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:#fff;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--brand-2,#1D71B8);color:#fff}
+  .pt-sis{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fbfcfe}
+  .pt-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .pt-h span{font-size:12px;color:var(--muted);margin-right:auto}
+  .pt-fase{margin:6px 0 4px}
+  .pt-fn{font-size:12px;font-weight:700;color:var(--brand-2,#1D71B8);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 3px}
+  .pt-t{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:3px 0;cursor:pointer}
+  .pt-t input{margin-top:3px}
+  .pa-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:13px}
+  .pa-row.on{border-color:#9cc3e6;background:#f3f8fd}
+  .pa-row span{color:var(--muted)}
+  .pa-lid{white-space:nowrap;font-weight:600;color:var(--brand-2,#1D71B8)}
+  .plan-crono td,.plan-crono th{vertical-align:top;font-size:12px}
+  .plan-crono ul{margin:3px 0 0;padding-left:16px}
+  .plan-crono .pc-h{white-space:nowrap}
+  .plan-crono .pc-dia td{background:#1E72B8;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.02em}
+  .plan-crono .pc-ap td,.plan-crono .pc-bal td,.plan-crono .pc-cierre td{background:#E3FBF8}
+  .plan-crono .pc-receso td{background:#EEF1F4;color:#6b7785}
+  .plan-crono.compacto ul{font-size:11.5px;color:#44546a}
+  .plan-kv th{width:30%;vertical-align:top}
+  .plan-obj{padding-left:20px;font-size:13px}
+  .plan-obj li{margin-bottom:6px}
+  .plan-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#e8f2fa,#e3fbf8);border:1px solid #bfe3f3;font-size:14px}
+  .badge.plan{background:#e8f2fa;color:#1D71B8}
+  .plan-fecha{font-size:13px;font-weight:600;margin:4px 0 2px}
+  .plan-fecha span{font-weight:400;color:var(--muted);font-size:12px}
   .solo-pesv{display:none!important}
   .modo-pesv .solo-pesv{display:grid!important}
   .modo-pesv .solo-sst{display:none!important}
@@ -679,6 +711,7 @@
     <div class="top-spacer"></div>
     <div class="top-actions" id="topActions">
       <input type="file" id="fImport" accept=".json,application/json" style="display:none">
+      <button class="btn sec sm" id="btnPlan" onclick="openPlan()">+ Plan de auditoría</button>
       <button class="btn sm" id="btnNew">+ Nueva auditoría</button>
     </div>
     <div class="sesion no-print">
@@ -874,6 +907,35 @@
 </main>
 
 <!-- Modal empresa -->
+<div class="modal-bg" id="planBg">
+  <div class="modal plan-modal">
+    <h2 id="planTitle">Nuevo plan de auditoría</h2>
+    <div class="stdinfo" style="margin-bottom:12px">El plan se arma con estos datos y el <b>cronograma se calcula solo</b> con el horario y los temas marcados. Cuando llegue el día, el botón <b>«Hacer auditoría»</b> crea la auditoría con todo precargado.</div>
+    <div class="modal-divider" style="margin-top:0">Empresa y representante</div>
+    <div class="field"><label>Empresa</label><input id="pRazon" placeholder="Empresa S.A.S."></div>
+    <div class="grid2"><div class="field"><label>NIT</label><input id="pNit" placeholder="900.000.000-0"></div><div class="field"><label>N.° de trabajadores</label><input id="pTrab" type="number" min="1"></div></div>
+    <div class="field"><label>Dirección y sede</label><input id="pDir" placeholder="Calle ... , oficina ..."></div>
+    <div class="grid3"><div class="field"><label>Representante ante la auditoría</label><input id="pRepN" placeholder="Nombre"></div><div class="field"><label>Cargo</label><input id="pRepC" placeholder="Responsable SG-SST"></div><div class="field"><label>Correo</label><input id="pRepM" type="email" placeholder="correo@empresa.com"></div></div>
+    <div class="modal-divider">Sistema</div>
+    <div id="pSisHost"></div>
+    <div class="modal-divider">Fechas y horario</div>
+    <div id="pFechasHost"></div>
+    <div class="grid2"><div class="field"><label>Hora de inicio</label><input id="pIni" type="time" step="900" onchange="renderPlanPrev()"></div><div class="field"><label>Hora de finalización</label><input id="pFin" type="time" step="900" onchange="renderPlanPrev()"></div></div>
+    <div class="hint" style="margin-top:-4px">El almuerzo de 12:00 m. a 1:00 p. m. se descuenta solo. Usa horas en punto, y cuarto, y media o menos cuarto.</div>
+    <div class="modal-divider">Temas por verificar</div>
+    <div class="hint" style="margin-bottom:8px">Se proponen según los estándares o el nivel del PESV. Puedes marcar o quitar temas.</div>
+    <div id="pTemasHost"></div>
+    <div class="field" style="margin-top:10px"><label>Aspectos específicos (opcional, se agregan al alcance)</label><textarea id="pAsp" rows="2" placeholder="Ej.: incluye la sede de Rionegro y los vehículos contratados."></textarea></div>
+    <div class="modal-divider">Equipo auditor</div>
+    <div id="pAudHost"></div>
+    <div class="modal-divider">Vista previa del cronograma</div>
+    <div id="pPrev"></div>
+    <div class="modal-foot">
+      <button class="btn sec" type="button" onclick="closePlan()">Cancelar</button>
+      <button class="btn" type="button" onclick="guardarPlan()">Guardar plan</button>
+    </div>
+  </div>
+</div>
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h2 id="modalTitle">Nueva auditoría</h2>
@@ -1053,7 +1115,7 @@
       <p>Un resumen de lo que cambió en la herramienta y de lo que viene.</p>
     </div>
     <div class="nov-body">
-      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y, más adelante, a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
+      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y, más adelante, a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
       <div><h3 class="nov-sec"><i></i>Cómo compartir una auditoría nueva</h3>
         <div class="nov-pasos">
           <div class="nov-paso"><em>1</em><div><b>Crea la auditoría</b>Botón «+ Nueva auditoría», como siempre.</div></div>
@@ -1866,6 +1928,204 @@ function stdByCode(c){ return STANDARDS.find(s=>s.c===c)||PESV_STEPS.find(s=>s.c
   document.getElementById("fEstLbl").textContent="Nivel del PESV";
   document.getElementById("fEst").innerHTML='<option value="18">Básico · 18 pasos</option><option value="22">Estándar · 22 pasos</option><option value="24" selected>Avanzado · 24 pasos</option>';
 })();
+/* =====================================================================
+   PLAN DE AUDITORÍA · catálogo de temas y cálculo del cronograma
+   Reglas del documento «Lógica del generador de planes de auditoría»
+   (Saber Laboral, nov. 2026): tiempos fijos, bloques de 15 min
+   repartidos por peso, recorrido cerca del final de Hacer, continuaciones.
+   ===================================================================== */
+const PLAN_FASES={
+  sst:["Fase 1. Planear","Fase 2. Hacer","Fase 3. Verificar","Fase 4. Actuar"],
+  pesv:["Fase 1. Planificación","Fase 2. Implementación y ejecución","Fase 3. Seguimiento","Fase 4. Mejora continua"]
+};
+// f = fase (0-3), w = peso (1 a 3), min = grupo de estándares desde el que aplica (7 / 21 / 60)
+const PLAN_TEMAS_SST=[
+  {id:"s1", f:0,w:1,min:7, t:"Competencias y designación del responsable del SG-SST"},
+  {id:"s2", f:0,w:1,min:21,t:"Asignación de recursos y responsabilidades en SST"},
+  {id:"s3", f:0,w:1,min:7, t:"Afiliación al Sistema de Seguridad Social Integral"},
+  {id:"s4", f:0,w:2,min:21,t:"COPASST o Vigía de SST: conformación, funcionamiento y actas"},
+  {id:"s5", f:0,w:1,min:21,t:"Comité de Convivencia Laboral"},
+  {id:"s6", f:0,w:2,min:7, t:"Programa de capacitación en SST"},
+  {id:"s7", f:0,w:1,min:60,t:"Inducción y reinducción en SST"},
+  {id:"s8", f:0,w:1,min:21,t:"Política y objetivos de SST"},
+  {id:"s9", f:0,w:1,min:60,t:"Evaluación inicial del SG-SST"},
+  {id:"s10",f:0,w:2,min:7, t:"Plan anual de trabajo"},
+  {id:"s11",f:0,w:1,min:60,t:"Matriz legal y requisitos legales aplicables"},
+  {id:"s12",f:0,w:1,min:21,t:"Conservación y control de la información documentada"},
+  {id:"s13",f:0,w:1,min:60,t:"Gestión del cambio"},
+  {id:"s14",f:1,w:2,min:21,t:"Condiciones de salud y perfil sociodemográfico"},
+  {id:"s15",f:1,w:2,min:7, t:"Medicina preventiva y del trabajo; evaluaciones médicas ocupacionales"},
+  {id:"s16",f:1,w:2,min:21,t:"Reporte e investigación de incidentes, accidentes y enfermedades laborales"},
+  {id:"s17",f:1,w:3,min:7, t:"Identificación de peligros, evaluación y valoración de riesgos"},
+  {id:"s18",f:1,w:2,min:7, t:"Medidas de prevención y control: jerarquía de controles, EPP, inspecciones y mantenimiento"},
+  {id:"s19",f:1,w:2,min:21,t:"Preparación y respuesta ante emergencias; brigada de emergencias"},
+  {id:"s20",f:2,w:1,min:60,t:"Indicadores de estructura, proceso y resultado"},
+  {id:"s21",f:2,w:1,min:60,t:"Gestión y análisis de resultados del SG-SST"},
+  {id:"s22",f:2,w:2,min:21,t:"Auditoría interna y revisión por la alta dirección"},
+  {id:"s23",f:3,w:1,min:60,t:"Acciones correctivas, preventivas y de mejora"},
+  {id:"s24",f:3,w:1,min:60,t:"Seguimiento a planes de mejoramiento"}
+];
+// PESV: los 24 pasos de la Res. 40595 de 2022 (nivel mínimo según la lista de verificación: 18 / 22 / 24)
+const PESV_PESOS={1:1,2:1,3:1,4:1,5:2,6:3,7:1,8:2,9:1,10:2,11:1,12:2,13:2,14:1,15:2,16:2,17:2,18:2,19:1,20:2,21:2,22:2,23:2,24:1};
+const PLAN_TEMAS_PESV=PESV_STEPS.map(s=>{ const n=Number(s.c.slice(1)); return {id:s.c, f:n<=8?0:n<=19?1:n<=22?2:3, w:PESV_PESOS[n]||1, min:Math.min(...s.sets), t:`Paso ${n}. ${s.d}`}; });
+const PLAN_TEMAS={sst:PLAN_TEMAS_SST, pesv:PLAN_TEMAS_PESV};
+const sistemasDe=p=>p.sistema==="ambos"?["sst","pesv"]:[p.sistema==="pesv"?"pesv":"sst"];
+// Temas que se proponen según el grupo de estándares o el nivel del PESV
+function temasPropuestos(sis,nivel){ return PLAN_TEMAS[sis].filter(t=>t.min<=Number(nivel)).map(t=>t.id); }
+
+const hhmm=s=>{ const m=/^(\d{1,2}):(\d{2})/.exec(s||""); return m?Number(m[1])*60+Number(m[2]):null; };
+function horaTxt(min){
+  const h=Math.floor(min/60), m=min%60, mm=String(m).padStart(2,"0");
+  if(h===12&&m===0) return "12:00 m.";
+  const h12=h%12||12; return `${h12}:${mm} ${h<12?"a. m.":"p. m."}`;
+}
+// Tramos de trabajo de una jornada: el almuerzo fijo de 12:00 m. a 1:00 p. m. se descuenta si cae dentro del horario
+function tramosDia(ini,fin){
+  if(ini>=720&&ini<780) ini=780;
+  if(fin>720&&fin<=780) fin=720;
+  if(fin<=ini) return [];
+  if(ini<720&&fin>780) return [[ini,720],[780,fin]];
+  return [[ini,fin]];
+}
+function durRecorrido(H){
+  const t={4:30,6:45,8:60,12:90,16:120,24:150};
+  if(t[H]) return t[H];
+  return Math.min(150,Math.max(15,Math.round(H*7.5/15)*15));
+}
+/* p = {sistema, fechas:[iso], hIni:"HH:MM", hFin:"HH:MM", temas:{sst:[ids],pesv:[ids]}, rep:{n,c,mail}}
+   Devuelve {error} o {jornadas:[{fecha, tramos, filas:[{ini,fin,tipo,titulo,temas,resp}]}], H, fases} */
+function planCronograma(p){
+  const ini=hhmm(p.hIni), fin=hhmm(p.hFin), fechas=(p.fechas||[]).filter(Boolean);
+  if(ini==null||fin==null||fin<=ini) return {error:"La hora de finalización debe ser posterior a la de inicio."};
+  if(!fechas.length) return {error:"Falta la fecha de la jornada."};
+  const dias=fechas.map(f=>({fecha:f,tramos:tramosDia(ini,fin)}));
+  if(dias.some(d=>!d.tramos.length)) return {error:"El horario no deja tiempo de auditoría."};
+  const total=dias.reduce((a,d)=>a+d.tramos.reduce((b,t)=>b+t[1]-t[0],0),0), H=total/60;
+  // Fases con temas marcados, en orden (SG-SST primero, luego PESV)
+  const sis=sistemasDe(p), ambos=sis.length>1, fases=[];
+  sis.forEach(s=>PLAN_FASES[s].forEach((nom,i)=>{
+    const temas=PLAN_TEMAS[s].filter(t=>t.f===i&&(p.temas?.[s]||[]).includes(t.id));
+    if(temas.length) fases.push({sis:s,i,nombre:(ambos?(s==="sst"?"SG-SST · ":"PESV · "):"")+nom,temas,peso:temas.reduce((a,t)=>a+t.w,0),hacer:i===1});
+  }));
+  if(!fases.length) return {error:"Marca al menos un tema por verificar."};
+  // Actividades de tiempo fijo
+  const dAp=H<=8?15:30, dRec=durRecorrido(H), dBal=15, dCie=H<=4?30:H<=8?45:60;
+  const fijos=dAp+dRec+dBal*(dias.length-1)+dCie;
+  const libre=total-fijos, bloques=Math.floor(libre/15), sobra=libre-bloques*15;
+  if(bloques<fases.length) return {error:"El horario no alcanza para los temas marcados. Amplía el horario o agrega una jornada."};
+  // Reparto de bloques de 15 min en proporción al peso (mínimo 2, o 1 si no alcanza)
+  const W=fases.reduce((a,f)=>a+f.peso,0), minB=bloques>=2*fases.length?2:1;
+  let nb=fases.map(f=>Math.max(minB,Math.round(bloques*f.peso/W)));
+  let dif=bloques-nb.reduce((a,b)=>a+b,0), guard=0;
+  while(dif!==0&&guard++<500){
+    const orden=nb.map((n,i)=>i).sort((a,b)=>nb[b]-nb[a]);
+    const k=dif>0?orden[0]:orden.find(i=>nb[i]>minB);
+    if(k==null) break; nb[k]+=dif>0?1:-1; dif+=dif>0?-1:1;
+  }
+  // Capacidad de cada tramo (el balance o el cierre se reservan al final de cada jornada)
+  const capacidad=()=>dias.map((d,di)=>d.tramos.map((t,ti)=>{ const ult=ti===d.tramos.length-1; const res=ult?(di===dias.length-1?dCie+sobra:dBal):0; return {di,ti,a:t[0],b:t[1]-res}; })).flat();
+  // Acomoda la secuencia en los tramos. rec = {despues:k} (tras la fase k) o {tramo:s} (al comenzar el tramo s)
+  function acomodar(nbx,rec){
+    const caps=capacidad(), piezas=[]; let s=0, t=caps[0].a;
+    const poner=(item,dur,partible)=>{
+      let falta=dur, n=0;
+      while(falta>0){
+        if(s>=caps.length) return false;
+        const c=caps[s]; if(t>=c.b){ s++; if(s<caps.length) t=caps[s].a; continue; }
+        if(rec.tramo!=null && item.tipo!=="rec" && !recPuesto && s>=rec.tramo && t===caps[s].a && s===rec.tramo){ recPuesto=true; if(!poner(recItem,dRec,true)) return false; continue; }
+        const usa=Math.min(falta,c.b-t);
+        piezas.push({...item,di:c.di,ini:t,fin:t+usa,n:n++,abs:c.di*1440+t}); t+=usa; falta-=usa;
+        if(!partible&&falta>0) return false;
+      }
+      return true;
+    };
+    const recItem={tipo:"rec"}; let recPuesto=false;
+    if(!poner({tipo:"ap"},dAp,true)) return null;
+    for(let k=0;k<fases.length;k++){
+      if(!poner({tipo:"fase",k},nbx[k]*15,true)) return null;
+      if(rec.despues===k&&!recPuesto){ recPuesto=true; if(!poner(recItem,dRec,true)) return null; }
+    }
+    if(rec.despues===-1&&!recPuesto){ recPuesto=true; }
+    if(!recPuesto){ recPuesto=true; if(!poner(recItem,dRec,true)) return null; }
+    return piezas;
+  }
+  const kHacer=fases.findIndex(f=>f.hacer);
+  function evaluar(piezas){
+    if(!piezas) return Infinity;
+    const rp=piezas.filter(x=>x.tipo==="rec"); let pena=0;
+    if(rp.length>1) pena+=1000;
+    if(kHacer>=0){
+      const hp=piezas.filter(x=>x.tipo==="fase"&&x.k===kHacer);
+      const iniH=hp[0].abs, finH=hp[hp.length-1].abs+(hp[hp.length-1].fin-hp[hp.length-1].ini);
+      if(rp[0].abs<iniH) pena+=500;
+      pena+=Math.abs(rp[0].abs-finH)/15;
+    }
+    pena+=piezas.filter(x=>x.tipo==="fase"&&(x.fin-x.ini)===15&&piezas.filter(y=>y.tipo==="fase"&&y.k===x.k).length>1).length*3;
+    return pena;
+  }
+  const nCaps=capacidad().length;
+  const candidatos=[...fases.map((_,k)=>({despues:k})),...Array.from({length:nCaps},(_,s)=>({tramo:s})).filter(c=>c.tramo>0)];
+  const mejorCon=nbx=>{ let best=null; candidatos.forEach(c=>{ const pz=acomodar(nbx,c), v=evaluar(pz); if(pz&&(!best||v<best.v)) best={v,pz}; }); return best; };
+  let best=mejorCon(nb);
+  if(!best) return {error:"No fue posible armar la agenda con este horario."};
+  // Evita fragmentos de 15 min en fases partidas moviendo un bloque a la fase vecina (hasta 30 intentos)
+  const frag=pz=>pz.filter(x=>x.tipo==="fase"&&(x.fin-x.ini)===15&&pz.filter(y=>y.tipo==="fase"&&y.k===x.k).length>1);
+  for(let i=0;i<30&&frag(best.pz).length;i++){
+    const f=frag(best.pz)[0], k=f.k; let mejor=null;
+    [k-1,k+1].filter(j=>j>=0&&j<fases.length).forEach(j=>{
+      if(nb[k]<=minB) return;
+      const prueba=nb.slice(); prueba[k]--; prueba[j]++;
+      const r=mejorCon(prueba); if(r&&(!mejor||frag(r.pz).length<frag(mejor.r.pz).length||(frag(r.pz).length===frag(mejor.r.pz).length&&r.v<mejor.r.v))) mejor={r,prueba};
+    });
+    if(!mejor||frag(mejor.r.pz).length>=frag(best.pz).length) break;
+    nb=mejor.prueba; best=mejor.r;
+  }
+  // Temas en cada fila: un tema va en la fila donde cae la mitad de su tiempo
+  const pz=best.pz;
+  fases.forEach((f,k)=>{
+    const piezas=pz.filter(x=>x.tipo==="fase"&&x.k===k), D=piezas.reduce((a,x)=>a+x.fin-x.ini,0);
+    let acc=0; const lim=piezas.map(x=>{ const r=[acc,acc+x.fin-x.ini]; acc=r[1]; return r; });
+    piezas.forEach(x=>x.temas=[]);
+    let c=0;
+    f.temas.forEach(t=>{
+      const d=D*t.w/f.peso, mid=c+d/2; c+=d;
+      const j=Math.max(0,lim.findIndex(r=>mid>=r[0]&&mid<r[1]));
+      piezas[j===-1?piezas.length-1:j].temas.push(t.t);
+    });
+    piezas.forEach((x,j)=>{ if(!x.temas.length){ // la que más tiempo ocupa en esa fila
+      let c2=0, mejor=null, ov=-1; f.temas.forEach(t=>{ const d=D*t.w/f.peso, a=c2, b=c2+d; c2=b; const o=Math.min(b,lim[j][1])-Math.max(a,lim[j][0]); if(o>ov){ov=o;mejor=t;} });
+      x.temas=[mejor.t+" (continuación)"]; } });
+  });
+  // Responsables
+  const rep=p.rep||{}, repTxt=rep.n?`${rep.n}${rep.c?" – "+rep.c:""}`:"Pendiente de confirmación";
+  const repN=rep.n||"el representante de la organización";
+  const marc=id=>(p.temas?.sst||[]).includes(id), hayP=sis.includes("pesv"), hayS=sis.includes("sst");
+  const respFase=f=> f.sis==="pesv" ? `${repTxt}, líder del PESV y responsables de los procesos designados`
+    : (f.i===2&&marc("s22")) ? `${repTxt} y representante de la alta dirección` : `${repTxt} y líderes de proceso designados por la organización`;
+  const recTemas=[hayS?"Verificación en campo de los controles de los peligros prioritarios, señalización, orden y aseo, uso de EPP y recursos para emergencias":null,
+    hayP?"Verificación en campo de vehículos y equipos, parqueaderos, vías internas y señalización vial":null,
+    `Entrevistas a trabajadores${hayP?" y conductores":""} sobre la aplicación ${hayS&&hayP?"del SG-SST y del PESV":hayP?"del PESV":"del SG-SST"}`].filter(Boolean);
+  const respRec=`Trabajadores${hayP?" y conductores":""} de las áreas visitadas${marc("s4")?" e integrantes del COPASST o Vigía de SST":""}; acompañamiento de ${repN}`;
+  // Filas por jornada (con receso y balance / cierre)
+  const jornadas=dias.map((d,di)=>{
+    const filas=[];
+    d.tramos.forEach((tr,ti)=>{
+      if(ti>0) filas.push({ini:d.tramos[ti-1][1],fin:tr[0],tipo:"receso",titulo:"Receso",temas:[],resp:"—"});
+      pz.filter(x=>x.di===di&&x.ini>=tr[0]&&x.fin<=tr[1]).sort((a,b)=>a.ini-b.ini).forEach(x=>{
+        if(x.tipo==="ap") filas.push({ini:x.ini,fin:x.fin,tipo:"ap",titulo:"Reunión de apertura",temas:["Presentación del equipo auditor; confirmación del objetivo, alcance, criterios, metodología, agenda y condiciones de seguridad para el recorrido"],resp:`Representante de la organización ante la auditoría (${repTxt}) y equipo auditor`});
+        else if(x.tipo==="rec") filas.push({ini:x.ini,fin:x.fin,tipo:"rec",titulo:"Recorrido por las instalaciones y entrevistas"+(x.n>0?" (continuación)":""),temas:x.n>0?[]:recTemas,resp:respRec});
+        else { const f=fases[x.k]; filas.push({ini:x.ini,fin:x.fin,tipo:"fase",titulo:f.nombre.toUpperCase()+(x.n>0?" (continuación)":""),temas:x.temas,resp:respFase(f)}); }
+      });
+    });
+    // fusiona piezas contiguas de la misma actividad en el mismo tramo
+    const ult=d.tramos[d.tramos.length-1][1];
+    if(di<dias.length-1) filas.push({ini:ult-dBal,fin:ult,tipo:"bal",titulo:"Balance de la jornada",temas:["Avance frente al plan, evidencias pendientes y ajustes para la siguiente jornada"],resp:`Equipo auditor y ${repTxt}`});
+    else filas.push({ini:ult-dCie-sobra,fin:ult,tipo:"cierre",titulo:"Consolidación de resultados y reunión de cierre",temas:["Análisis de evidencias por el equipo auditor, presentación de hallazgos y conclusiones, y acuerdo sobre la entrega del informe"],resp:`Representante de la organización (${repTxt}), alta dirección o su delegado y equipo auditor`});
+    return {fecha:d.fecha,tramos:d.tramos,filas};
+  });
+  return {jornadas,H,fases:fases.map((f,k)=>({nombre:f.nombre,bloques:nb[k],peso:f.peso})),dAp,dRec,dCie};
+}
+
 
 /* =====================================================================
    CRITERIOS DE VALIDACIÓN (por requisito verificable)
@@ -2035,7 +2295,8 @@ let dashAlcance="equipo";
 window.setDashAlcance=function(k){ dashAlcance=k; renderDash(); };
 function renderDash(){
   renderWelcome();
-  const todas = NUBE.empresasEquipo().filter(x=>tipoDe(x.e)===MODO);
+  const todas = NUBE.empresasEquipo().filter(x=>esPlan(x.e)?planIncluye(x.e,MODO):tipoDe(x.e)===MODO);
+  const planes = todas.filter(x=>esPlan(x.e)).map(x=>x.e);
   const filas = dashAlcance==="mias" ? todas.filter(x=>x.propia) : todas;
   const emps = filas.map(x=>x.e);
   const info = new Map(filas.map(x=>[x.e,x]));
@@ -2043,12 +2304,12 @@ function renderDash(){
   document.getElementById("dashAlcance").innerHTML = `<span>Ver:</span>`+[["equipo",`Todo el equipo (${todas.length})`],["mias",`Las que puedo editar (${todas.length-nOtras})`]]
     .map(([k,l])=>`<button type="button" class="${dashAlcance===k?"on":""}" aria-pressed="${dashAlcance===k}" onclick="setDashAlcance('${k}')">${l}</button>`).join("");
   let terminadas=0, enProceso=0, promedio=0;
-  emps.forEach(e=>{
+  emps.filter(e=>!esPlan(e)).forEach(e=>{
     if(e.estado==='cerrada'){ terminadas++; promedio+=computeScore(e).pct; }
     else enProceso++;
   });
   const kpis=[
-    {n:emps.length,l:"Auditorías registradas",cls:"tot"},
+    {n:emps.filter(e=>!esPlan(e)).length,l:"Auditorías registradas",cls:"tot"},
     {n:enProceso,l:"Auditorías en curso"},
     {n:terminadas,l:"Auditorías finalizadas"},
     {n: terminadas? (promedio/terminadas).toFixed(1)+"%":"—",l:"Cumplimiento promedio (finalizadas)"},
@@ -2057,15 +2318,36 @@ function renderDash(){
     `<div class="kpi ${k.cls||''}"><div class="n">${k.n}</div><div class="l">${k.l}</div></div>`).join("");
 
   // Pestañas: en curso (no cerradas) y finalizadas (cerradas)
-  const enCurso=emps.filter(e=>e.estado!=='cerrada'), finalizadas=emps.filter(e=>e.estado==='cerrada');
-  const tabs=[{k:"curso",l:"Auditorías en curso",n:enCurso.length},{k:"fin",l:"Auditorías finalizadas",n:finalizadas.length}];
+  const planesV=emps.filter(esPlan), enCurso=emps.filter(e=>e.estado!=='cerrada'&&!esPlan(e)), finalizadas=emps.filter(e=>e.estado==='cerrada');
+  const tabs=[{k:"planes",l:"Planes de auditoría",n:planesV.length},{k:"curso",l:"Auditorías en curso",n:enCurso.length},{k:"fin",l:"Auditorías finalizadas",n:finalizadas.length}];
   document.getElementById("dashTabs").innerHTML=tabs.map(t=>
     `<button class="dash-tab" role="tab" aria-selected="${dashTab===t.k}" onclick="setDashTab('${t.k}')">${t.l}<span class="n">${t.n}</span></button>`).join("");
-  const lista=dashTab==="fin"?finalizadas:enCurso;
-  const nombreTab=dashTab==="fin"?"Auditorías finalizadas":"Auditorías en curso";
-  document.getElementById("dashHere").innerHTML=`Estás en: <b>${nombreTab}</b> · ${lista.length} ${lista.length===1?'auditoría':'auditorías'}`;
+  const lista=dashTab==="fin"?finalizadas:dashTab==="planes"?planesV:enCurso;
+  const nombreTab=dashTab==="fin"?"Auditorías finalizadas":dashTab==="planes"?"Planes de auditoría":"Auditorías en curso";
+  document.getElementById("dashHere").innerHTML=`Estás en: <b>${nombreTab}</b> · ${lista.length} ${dashTab==="planes"?(lista.length===1?'plan':'planes'):(lista.length===1?'auditoría':'auditorías')}`;
 
   const host=document.getElementById("cardsHost");
+  if(dashTab==="planes"){
+    host.innerHTML = !lista.length
+      ? `<div class="empty"><h3>Aún no hay planes de auditoría</h3><p>Antes de la visita, arma el plan: empresa, fechas, horario, temas y equipo auditor. El cronograma se calcula solo y luego, con un clic, el plan se convierte en la auditoría.</p><button class="btn" style="margin-top:12px" onclick="openPlan()">+ Plan de auditoría</button></div>`
+      : `<div class="cards">`+lista.slice().sort((a,b)=>String(a.fecha||"").localeCompare(String(b.fecha||""))).map(e=>{
+          const x=info.get(e), p=e.plan||{}, sis=sistemasDe(p), cr=planCronograma(p);
+          return `<div class="card plan-card">
+            <span class="badge plan">Plan</span>
+            <div><h3>${esc(e.razon)}</h3><div class="nit">NIT ${esc(e.nit||'—')}</div>
+              <div class="encargado${x.propia&&x.dueno?" yo":""}">Encargado: <b>${esc(x.encargado)}</b>${!x.propia?` <span>· solo lectura</span>`:""}</div></div>
+            <div class="meta">${sis.map(s=>`<span class="tag">${s==="sst"?`SG-SST · ${p.set} est.`:`PESV · ${NIVEL_PESV[p.nivel]}`}</span>`).join("")}
+              <span class="tag">${(p.fechas||[]).length} ${(p.fechas||[]).length===1?"jornada":"jornadas"}</span></div>
+            <div class="plan-fecha">📅 ${esc(diaLargo(p.fechas?.[0]))}${(p.fechas||[]).length>1?` <span>y ${p.fechas.length-1} más</span>`:""}<br><span>${p.hIni?horaTxt(hhmm(p.hIni)):""} a ${p.hFin?horaTxt(hhmm(p.hFin)):""}${cr.error?"":` · ${cr.jornadas.reduce((a,j)=>a+j.filas.filter(f=>f.tipo==="fase").length,0)} bloques de verificación`}</span></div>
+            ${!x.propia?`<div class="row"><button class="btn sm" onclick="openPlanDoc('${e.id}')">Ver plan</button></div>`:`<div class="row">
+              <button class="btn sec sm" onclick="openPlanDoc('${e.id}')">Ver plan</button>
+              <button class="btn sm" onclick="hacerAuditoria('${e.id}')">▶ Hacer auditoría</button>
+              <button class="btn sec sm" title="Editar plan" style="flex:0 0 auto" onclick="openPlan('${e.id}')">✎</button>
+              ${x.dueno?`<button class="btn sec sm" title="Eliminar plan" style="flex:0 0 auto;color:var(--no)" onclick="delEmp('${e.id}')">✕</button>`:""}
+            </div>`}
+          </div>`; }).join("")+`</div>`;
+    return;
+  }
   if(!lista.length){
     host.innerHTML = !emps.length
       ? `<div class="empty"><h3>Aún no hay auditorías</h3><p>Crea la primera para empezar a auditar contra ${TX().norma}.</p><button class="btn" style="margin-top:12px" onclick="openModal()">+ Nueva auditoría</button></div>`
@@ -2406,6 +2688,7 @@ function renderHead(){
           ${e.estado==='cerrada'?'<span class="tag cerr">Cerrada</span>':''}
           ${(()=>{ const i=NUBE.infoAud(e.id); const ed=i.editores.map(NUBE.nombreDe);
             return (!i.esDueno?`<span class="tag">Creada por ${esc(i.ownerNombre)}</span>`:'')+(ed.length?`<span class="tag" title="Pueden editar">Editan: ${ed.map(esc).join(', ')}</span>`:''); })()}
+          ${e.plan?`<button class="btn sec sm no-print" onclick="openPlanDoc('${e.id}')">📋 Plan de auditoría</button>`:''}
           <button class="btn sec sm no-print" onclick="openActa('${e.id}','apertura')">📄 Acta de apertura</button>
           <button class="btn sec sm no-print" onclick="openActa('${e.id}','cierre')">📄 Acta de cierre</button>
           <button class="btn sec sm no-print" onclick="openModal('${e.id}')">Editar datos</button>
@@ -3553,7 +3836,8 @@ function renderActa(){
   if(ob) ob.addEventListener("input",()=>{ const x=e.actas&&e.actas.apertura; if(!x) return; x.nota=ob.innerText.replace(/\n$/,"").trim(); save(); });
 }
 
-document.getElementById("repBack").onclick=()=>{ if(NUBE.enLectura()){ showView("viewDash"); return; } currentId=reportEmpId; actaMode=null; actaUi(false); showView("viewAudit"); renderAudit(); };
+document.getElementById("repBack").onclick=()=>{ if(NUBE.enLectura()){ showView("viewDash"); return; }
+  if(actaMode==="plan"){ const pe=DB.empresas.find(x=>x.id===reportEmpId); actaMode=null; actaUi(false); if(pe&&!esPlan(pe)&&tipoDe(pe)===MODO){ currentId=pe.id; showView("viewAudit"); renderAudit(); } else { showView("viewDash"); renderDash(); } return; } currentId=reportEmpId; actaMode=null; actaUi(false); showView("viewAudit"); renderAudit(); };
 document.getElementById("repPrint").onclick=()=>actaMode?window.print():pedirLogos(()=>{toast('Preparando anexos…');anexosListos.then(()=>setTimeout(()=>window.print(),80));});
 document.getElementById("repWord").onclick=()=>actaMode?exportWord():pedirLogos(()=>{toast("Preparando anexos…");anexosListos.then(exportWord);});
 document.getElementById("repLogos").onclick=()=>pedirLogos(()=>toast("Portada actualizada"));
@@ -3642,10 +3926,10 @@ async function exportWord(){
   const blob=new Blob([mht],{type:"application/msword"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download=`${actaMode?'Acta_'+actaMode:'Informe_'+TX(e).archivo}_${(e?.razon||'auditoria').replace(/[^a-z0-9]/gi,'_')}.doc`;
+  a.download=`${actaMode==='plan'?'Plan_de_auditoria_'+PLAN_SIS_TXT[e.plan?.sistema||'sst'].replace(/ /g,'_'):actaMode?'Acta_'+actaMode:'Informe_'+TX(e).archivo}_${(e?.razon||'auditoria').replace(/[^a-z0-9]/gi,'_')}.doc`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  toast(actaMode?"Acta Word descargada":"Informe Word descargado");
+  toast(actaMode==="plan"?"Plan Word descargado":actaMode?"Acta Word descargada":"Informe Word descargado");
 }
 
 /* =====================================================================
@@ -4152,6 +4436,193 @@ document.getElementById("pfDocs").addEventListener("change",ev=>{
   if(t.matches("input[type=file]")){ if(t.files[0]) pfUpload(t.dataset.k,t.files[0]); t.value=""; }
   else if(t.matches("select[data-horas]")){ perfil().cursoHoras=t.value; if(save()) toast("Perfil guardado"); }
 });
+
+/* =====================================================================
+   PLAN DE AUDITORÍA · formulario, documento y paso a la auditoría
+   Un plan es un registro de auditoría con estado «plan» y sus datos en
+   e.plan. Con «Hacer auditoría» pasa a «en curso» (si el plan cubre
+   SG-SST y PESV se crean las dos auditorías) con los datos precargados.
+   ===================================================================== */
+const esPlan=e=>!!e&&e.estado==="plan";
+const planIncluye=(e,modo)=>sistemasDe(e.plan||{}).includes(modo);
+const PLAN_SIS_TXT={sst:"SG-SST",pesv:"PESV",ambos:"SG-SST y PESV"};
+const CORREOS_EQUIPO=[[/carlos/i,"direccion@saberlaboral.com"],[/mar[ií]a\s*alejandra/i,"gerencia@saberlaboral.com"],[/eli[sz]abeth/i,"consultor@saberlaboral.com"]];
+const correoAud=a=>(a&&(a.correo||a.gcal?.email))||((CORREOS_EQUIPO.find(([r])=>r.test(a?.nombre||""))||[])[1])||"";
+const DIAS_SEM=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+function diaLargo(iso){ if(!iso) return "Pendiente de confirmación"; const d=new Date(iso+"T12:00:00"); return `${DIAS_SEM[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }
+function sigHabil(iso){ const d=new Date(iso+"T12:00:00"); do{ d.setDate(d.getDate()+1); }while(d.getDay()===0||d.getDay()===6); return d.toISOString().slice(0,10); }
+
+let planEdit=null, planF=null;   // planF: estado del formulario
+const planDef=()=>({sistema:MODO, set:60, nivel:24, nJ:1, fechas:[new Date().toISOString().slice(0,10)], hIni:"08:00", hFin:"16:00",
+  rep:{n:"",c:"",mail:""}, temas:{sst:temasPropuestos("sst",60),pesv:temasPropuestos("pesv",24)}, aspectos:"", audIds:[], lider:null});
+
+window.openPlan=function(id){
+  planEdit=id||null;
+  const e=id?DB.empresas.find(x=>x.id===id):null;
+  planF=e?JSON.parse(JSON.stringify(Object.assign(planDef(),e.plan,{rep:Object.assign({n:"",c:"",mail:""},e.plan?.rep)}))):planDef();
+  if(!e){ const yo=REGISTRO.usuarioId(); if(yo){ planF.audIds=[yo]; planF.lider=yo; } }
+  const v=(k,x)=>{ document.getElementById(k).value=x||""; };
+  v("pRazon",e?.razon); v("pNit",e?.nit); v("pDir",e?.dir); v("pTrab",e?.trab);
+  v("pRepN",planF.rep.n); v("pRepC",planF.rep.c); v("pRepM",planF.rep.mail);
+  v("pIni",planF.hIni); v("pFin",planF.hFin); v("pAsp",planF.aspectos);
+  document.getElementById("planTitle").textContent=id?"Editar plan de auditoría":"Nuevo plan de auditoría";
+  renderPlanForm();
+  const bg=document.getElementById("planBg"); bg.classList.add("open"); bg.scrollTop=0;
+};
+window.closePlan=function(){ document.getElementById("planBg").classList.remove("open"); };
+function leerPlanForm(){
+  const g=k=>document.getElementById(k).value;
+  planF.rep={n:g("pRepN").trim(),c:g("pRepC").trim(),mail:g("pRepM").trim()};
+  planF.hIni=g("pIni"); planF.hFin=g("pFin"); planF.aspectos=g("pAsp").trim();
+}
+window.planSet=function(k,v){
+  leerPlanForm();
+  if(k==="sistema") planF.sistema=v;
+  if(k==="set"){ planF.set=Number(v); planF.temas.sst=temasPropuestos("sst",planF.set); }
+  if(k==="nivel"){ planF.nivel=Number(v); planF.temas.pesv=temasPropuestos("pesv",planF.nivel); }
+  if(k==="nJ"){ const n=Number(v); planF.nJ=n; while(planF.fechas.length<n) planF.fechas.push(sigHabil(planF.fechas[planF.fechas.length-1]||new Date().toISOString().slice(0,10))); planF.fechas=planF.fechas.slice(0,n); }
+  renderPlanForm();
+};
+window.planFecha=function(i,v){ leerPlanForm(); planF.fechas[i]=v; if(i===0) for(let j=1;j<planF.fechas.length;j++) planF.fechas[j]=sigHabil(planF.fechas[j-1]); renderPlanForm(); };
+window.planTema=function(sis,id,on){ leerPlanForm(); const l=planF.temas[sis]; const i=l.indexOf(id); if(on&&i<0) l.push(id); if(!on&&i>=0) l.splice(i,1); renderPlanPrev(); actualizarContTemas(); };
+window.planTemasTodos=function(sis,on){ leerPlanForm(); planF.temas[sis]=on?PLAN_TEMAS[sis].map(t=>t.id):[]; renderPlanForm(); };
+window.planAud=function(id,on){ leerPlanForm(); const l=planF.audIds, i=l.indexOf(id); if(on&&i<0) l.push(id); if(!on&&i>=0){ l.splice(i,1); if(planF.lider===id) planF.lider=l[0]||null; } if(on&&!planF.lider) planF.lider=id; renderPlanForm(); };
+window.planLider=function(id){ leerPlanForm(); planF.lider=id; renderPlanForm(); };
+function actualizarContTemas(){ document.querySelectorAll("[data-cont]").forEach(el=>{ const s=el.dataset.cont; el.textContent=`${planF.temas[s].length} de ${PLAN_TEMAS[s].length} marcados`; }); }
+function renderPlanForm(){
+  const f=planF, sis=sistemasDe(f);
+  const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" class="${String(cur)===String(v)?"on":""}" onclick="planSet('${k}','${v}')">${l}</button>`).join("")}</div>`;
+  document.getElementById("pSisHost").innerHTML=`
+    <div class="field"><label>Sistema por auditar</label>${seg("sistema",[["sst","SG-SST"],["pesv","PESV"],["ambos","SG-SST y PESV"]],f.sistema)}</div>
+    <div class="grid2">
+      ${sis.includes("sst")?`<div class="field"><label>Estándares mínimos (Res. 0312)</label>${seg("set",[[7,"7"],[21,"21"],[60,"60"]],f.set)}</div>`:""}
+      ${sis.includes("pesv")?`<div class="field"><label>Nivel del PESV (Res. 40595)</label>${seg("nivel",[[18,"Básico · 18"],[22,"Estándar · 22"],[24,"Avanzado · 24"]],f.nivel)}</div>`:""}
+    </div>`;
+  document.getElementById("pFechasHost").innerHTML=`
+    <div class="field"><label>Número de jornadas</label>${seg("nJ",[[1,"1"],[2,"2"],[3,"3"]],f.nJ)}</div>
+    <div class="grid3">${f.fechas.map((d,i)=>`<div class="field"><label>Jornada ${i+1}</label><input type="date" value="${d}" onchange="planFecha(${i},this.value)"></div>`).join("")}</div>
+    ${f.nJ>1?`<div class="hint">Al cambiar la primera fecha se sugiere el siguiente día hábil para las demás; puedes cambiarlas.</div>`:""}`;
+  document.getElementById("pTemasHost").innerHTML=sis.map(s=>`
+    <div class="pt-sis"><div class="pt-h"><b>${s==="sst"?"SG-SST":"PESV"}</b><span data-cont="${s}"></span>
+      <button type="button" class="btn sec sm" onclick="planTemasTodos('${s}',true)">Marcar todos</button>
+      <button type="button" class="btn sec sm" onclick="planSet('${s==="sst"?"set":"nivel"}','${s==="sst"?f.set:f.nivel}')">Volver a la propuesta</button></div>
+      ${PLAN_FASES[s].map((nom,i)=>`<div class="pt-fase"><div class="pt-fn">${nom}</div>${PLAN_TEMAS[s].filter(t=>t.f===i).map(t=>`<label class="pt-t"><input type="checkbox" ${f.temas[s].includes(t.id)?"checked":""} onchange="planTema('${s}','${t.id}',this.checked)"> <span>${esc(t.t)}</span></label>`).join("")}</div>`).join("")}
+    </div>`).join("");
+  const lista=perfilesDisponibles();
+  document.getElementById("pAudHost").innerHTML=lista.length?lista.map(a=>{ const on=f.audIds.includes(a.id);
+      return `<div class="pa-row ${on?"on":""}"><label><input type="checkbox" ${on?"checked":""} onchange="planAud('${a.id}',this.checked)"> <b>${esc(a.nombre||"Auditor sin nombre")}</b> <span>${esc(a.prof||"")}${a._dueno?` · perfil de ${esc(a._dueno)}`:""}</span></label>
+      ${on?`<label class="pa-lid"><input type="radio" name="pLider" ${f.lider===a.id?"checked":""} onchange="planLider('${a.id}')"> Auditor líder</label>`:""}</div>`; }).join("")
+    :`<div class="hint">No hay perfiles de auditor. Créalos en «Perfil del auditor».</div>`;
+  actualizarContTemas(); renderPlanPrev();
+}
+function ordenAud(f){ return f.lider&&f.audIds.includes(f.lider)?[f.lider,...f.audIds.filter(x=>x!==f.lider)]:f.audIds.slice(); }
+function filasCronoHtml(cr,compacto){
+  return cr.jornadas.map((j,i)=>`<tr class="pc-dia"><td colspan="${compacto?3:4}">JORNADA ${i+1} · ${esc(diaLargo(j.fecha).toUpperCase())} · ${horaTxt(j.tramos[0][0]).toUpperCase()} A ${horaTxt(j.tramos[j.tramos.length-1][1]).toUpperCase()}</td></tr>`+
+    j.filas.map(r=>`<tr class="pc-${r.tipo}"><td class="pc-h">${horaTxt(r.ini)}</td><td class="pc-h">${horaTxt(r.fin)}</td><td><b>${esc(r.titulo)}</b>${r.temas.length?`<ul>${r.temas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</td>${compacto?"":`<td>${esc(r.resp)}</td>`}</tr>`).join("")).join("");
+}
+function renderPlanPrev(){
+  leerPlanForm();
+  const cr=planCronograma(planF), host=document.getElementById("pPrev");
+  if(cr.error){ host.innerHTML=`<div class="stdinfo" style="color:var(--no)">${esc(cr.error)}</div>`; return; }
+  host.innerHTML=`<div class="hint" style="margin-bottom:6px">Tiempo de auditoría: <b>${String(cr.H).replace(".",",")} h</b> · apertura ${cr.dAp} min · recorrido ${cr.dRec} min · cierre ${cr.dCie} min. El tiempo restante se reparte entre las fases según el peso de los temas.</div>
+    <table class="rep plan-crono compacto"><thead><tr><th style="width:84px">Inicio</th><th style="width:84px">Fin</th><th>Actividad</th></tr></thead><tbody>${filasCronoHtml(cr,true)}</tbody></table>`;
+}
+window.guardarPlan=async function(){
+  leerPlanForm();
+  const g=k=>document.getElementById(k).value.trim(), f=planF;
+  const razon=g("pRazon");
+  if(!razon){ toast("Escribe el nombre de la empresa"); return; }
+  if(!f.audIds.length){ toast("Elige al menos un auditor"); return; }
+  if(!sistemasDe(f).some(s=>f.temas[s].length)){ toast("Marca al menos un tema por verificar"); return; }
+  if(f.fechas.slice(0,f.nJ).some(x=>!x)){ toast("Falta la fecha de alguna jornada"); return; }
+  const cr=planCronograma(f); if(cr.error){ toast(cr.error); return; }
+  const ids=ordenAud(f), lista=perfilesDisponibles(), delEquipo=NUBE.perfilesEquipo();
+  const audSnap={};
+  try{ for(const id of ids){ const a=(DB.auditores||[]).find(x=>x.id===id); if(a){ audSnap[id]=perfilSnap(a); continue; }
+    const t=delEquipo.find(x=>x.id===id); if(t) audSnap[id]=Object.assign(await NUBE.hidratarObj(perfilSnap(t),t._uid),{equipo:t._dueno||""}); } }
+  catch(err){ console.error(err); toast("No se pudo cargar un perfil del equipo. Intenta de nuevo."); return; }
+  const plan=Object.assign({},f,{audIds:ids,fechas:f.fechas.slice(0,f.nJ),emision:(planEdit&&DB.empresas.find(x=>x.id===planEdit)?.plan?.emision)||new Date().toISOString().slice(0,10)});
+  const sisP=sistemasDe(plan);
+  const datos={razon,nit:g("pNit"),dir:g("pDir"),trab:g("pTrab"),plan,audIds:ids,audSnap,
+    tipo:sisP[0], set:sisP[0]==="pesv"?plan.nivel:plan.set, fecha:plan.fechas[0], estado:"plan"};
+  if(planEdit){ const e=DB.empresas.find(x=>x.id===planEdit); if(!e){ toast("Este plan ya no está disponible"); closePlan(); return; } Object.assign(e,datos); }
+  else { datos.id=uid(); datos.ratings={}; DB.empresas.push(datos); NUBE.fijarEditores(datos.id,[]); }
+  dashTab="planes"; save(); closePlan(); renderDash(); toast(planEdit?"Plan actualizado":"Plan de auditoría creado");
+};
+
+/* ---- Documento del plan (vista imprimible / Word) ---- */
+window.openPlanDoc=function(id){ reportEmpId=id; actaMode="plan"; actaUi(true); document.getElementById("repActaEdit").style.display="none"; showView("viewReport"); renderPlanDoc(); };
+function renderPlanDoc(){
+  const e=DB.empresas.find(x=>x.id===reportEmpId); if(!e||!e.plan) return;
+  const p=e.plan, sis=sistemasDe(p), cr=planCronograma(p), P="Pendiente de confirmación";
+  const sisNom={sst:"SG-SST",pesv:"Plan Estratégico de Seguridad Vial (PESV)",ambos:"SG-SST y Plan Estratégico de Seguridad Vial (PESV)"}[p.sistema];
+  const aud=(p.audIds||[]).map(id=>e.audSnap?.[id]||(DB.auditores||[]).find(a=>a.id===id)).filter(Boolean);
+  const logo=(DB.logos||[]).find(l=>l.propio)?.data;
+  const fechasTxt=p.fechas.map(diaLargo).join("; ");
+  const ini=hhmm(p.hIni), fin=hhmm(p.hFin), tr=tramosDia(ini,fin);
+  const horario=`De ${horaTxt(tr[0][0])} a ${horaTxt(tr[tr.length-1][1])}${tr.length>1?"<br>Receso de 12:00 m. a 1:00 p. m.":""}${p.fechas.length>1?"<br>Mismo horario en todas las jornadas":""}`;
+  const criterios=[sis.includes("sst")?`Resolución 0312 de 2019, por la cual se definen los Estándares Mínimos del SG-SST (${p.set} estándares aplicables a la organización).`:null,
+    sis.includes("sst")?"Decreto 1072 de 2015, Decreto Único Reglamentario del Sector Trabajo: Libro 2, Parte 2, Título 4, Capítulo 6 (Sistema de Gestión de la Seguridad y Salud en el Trabajo).":null,
+    sis.includes("pesv")?`Resolución 40595 de 2022 del Ministerio de Transporte, por la cual se adopta la metodología para el diseño, implementación y verificación de los Planes Estratégicos de Seguridad Vial (nivel ${NIVEL_PESV[p.nivel]}, ${p.nivel} pasos).`:null,
+    `Procesos, actividades y requisitos ${p.sistema==="ambos"?"del SG-SST y del PESV":p.sistema==="pesv"?"del PESV":"del SG-SST"} de ${e.razon}.`].filter(Boolean);
+  const del=p.sistema==="ambos"?"del SG-SST y del PESV":p.sistema==="pesv"?"del PESV":"del SG-SST";
+  const alcance=`Procesos, actividades y requisitos ${del} de ${e.razon}${e.dir?` desarrollados en ${e.dir}`:""}, verificados mediante revisión de información documentada, entrevistas y recorrido por las instalaciones${sis.includes("pesv")?", vehículos y vías internas":""}.${e.trab?` Número de trabajadores informado: ${e.trab}.`:""}${p.aspectos?` ${p.aspectos}${/[.]$/.test(p.aspectos)?"":"."}`:""}`;
+  const sisObj=p.sistema==="ambos"?"del SG-SST y del PESV":p.sistema==="pesv"?"del PESV":"del SG-SST";
+  const reqObj=[sis.includes("sst")?"del SG-SST (Resolución 0312 de 2019 y Decreto 1072 de 2015, Libro 2, Parte 2, Título 4, Capítulo 6)":null, sis.includes("pesv")?"del Plan Estratégico de Seguridad Vial (Resolución 40595 de 2022)":null].filter(Boolean).join(" y ");
+  const objetivos=[`Determinar el grado de conformidad de ${e.razon} con los requisitos ${reqObj}.`,
+    `Evaluar la capacidad ${sisObj} para asegurar el cumplimiento de los requisitos legales aplicables a ${e.razon} y de los demás requisitos que la organización ha establecido en sus políticas y procedimientos internos.`,
+    `Evaluar la identificación de peligros, la valoración de los riesgos ${sis.includes("pesv")&&sis.includes("sst")?"laborales y viales":sis.includes("pesv")?"viales":"laborales"} y la eficacia de los controles definidos para los procesos incluidos en el alcance.`,
+    `Verificar la eficacia ${p.sistema==="ambos"?"de ambos sistemas":sisObj} para lograr sus objetivos y la de las acciones implementadas frente a hallazgos de auditorías o evaluaciones anteriores, e identificar oportunidades de mejora.`];
+  const kv=rows=>`<table class="rep plan-kv"><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]||P}</td></tr>`).join("")}</tbody></table>`;
+  const lider=aud[0];
+  const info=kv([["Empresa",esc(e.razon)],["NIT",esc(e.nit)],["Dirección y sede",esc(e.dir)],["Representante ante la auditoría",esc(p.rep?.n)],
+    ["Cargo y correo",[esc(p.rep?.c),esc(p.rep?.mail)].filter(Boolean).join(" · ")],["Fecha de auditoría",esc(fechasTxt)],["Horario",horario],
+    [aud.length>1?"Equipo auditor":"Auditor",aud.map((a,i)=>`<b>${esc(a.nombre)}</b>${i===0&&aud.length>1?" (auditor líder)":""}${a.prof?` · ${esc(a.prof)}`:""}${correoAud(a)?` · ${esc(correoAud(a))}`:""}`).join("<br>")],
+    ["Criterios de auditoría",criterios.map(esc).join("<br>")],["Alcance",esc(alcance)],["Fecha de emisión del plan",esc(diaLargo(p.emision))]]);
+  const crono=cr.error?`<p style="color:var(--no)">${esc(cr.error)}</p>`:`<table class="rep plan-crono"><thead><tr><th style="width:78px">Inicio</th><th style="width:78px">Fin</th><th>Actividad y requisitos por auditar</th><th style="width:30%">Responsables y personas entrevistadas</th></tr></thead><tbody>${filasCronoHtml(cr,false)}</tbody></table>
+    <p style="font-size:11px;color:var(--muted);margin-top:6px">La agenda puede ajustarse de común acuerdo entre el auditor líder y el representante de la organización, sin reducir el tiempo de verificación de los requisitos. Los recesos no hacen parte del tiempo de auditoría.</p>`;
+  const repN=esc(p.rep?.n||"el representante de la organización"), repC=p.rep?.c?` (${esc(p.rep.c)})`:"";
+  const principios=kv([
+    ["Principios de auditoría<br><span style='font-weight:400'>(ISO 19011, cap. 4)</span>",`<b>Integridad:</b> el equipo auditor actúa con honestidad, diligencia y responsabilidad, y respeta los requisitos legales aplicables.<br><b>Presentación justa:</b> los hallazgos, las conclusiones y el informe reflejan con veracidad y exactitud las actividades de auditoría, incluidas las divergencias no resueltas.<br><b>Debida atención profesional:</b> se aplica el cuidado y el juicio profesional que corresponden a la importancia de la tarea y a la confianza depositada por la organización.<br><b>Confidencialidad:</b> la información obtenida se protege y se utiliza solo para los fines de la auditoría.<br><b>Independencia:</b> los auditores no auditan su propio trabajo y mantienen la objetividad, libres de sesgos y de conflictos de interés.<br><b>Enfoque basado en la evidencia:</b> las conclusiones se fundamentan en evidencia verificable, obtenida a partir de un muestreo apropiado de la información disponible.<br><b>Enfoque basado en el riesgo:</b> la planificación y la ejecución consideran los riesgos y las oportunidades, para concentrar el esfuerzo en los asuntos de mayor relevancia.`],
+    ["Metodología","Auditoría en sitio con revisión de información documentada, entrevistas, observación directa y recorrido por las instalaciones. La verificación se realiza por muestreo de la evidencia disponible."],
+    ["Tipos de hallazgo","<b>Conformidad:</b> cumplimiento de un requisito, demostrado con evidencia objetiva.<br><b>No conformidad:</b> incumplimiento de un requisito de los criterios de auditoría.<br><b>Oportunidad de mejora:</b> situación que, sin constituir un incumplimiento, puede fortalecer el desempeño o la eficacia del sistema auditado."],
+    ["Roles y responsabilidades",`<b>Auditor líder${lider?` (${esc(lider.nombre)})`:""}:</b> dirige la auditoría, coordina al equipo, conduce las reuniones de apertura y cierre y consolida el informe.<br><b>Organización auditada:</b> dispone la información documentada, el personal por entrevistar y el acceso a las instalaciones, y designa un acompañante para el recorrido.`],
+    ["Información y recursos requeridos",`Disponibilidad de ${repN}${repC} durante la auditoría; acceso a la información documentada ${del} en medio físico o digital; un espacio de trabajo para el equipo auditor y los elementos de protección personal exigidos en las áreas por visitar.`],
+    ["Evidencia no disponible","Cuando una evidencia solicitada no se encuentre disponible, el equipo auditor determinará si puede presentarse en otro momento durante la auditoría o si, por su importancia, no podrá ser tenida en cuenta si se aporta con posterioridad a su solicitud. En este último caso, el requisito se evaluará con la evidencia disponible al momento de la verificación."],
+    ["Desacuerdos sobre hallazgos","Cuando el auditado no esté de acuerdo con un hallazgo o una oportunidad de mejora, su posición se registrará en el acta de la reunión de cierre. Si no se logra un acuerdo, la auditoría continuará con la decisión del equipo auditor, debidamente justificada con la evidencia objetiva, y la divergencia se dejará consignada en el informe."],
+    ["Confidencialidad","La información conocida durante la auditoría es reservada y solo se utiliza para sus fines. Los datos personales se tratan conforme a la Ley 1581 de 2012."],
+    ["Entrega del informe","El informe de auditoría se entregará en la fecha acordada en la reunión de cierre."]]);
+  document.getElementById("reportArea").innerHTML=`<div class="acta plan-doc">
+    <div class="acta-head">${logo?`<img src="${logo}" alt="Saber Laboral" height="56">`:""}<div class="t">PLAN DE AUDITORÍA EN SITIO<br><span style="font-weight:400;font-size:12.5px;color:var(--ink)">${esc(sisNom)} · ${esc(e.razon)} · ${esc(p.fechas.map(f=>{ const d=new Date(f+"T12:00:00"); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }).join(" y "))}</span></div></div>
+    <div class="rep-sec"><h3>A. Información general</h3>${info}</div>
+    <div class="rep-sec"><h3>B. Objetivos de auditoría</h3><ol class="plan-obj">${objetivos.map(o=>`<li>${esc(o)}</li>`).join("")}</ol></div>
+    <div class="rep-sec"><h3>C. Programación de actividades (cronograma)</h3>${crono}</div>
+    <div class="rep-sec"><h3>D. Principios y condiciones de la auditoría</h3>${principios}</div>
+    <div class="footer-note"><b>Plan de auditoría en sitio · ${esc(e.razon)}</b> · Documento generado por Saber Laboral S.A.S.</div>
+    ${esPlan(e)&&!NUBE.enLectura()?`<div class="no-print plan-cta"><div><b>¿Todo listo?</b> Cuando llegue el día, inicia la auditoría con los datos de este plan.</div><button class="btn" onclick="hacerAuditoria('${e.id}')">▶ Hacer auditoría</button></div>`:""}
+  </div>`;
+}
+
+/* ---- Del plan a la auditoría ---- */
+window.hacerAuditoria=async function(id){
+  const e=DB.empresas.find(x=>x.id===id); if(!e||!esPlan(e)) return;
+  const p=e.plan, sis=sistemasDe(p);
+  if(!await preguntar(`Se creará ${sis.length>1?"la auditoría de SG-SST y la de PESV":"la auditoría de "+PLAN_SIS_TXT[p.sistema]} de ${e.razon} con los datos de este plan: empresa, fechas, horario, equipo auditor y representante. El plan queda guardado dentro de la auditoría.`,"Hacer auditoría","Iniciar auditoría")) return;
+  const cr=planCronograma(p), ultima=cr.jornadas?cr.jornadas[cr.jornadas.length-1]:null, cie=ultima?ultima.filas.find(r=>r.tipo==="cierre"):null;
+  const hh=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  const comun={estado:"ejecucion", fecha:p.fechas[0], fechaInf:p.fechas[p.fechas.length-1],
+    apertura:`${p.fechas[0]}T${p.hIni}`, cierre:cie?`${ultima.fecha}T${hh(cie.ini)}`:"",
+    entrevistas:p.rep?.n?[{n:p.rep.n,d:"",c:p.rep.c||"",r:"resp"}]:[], resp:p.rep?.n||"", audIds:p.audIds, entrevistados:""};
+  const editores=NUBE.infoAud(id).editores||[];
+  let abrir=id;
+  sis.forEach((s,i)=>{
+    const datos=Object.assign({},comun,{tipo:s,set:s==="pesv"?p.nivel:p.set});
+    if(i===0){ Object.assign(e,datos); if(s===MODO) abrir=e.id; }
+    else { const n=JSON.parse(JSON.stringify(e)); Object.assign(n,datos,{id:uid(),ratings:{},planDe:e.id}); DB.empresas.push(n); NUBE.fijarEditores(n.id,editores); if(s===MODO) abrir=n.id; }
+  });
+  save(); dashTab="curso"; toast(sis.length>1?"Se crearon las auditorías de SG-SST y PESV":"Auditoría creada desde el plan");
+  if(DB.empresas.find(x=>x.id===abrir&&tipoDe(x)===MODO)) openAudit(abrir); else { showView("viewDash"); renderDash(); }
+};
 
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 let toastT;
