@@ -994,6 +994,7 @@
       <span class="lectura-aviso">Informe de <b id="lecturaQuien"></b> · solo lectura</span>
       <button class="btn sm" id="repPrint">Imprimir / Guardar PDF</button>
       <button class="btn gold sm" id="repWord">Descargar Word</button>
+      <button class="btn sm" id="repPptx" title="Presentación editable para la reunión de cierre con la empresa">Descargar presentación</button>
       <button class="btn sec sm" id="repLogos">Logos de portada</button>
       <button class="btn sec sm" id="repActaEdit" style="display:none" onclick="openActaEdit(actaMode)">Editar asistentes y datos del acta</button>
       <style id="actaPageStyle"></style>
@@ -1212,7 +1213,7 @@
       <p>Un resumen de lo que cambió en la herramienta y de lo que viene.</p>
     </div>
     <div class="nov-body">
-      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
+      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></div><div><b>Presentación de resultados</b><span>En el informe, «Descargar presentación» genera un PowerPoint editable para la reunión de cierre: resultado global, gráficas, hallazgos, plan de acción y conclusiones.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
       <div><h3 class="nov-sec"><i></i>Cómo compartir una auditoría nueva</h3>
         <div class="nov-pasos">
           <div class="nov-paso"><em>1</em><div><b>Crea la auditoría</b>Botón «+ Nueva auditoría», como siempre.</div></div>
@@ -3907,6 +3908,7 @@ function verActa(id,tipo){
 }
 function actaUi(on){
   document.getElementById("repLogos").style.display = on?"none":"";
+  document.getElementById("repPptx").style.display = on?"none":"";
   document.getElementById("repActaEdit").style.display = on?"":"none";
   document.getElementById("actaPageStyle").textContent = on?"@page :first{margin:14mm}":"";
 }
@@ -4005,6 +4007,7 @@ document.getElementById("repBack").onclick=()=>{ if(NUBE.enLectura()){ showView(
   if(actaMode==="plan"){ const pe=DB.empresas.find(x=>x.id===reportEmpId); actaMode=null; actaUi(false); if(pe&&!esPlan(pe)&&tipoDe(pe)===MODO){ currentId=pe.id; showView("viewAudit"); renderAudit(); } else { showView("viewDash"); renderDash(); } return; } currentId=reportEmpId; actaMode=null; actaUi(false); showView("viewAudit"); renderAudit(); };
 document.getElementById("repPrint").onclick=()=>actaMode?window.print():pedirLogos(()=>{toast('Preparando anexos…');anexosListos.then(()=>setTimeout(()=>window.print(),80));});
 document.getElementById("repWord").onclick=()=>actaMode?exportWord():pedirLogos(()=>{toast("Preparando anexos…");anexosListos.then(exportWord);});
+document.getElementById("repPptx").onclick=()=>{ if(!actaMode) pedirLogos(exportPptx); };
 document.getElementById("repLogos").onclick=()=>pedirLogos(()=>toast("Portada actualizada"));
 /* ---- Exportar a Word ----
    Se genera un documento MHTML (lo que Word guarda como "página web de un solo archivo"),
@@ -4095,6 +4098,84 @@ async function exportWord(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   toast(actaMode==="plan"?"Plan Word descargado":actaMode?"Acta Word descargada":"Informe Word descargado");
+}
+
+
+/* =====================================================================
+   PRESENTACIÓN DE RESULTADOS (PowerPoint editable · PptxGenJS)
+   Las diapositivas se arman en presentacion.js; aquí se reúnen los datos.
+   ===================================================================== */
+const PPTX_JS={ src:"https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js",
+  integrity:"sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8" };
+let pptxProm=null;
+function cargarScript(src,integrity){
+  return new Promise((ok,ko)=>{ const sc=document.createElement("script"); sc.src=src;
+    if(integrity){ sc.integrity=integrity; sc.crossOrigin="anonymous"; }
+    sc.onload=ok; sc.onerror=()=>ko(new Error(src)); document.head.appendChild(sc); });
+}
+function cargarPptx(){
+  if(window.PptxGenJS && window.construirPresentacion) return Promise.resolve();
+  if(!pptxProm) pptxProm=Promise.all([
+    window.PptxGenJS?null:cargarScript(PPTX_JS.src,PPTX_JS.integrity),
+    window.construirPresentacion?null:cargarScript("presentacion.js?v=1")
+  ]).catch(err=>{ pptxProm=null; throw err; });
+  return pptxProm;
+}
+// Cualquier imagen (PNG, JPG, SVG, WebP) a PNG, con sus dimensiones
+function imgAPng(src){
+  return new Promise(ok=>{ const im=new Image();
+    im.onload=()=>{ try{ const w=im.naturalWidth||400, h=im.naturalHeight||200, k=Math.min(1,1200/Math.max(w,h));
+        const cv=document.createElement("canvas"); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); ok({data:cv.toDataURL("image/png"),w:cv.width,h:cv.height}); }
+      catch(_){ ok(null); } };
+    im.onerror=()=>ok(null); im.src=src; });
+}
+// Texto de una sección del informe ya dibujado (fortalezas, debilidades, conclusiones)
+function textoSeccion(titulo){
+  const h=[...document.querySelectorAll("#reportArea .rep-sec h3")].find(x=>x.textContent.trim()===titulo);
+  const p=h&&h.nextElementSibling; return p?p.textContent.replace(/\s+/g," ").trim():"";
+}
+async function exportPptx(){
+  const e=DB.empresas.find(x=>x.id===reportEmpId); if(!e||esPlan(e)) return;
+  toast("Preparando la presentación…");
+  try{ await cargarPptx(); }
+  catch(_){ toast("No se pudo cargar el generador de PowerPoint. Revisa la conexión a internet e inténtalo de nuevo."); return; }
+  e.ratings=e.ratings||{};
+  const s=computeScore(e), cat=categoria(s.pct,e), items=itemsForSet(e.set), pesv=esPesv(e);
+  const hall=v=>items.filter(i=>e.ratings[i.c]?.v===v).map(it=>{ const r=e.ratings[it.c]||{};
+    return {c:it.c, d:it.d, obs:(r.obs||"").trim(), rec:(r.rec||"").trim()}; });
+  const nombreG=g=>g.key.replace(/^[PHVA] - /,"");
+  const base=e.baseId? DB.empresas.find(x=>x.id===e.baseId):null;
+  let baseD=null;
+  if(base){
+    const sb=computeScore(base), ef={eficaz:0,parcial:0,persiste:0,pend:0};
+    itemsForSet(base.set).filter(it=>["no","mejora"].includes(base.ratings?.[it.c]?.v)).forEach(it=>{
+      const pv=base.ratings[it.c].v, cv=e.ratings[it.c]?.v;
+      if(!cv) ef.pend++; else if(cv==="cumple"||cv==="na") ef.eficaz++; else if(cv==="mejora"&&pv==="no") ef.parcial++; else ef.persiste++; });
+    baseD={ fecha:base.fecha||"", pct:sb.pct, eficacia:ef,
+      grupos:s.porEstandar.map(g=>{ const pg=sb.porEstandar.find(x=>x.key===g.key); return {nombre:nombreG(g), ant:pg?pg.pct:0, act:g.pct}; }) };
+  }
+  let logos=(await Promise.all(logosDe(e).map(l=>imgAPng(l.data)))).filter(Boolean);
+  if(!logos.length){ const sl=await imgAPng("logo-transparente.png"); if(sl) logos=[sl]; }   // sin logos elegidos: el de Saber Laboral
+  const d={
+    pesv, corto:TX(e).corto, unidad:pesv?"Paso":"Ítem", sistema:TX(e).sistema, normas:TX(e).normas, setTxt:TX(e).setTxt(e),
+    empresa:e.razon||"Empresa", nit:e.nit||"", ubicacion:[e.muni,e.depto].filter(Boolean).join(", "),
+    fecha:fechaLarga(e.fechaInf||e.fecha), lider:(auditoresDe(e)[0]||{}).nombre||"", logos,
+    pct:s.pct, cat:{k:cat.k,label:cat.label},
+    n:{cumple:s.nCumple, mej:s.nMej, no:s.nNo, na:s.nNa, pend:s.nPend, total:s.total, evaluados:s.evaluados},
+    grupos:s.porEstandar.map(g=>({nombre:nombreG(g), pct:g.pct})),
+    ciclos:s.porCiclo.map(c=>({nombre:c.ciclo, pct:c.pct})),
+    pasos:items.map(it=>({c:it.c, v:e.ratings[it.c]?.v||null})),
+    fortalezas:textoSeccion("Fortalezas"), debilidades:textoSeccion("Debilidades"), conclusiones:textoSeccion("Conclusiones"),
+    nc:hall("no"), om:hall("mejora"), base:baseD,
+    auditores:auditoresDe(e).map(a=>({nombre:a.nombre||"", prof:a.prof||""})).filter(a=>a.nombre)
+  };
+  try{
+    const pptx=new PptxGenJS();
+    construirPresentacion(pptx,d);
+    await pptx.writeFile({fileName:`Presentacion_${TX(e).archivo}_${(e.razon||"auditoria").replace(/[^a-z0-9]/gi,"_")}.pptx`});
+    toast("Presentación descargada");
+  }catch(err){ console.error(err); toast("No se pudo generar la presentación."); }
 }
 
 /* =====================================================================
