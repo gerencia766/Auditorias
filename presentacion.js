@@ -298,6 +298,135 @@
     return pptx;
   }
 
+  /* =====================================================================
+     INFORME GERENCIAL · construirGerencial(pptx, g)
+     g = datosGerencial() de la app + {alcance, fecha, logo, catTxt}
+     ===================================================================== */
+  function construirGerencial(pptx, g) {
+    pptx.layout = "LAYOUT_WIDE";
+    pptx.author = "Saber Laboral S.A.S."; pptx.company = "Saber Laboral S.A.S.";
+    pptx.title = "Informe gerencial de auditorías · Saber Laboral";
+    pptx.theme = { headFontFace: FONT, bodyFontFace: FONT };
+    pptx.defineSlideMaster({
+      title: "GER", background: { color: "FFFFFF" },
+      objects: [
+        { rect: { x: 0, y: 0, w: W, h: 0.09, fill: { color: C.teal } } },
+        { line: { x: MX, y: H - 0.55, w: W - 2 * MX, h: 0, line: { color: C.linea, width: 1 } } },
+        { text: { text: `Saber Laboral S.A.S. · Informe gerencial · ${g.alcance}`, options: { x: MX, y: H - 0.5, w: 10, h: 0.35, fontFace: FONT, fontSize: 10, color: C.gris } } }
+      ],
+      slideNumber: { x: W - MX - 0.6, y: H - 0.5, w: 0.6, h: 0.35, fontFace: FONT, fontSize: 10, color: C.gris, align: "right" }
+    });
+    const nueva = (kicker, titulo) => {
+      const s = pptx.addSlide({ masterName: "GER" });
+      s.addText(kicker.toUpperCase(), { x: MX, y: 0.35, w: W - 2 * MX, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: C.blue, charSpacing: 2, margin: 0 });
+      s.addText(titulo, { x: MX, y: 0.65, w: W - 2 * MX, h: 0.7, fontFace: FONT, fontSize: 28, bold: true, color: C.navy, margin: 0, valign: "top" });
+      return s;
+    };
+    const ejes = { catAxisLabelFontSize: 12, catAxisLabelColor: C.texto, catAxisLabelFontFace: FONT, valAxisLabelFontSize: 10, valAxisLabelColor: C.gris,
+      valGridLine: { color: C.linea, size: 1 }, catGridLine: { style: "none" }, dataLabelFontSize: 12, dataLabelColor: C.navy, dataLabelFontBold: true };
+
+    /* 1. Portada */
+    {
+      const s = pptx.addSlide(); const wIzq = 8.2;
+      s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: wIzq, h: H, fill: { color: C.navy }, line: { type: "none" } });
+      s.addShape(pptx.ShapeType.rect, { x: wIzq, y: 0, w: 0.1, h: H, fill: { color: C.teal }, line: { type: "none" } });
+      s.addText("INFORME GERENCIAL", { x: 0.8, y: 1.3, w: 7, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: C.teal, charSpacing: 3, margin: 0 });
+      s.addText("Auditorías de Saber Laboral", { x: 0.8, y: 1.75, w: 7, h: 1.4, fontFace: FONT, fontSize: 36, bold: true, color: "FFFFFF", margin: 0, valign: "top" });
+      s.addText(g.alcance, { x: 0.8, y: 3.4, w: 7, h: 0.4, fontFace: FONT, fontSize: 15, color: C.azulClaro, margin: 0 });
+      s.addText(`Corte: ${g.fecha}`, { x: 0.8, y: 6.2, w: 7, h: 0.4, fontFace: FONT, fontSize: 13, bold: true, color: "FFFFFF", margin: 0 });
+      if (g.logo) { const xL = wIzq + 0.6, wL = W - xL - 0.6, r = g.logo.w / g.logo.h; let w = wL, h = w / r; if (h > 2) { h = 2; w = h * r; }
+        s.addImage({ data: g.logo.data, x: xL + (wL - w) / 2, y: (H - h) / 2, w, h }); }
+    }
+
+    /* 2. Resumen */
+    {
+      const s = nueva("Resumen", `${g.total} ${g.total === 1 ? "auditoría realizada" : "auditorías realizadas"} a ${g.empresas} ${g.empresas === 1 ? "empresa" : "empresas"}`);
+      const k = [[g.total, "Auditorías realizadas", C.blue], [g.fin, "Finalizadas", C.ok], [g.curso, "En curso", C.mej], [g.planes, "Planes de auditoría", C.gris],
+        [g.empresas, "Empresas auditadas", C.navy], [g.prom == null ? "—" : pctTxt(g.prom), "Cumplimiento promedio (finalizadas)", C.blue]];
+      const wk = 2.35, hk = 1.45, gk = 0.2;
+      k.forEach(([n, l, c], i) => {
+        const x = MX + (i % 3) * (wk + gk), y = 1.7 + Math.floor(i / 3) * (hk + gk);
+        s.addShape(pptx.ShapeType.rect, { x, y, w: wk, h: hk, fill: { color: C.fondo }, line: { type: "none" } });
+        s.addShape(pptx.ShapeType.rect, { x, y, w: 0.09, h: hk, fill: { color: c }, line: { type: "none" } });
+        s.addText(String(n), { x: x + 0.25, y: y + 0.15, w: wk - 0.35, h: 0.75, fontFace: FONT, fontSize: String(n).length > 5 ? 28 : 34, bold: true, color: c, margin: 0 });
+        s.addText(l, { x: x + 0.25, y: y + 0.9, w: wk - 0.35, h: 0.45, fontFace: FONT, fontSize: 12, color: C.suave, margin: 0, valign: "top" });
+      });
+      const tot = g.cats.ace + g.cats.mod + g.cats.crit, xD = MX + 3 * (wk + gk) + 0.3, wD = W - xD - MX;
+      s.addText("Resultado de las auditorías finalizadas", { x: xD, y: 1.6, w: wD, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: C.navy, align: "center", margin: 0 });
+      if (tot) {
+        const orden = [["crit", C.no], ["mod", C.mej], ["ace", C.ok]];
+        s.addChart(pptx.ChartType.doughnut, [{ name: "Resultado", labels: orden.map(([k]) => g.catTxt[k]), values: orden.map(([k]) => g.cats[k]) }], {
+          x: xD + 0.3, y: 2.0, w: wD - 0.6, h: 3.3, holeSize: 60, chartColors: orden.map(o => o[1]), showLegend: false, showValue: true, showPercent: false,
+          dataLabelColor: "FFFFFF", dataLabelFontSize: 14, dataLabelFontBold: true, dataBorder: { pt: 1, color: "FFFFFF" } });
+        orden.forEach(([k, c], i) => {
+          const y = 5.45 + i * 0.32;
+          s.addShape(pptx.ShapeType.rect, { x: xD + 0.5, y: y + 0.07, w: 0.18, h: 0.18, fill: { color: c }, line: { type: "none" } });
+          s.addText(`${g.catTxt[k]}: ${g.cats[k]}`, { x: xD + 0.78, y, w: wD - 1, h: 0.3, fontFace: FONT, fontSize: 12, color: C.texto, margin: 0 });
+        });
+      } else s.addText("Aún no hay auditorías finalizadas.", { x: xD, y: 2.2, w: wD, h: 0.5, fontFace: FONT, fontSize: 13, color: C.gris, align: "center", margin: 0 });
+    }
+
+    /* 3. Por consultor */
+    {
+      const s = nueva("Equipo auditor", "Auditorías por consultor");
+      const pc = g.porConsultor.slice(0, 8);
+      s.addChart(pptx.ChartType.bar, [
+        { name: "Finalizadas", labels: pc.map(c => c.nombre), values: pc.map(c => c.fin) },
+        { name: "En curso", labels: pc.map(c => c.nombre), values: pc.map(c => c.curso) }
+      ], { x: MX, y: 1.55, w: 6.4, h: 4.9, barDir: "bar", barGrouping: "stacked", catAxisOrientation: "maxMin", chartColors: [C.blue, C.teal],
+        showValue: true, dataLabelFormatCode: "0;;;", showLegend: true, legendPos: "b", legendFontSize: 12, barGapWidthPct: 50, valAxisHidden: true, ...ejes, dataLabelColor: "FFFFFF" });
+      const cab = t => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: C.navy } } });
+      const filas = [[cab("Consultor"), cab("Total"), cab("Finaliz."), cab("Planes"), cab("Cumpl. prom.")]];
+      pc.forEach((c, i) => { const o = { fill: { color: i % 2 ? C.fondo : "FFFFFF" } };
+        filas.push([{ text: c.nombre, options: o }, { text: String(c.total), options: { ...o, bold: true, align: "right" } }, { text: String(c.fin), options: { ...o, align: "right" } },
+          { text: String(c.planes), options: { ...o, align: "right" } }, { text: c.prom == null ? "—" : pctTxt(c.prom), options: { ...o, align: "right" } }]); });
+      s.addTable(filas, { x: 7.3, y: 1.7, w: W - 7.3 - MX, colW: [2.33, 0.75, 0.8, 0.75, 0.8], fontFace: FONT, fontSize: 13, color: C.texto,
+        border: { type: "solid", pt: 0.75, color: C.linea }, margin: 0.07, autoPage: false });
+    }
+
+    /* 4. Actividad por mes */
+    if (g.porMes.length) {
+      const s = nueva("Actividad", "Auditorías realizadas por mes");
+      s.addChart(pptx.ChartType.bar, [{ name: "Auditorías", labels: g.porMes.map(m => m.etiqueta), values: g.porMes.map(m => m.n) }], {
+        x: MX, y: 1.55, w: W - 2 * MX, h: 4.9, barDir: "col", chartColors: [C.blue], showValue: true, showLegend: false, barGapWidthPct: 45, valAxisHidden: true, ...ejes });
+    }
+
+    /* 5. Hallazgos más repetidos */
+    if (g.hallazgos.length) {
+      const s = nueva("Hallazgos entre clientes", "Requisitos que más incumplen las empresas");
+      const cab = (t, al) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: C.navy }, align: al || "left" } });
+      const filas = [[cab("Ítem"), cab("Requisito"), cab("Sistema"), cab("No conformidades", "right"), cab("Con O.M.", "right"), cab("% de auditorías", "right")]];
+      g.hallazgos.forEach((h, i) => { const o = { fill: { color: i % 2 ? C.fondo : "FFFFFF" } };
+        filas.push([{ text: h.c, options: { ...o, bold: true } }, { text: corta(h.d, 95), options: o }, { text: h.sis === "pesv" ? "PESV" : "SG-SST", options: o },
+          { text: String(h.nc), options: { ...o, bold: true, color: C.no, align: "right" } }, { text: String(h.om), options: { ...o, align: "right" } },
+          { text: Math.round(h.pct) + " %", options: { ...o, align: "right" } }]); });
+      s.addTable(filas, { x: MX, y: 1.5, w: W - 2 * MX, colW: [0.8, 6.73, 0.95, 1.6, 1.0, 1.05], fontFace: FONT, fontSize: 13, color: C.texto,
+        border: { type: "solid", pt: 0.75, color: C.linea }, margin: 0.08, autoPage: false });
+      s.addText("Estos temas son candidatos para asesorías y capacitaciones dirigidas a los clientes.", { x: MX, y: 6.6, w: W - 2 * MX, h: 0.3, fontFace: FONT, fontSize: 11, italic: true, color: C.gris, margin: 0 });
+    }
+
+    /* 6. Cumplimiento promedio por estándar o fase */
+    if (g.porGrupo.length) {
+      const gr = g.porGrupo.slice().sort((a, b) => a.pct - b.pct), ambos = new Set(gr.map(o => o.sis)).size > 1;
+      const s = nueva("Resultados de los clientes", "Cumplimiento promedio por estándar" + (ambos ? " y fase" : gr[0].sis === "pesv" ? " (fases PESV)" : ""));
+      s.addChart(pptx.ChartType.bar, [{ name: "Cumplimiento (%)", labels: gr.map(o => o.nombre + (ambos ? (o.sis === "pesv" ? " (PESV)" : " (SG-SST)") : "")), values: gr.map(o => Math.round(o.pct)) }], {
+        x: MX, y: 1.55, w: W - 2 * MX, h: 4.9, barDir: "bar", catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 100, valAxisMajorUnit: 25,
+        chartColors: [C.blue], showValue: true, dataLabelFormatCode: '0"%"', showLegend: false, barGapWidthPct: 45, ...ejes });
+      s.addText("Promedio de las auditorías finalizadas, de menor a mayor cumplimiento.", { x: MX, y: 6.6, w: W - 2 * MX, h: 0.3, fontFace: FONT, fontSize: 11, italic: true, color: C.gris, margin: 0 });
+    }
+
+    /* 7. Cierre */
+    {
+      const s = pptx.addSlide(); s.background = { color: C.navy };
+      s.addShape(pptx.ShapeType.rect, { x: 0, y: H - 0.12, w: W, h: 0.12, fill: { color: C.teal }, line: { type: "none" } });
+      s.addText("Saber Laboral S.A.S.", { x: MX + 0.2, y: 2.6, w: 11, h: 0.9, fontFace: FONT, fontSize: 40, bold: true, color: "FFFFFF", margin: 0 });
+      s.addText("Consultoría en Seguridad y Salud en el Trabajo", { x: MX + 0.2, y: 3.5, w: 11, h: 0.5, fontFace: FONT, fontSize: 18, color: C.teal, margin: 0 });
+      s.addText("Documento interno. Contiene información de clientes; no compartir fuera de Saber Laboral.", { x: MX + 0.2, y: 6.2, w: 11.5, h: 0.4, fontFace: FONT, fontSize: 11, color: C.azulClaro, margin: 0 });
+    }
+    return pptx;
+  }
+
   raiz.construirPresentacion = construirPresentacion;
-  if (typeof module !== "undefined" && module.exports) module.exports = { construirPresentacion };
+  raiz.construirGerencial = construirGerencial;
+  if (typeof module !== "undefined" && module.exports) module.exports = { construirPresentacion, construirGerencial };
 })(typeof window !== "undefined" ? window : globalThis);

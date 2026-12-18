@@ -91,6 +91,34 @@
   .kpi .n{font-size:28px;font-weight:800;line-height:1}
   .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
   .kpi.tot .n{color:var(--brand-2)}
+  /* ---------- Informe gerencial ---------- */
+  .ger-acc{display:flex;gap:8px;flex-wrap:wrap}
+  .ger-filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+  .ger-filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+  .ger-filtros select{min-width:170px}
+  .ger-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .ger-sec{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:16px}
+  .ger-sec h3{font-size:16px;margin:0 0 4px}
+  .ger-sec .sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .ger-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.ger-2{grid-template-columns:1fr}}
+  .ger-sec table.rep td.num,.ger-sec table.rep th.num{text-align:right;white-space:nowrap}
+  .gbar{display:grid;grid-template-columns:minmax(110px,180px) 1fr 52px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+  .gbar .t{background:var(--paper);border-radius:6px;height:16px;overflow:hidden}
+  .gbar .t i{display:block;height:100%;border-radius:6px;background:var(--brand-2)}
+  .gbar b{text-align:right}
+  .gcols{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px;border-bottom:1px solid var(--line)}
+  .gcols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+  .gcols .c i{display:block;width:100%;max-width:46px;background:var(--brand-2);border-radius:5px 5px 0 0}
+  .gcols .c span{font-size:12px;font-weight:700;margin-bottom:3px}
+  .gcols-x{display:flex;gap:6px}
+  .gcols-x span{flex:1;text-align:center;font-size:11px;color:var(--muted);padding-top:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gstack{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:6px 0 10px}
+  .gstack i{display:block;height:100%}
+  .gley{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+  .gley span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+  .ger-cons td:first-child{min-width:170px}
+  .ger-vacio{padding:30px;text-align:center;color:var(--muted)}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
   .card{
@@ -826,6 +854,7 @@
     <a class="rail-it" style="--i:1" id="railInicio" href="./"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="rail-tx">Inicio · Auditorías</span></a>
     <button class="rail-it" style="--i:2" type="button" id="btnHome"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="rail-tx">Panel de auditorías</span></button>
     <button class="rail-it" style="--i:3" type="button" id="btnCal"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span class="rail-tx">Calendario</span></button>
+    <button class="rail-it" style="--i:3" type="button" id="btnGerencial"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></span><span class="rail-tx">Informe gerencial</span></button>
     <button class="rail-it" style="--i:4" type="button" id="btnPerfil"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><span class="rail-tx">Perfiles de auditores</span></button>
     <span class="rail-sep" aria-hidden="true"></span>
     <button class="rail-it" style="--i:5" type="button" id="btnLogos"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="rail-tx">Logos del informe</span></button>
@@ -857,6 +886,21 @@
   </section>
 
   <!-- ============ PERFIL DEL AUDITOR ============ -->
+  <!-- ============ INFORME GERENCIAL ============ -->
+  <section class="view" id="viewGerencial">
+    <button class="btn sec sm no-print" id="gerBack" style="margin-bottom:14px">← Volver al panel</button>
+    <div class="dash-head"><div>
+      <h2 style="font-size:24px">Informe gerencial</h2>
+      <p>Resumen de todas las auditorías del equipo: carga por consultor, resultados de las empresas y los hallazgos que más se repiten entre clientes.</p>
+    </div>
+    <div class="ger-acc no-print">
+      <button class="btn sm" id="gerPptx" type="button">Descargar PowerPoint</button>
+      <button class="btn sec sm" id="gerCsv" type="button">Descargar listado (Excel)</button>
+    </div></div>
+    <div class="ger-filtros no-print" id="gerFiltros"></div>
+    <div id="gerHost"></div>
+  </section>
+
   <!-- ============ CALENDARIO ============ -->
   <section class="view" id="viewCal">
     <button class="btn sec sm no-print" id="calBack" style="margin-bottom:14px">← Volver al panel</button>
@@ -1213,7 +1257,7 @@
       <p>Un resumen de lo que cambió en la herramienta y de lo que viene.</p>
     </div>
     <div class="nov-body">
-      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></div><div><b>Presentación de resultados</b><span>En el informe, «Descargar presentación» genera un PowerPoint editable para la reunión de cierre: resultado global, gráficas, hallazgos, plan de acción y conclusiones.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
+      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></div><div><b>Informe gerencial</b><span>Nuevo en el menú: auditorías por consultor y por mes, resultado de las empresas y los hallazgos que más se repiten entre clientes. Se descarga en PowerPoint o el listado en Excel.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></div><div><b>Presentación de resultados</b><span>En el informe, «Descargar presentación» genera un PowerPoint editable para la reunión de cierre: resultado global, gráficas, hallazgos, plan de acción y conclusiones.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
       <div><h3 class="nov-sec"><i></i>Cómo compartir una auditoría nueva</h3>
         <div class="nov-pasos">
           <div class="nov-paso"><em>1</em><div><b>Crea la auditoría</b>Botón «+ Nueva auditoría», como siempre.</div></div>
@@ -4101,6 +4145,139 @@ async function exportWord(){
 }
 
 
+
+/* =====================================================================
+   INFORME GERENCIAL (todas las auditorías del equipo)
+   Se calcula en el navegador con lo que ya carga el panel: NUBE.empresasEquipo().
+   ===================================================================== */
+const GER={sis:"todos", anio:"todos", cons:"todos"};
+const CAT_TXT={ace:"Aceptable / alta",mod:"Moderadamente aceptable / media",crit:"Crítico / baja"};
+const CAT_COL={ace:"#2f7d4f",mod:"#c58a2e",crit:"#c0392b"};
+const fmt1=v=>Number(v||0).toFixed(1).replace(".",",");
+function gerEstado(e){ return esPlan(e)?"Plan":e.estado==="cerrada"?"Finalizada":"En curso"; }
+function datosGerencial(f){
+  f=f||GER;
+  const todas=NUBE.empresasEquipo().map(x=>({x, e:x.e, sis:tipoDe(x.e), anio:String(x.e.fecha||"").slice(0,4), cons:x.encargado||"Sin encargado"}));
+  const opciones={ anios:[...new Set(todas.map(r=>r.anio).filter(Boolean))].sort().reverse(),
+                   cons:[...new Set(todas.map(r=>r.cons))].sort((a,b)=>a.localeCompare(b,"es")) };
+  const filas=todas.filter(r=>(f.sis==="todos"||r.sis===f.sis)&&(f.anio==="todos"||r.anio===f.anio)&&(f.cons==="todos"||r.cons===f.cons));
+  const aud=filas.filter(r=>!esPlan(r.e)), planes=filas.filter(r=>esPlan(r.e));
+  aud.forEach(r=>{ r.e.ratings=r.e.ratings||{}; r.s=computeScore(r.e); r.cat=categoria(r.s.pct,r.e); });
+  const fin=aud.filter(r=>r.e.estado==="cerrada"), curso=aud.filter(r=>r.e.estado!=="cerrada");
+  const prom=l=>l.length? l.reduce((a,r)=>a+r.s.pct,0)/l.length : null;
+  // por consultor
+  const nombres=[...new Set(filas.map(r=>r.cons))];
+  const porConsultor=nombres.map(n=>{ const a=aud.filter(r=>r.cons===n), fi=a.filter(r=>r.e.estado==="cerrada");
+    return {nombre:n, total:a.length, fin:fi.length, curso:a.length-fi.length, planes:planes.filter(r=>r.cons===n).length, prom:prom(fi)}; })
+    .sort((a,b)=>b.total-a.total||a.nombre.localeCompare(b.nombre,"es"));
+  // por mes (auditorías realizadas, por fecha de auditoría)
+  const meses=new Map();
+  aud.forEach(r=>{ const k=String(r.e.fecha||"").slice(0,7); if(/^\d{4}-\d{2}$/.test(k)) meses.set(k,(meses.get(k)||0)+1); });
+  const llaves=[...meses.keys()].sort();
+  let porMes=[];
+  if(llaves.length){ let [y,m]=llaves[0].split("-").map(Number); const [y2,m2]=llaves[llaves.length-1].split("-").map(Number);
+    while(y<y2||(y===y2&&m<=m2)){ const k=`${y}-${String(m).padStart(2,"0")}`; porMes.push({k, etiqueta:MESES[m-1].slice(0,3)+" "+String(y).slice(2), n:meses.get(k)||0}); m++; if(m>12){m=1;y++;} }
+    porMes=porMes.slice(-12); }
+  // resultados de las empresas (finalizadas)
+  const cats={ace:0,mod:0,crit:0}; fin.forEach(r=>cats[r.cat.k]++);
+  // cumplimiento promedio por estándar o fase (finalizadas)
+  const gAcc=new Map();
+  fin.forEach(r=>r.s.porEstandar.forEach(g=>{ const k=g.key.replace(/^[PHVA] - /,""), o=gAcc.get(k)||{nombre:k, sis:r.sis, suma:0, n:0}; o.suma+=g.pct; o.n++; gAcc.set(k,o); }));
+  const porGrupo=[...gAcc.values()].map(o=>({nombre:o.nombre, sis:o.sis, pct:o.suma/o.n, n:o.n}));
+  // hallazgos más repetidos (todas las auditorías con calificación)
+  const hAcc=new Map();
+  aud.forEach(r=>itemsForSet(r.e.set).forEach(it=>{ const v=r.e.ratings[it.c]?.v; if(v!=="no"&&v!=="mejora") return;
+    const k=r.sis+"|"+it.c, o=hAcc.get(k)||{c:it.c, d:it.d, sis:r.sis, nc:0, om:0, empresas:new Set()};
+    if(v==="no") o.nc++; else o.om++; o.empresas.add((r.e.nit||r.e.razon||"").toLowerCase()); hAcc.set(k,o); }));
+  const evaluadas={sst:aud.filter(r=>r.sis==="sst").length, pesv:aud.filter(r=>r.sis==="pesv").length};
+  const hallazgos=[...hAcc.values()].map(o=>({c:o.c, d:o.d, sis:o.sis, nc:o.nc, om:o.om, total:o.nc+o.om, empresas:o.empresas.size, pct:evaluadas[o.sis]?(o.nc+o.om)/evaluadas[o.sis]*100:0}))
+    .sort((a,b)=>b.nc-a.nc||b.total-a.total).slice(0,10);
+  const listado=filas.map(r=>({empresa:r.e.razon||"—", nit:r.e.nit||"", sistema:r.sis==="pesv"?"PESV":"SG-SST", consultor:r.cons, estado:gerEstado(r.e),
+      fecha:r.e.fecha||"", pct:r.s?r.s.pct:null, cat:r.s&&r.e.estado==="cerrada"?r.cat.label:"", catK:r.s&&r.e.estado==="cerrada"?r.cat.k:"",
+      nc:r.s?r.s.nNo:null, om:r.s?r.s.nMej:null}))
+    .sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  return { filtros:{...f}, opciones, total:aud.length, fin:fin.length, curso:curso.length, planes:planes.length, prom:prom(fin),
+    empresas:new Set(aud.map(r=>(r.e.nit||r.e.razon||"").toLowerCase())).size, porConsultor, porMes, cats, porGrupo, hallazgos, listado, evaluadas };
+}
+function gerFiltroTxt(g){
+  const f=g.filtros; return [f.sis==="todos"?"SG-SST y PESV":f.sis==="pesv"?"PESV":"SG-SST", f.anio==="todos"?"todos los años":"año "+f.anio, f.cons==="todos"?"todo el equipo":f.cons].join(" · ");
+}
+function renderGerencial(){
+  const g=datosGerencial();
+  const sel=(id,lbl,val,ops)=>`<label>${lbl}<select id="${id}">${ops.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  document.getElementById("gerFiltros").innerHTML=
+    sel("gerSis","Sistema",GER.sis,[["todos","SG-SST y PESV"],["sst","SG-SST"],["pesv","PESV"]])+
+    sel("gerAnio","Año",GER.anio,[["todos","Todos"],...g.opciones.anios.map(a=>[a,a])])+
+    sel("gerCons","Consultor",GER.cons,[["todos","Todo el equipo"],...g.opciones.cons.map(c=>[c,c])]);
+  [["gerSis","sis"],["gerAnio","anio"],["gerCons","cons"]].forEach(([id,k])=>document.getElementById(id).onchange=ev=>{ GER[k]=ev.target.value; renderGerencial(); });
+  const host=document.getElementById("gerHost");
+  if(!g.total&&!g.planes){ host.innerHTML=`<div class="ger-sec ger-vacio">No hay auditorías con estos filtros.</div>`; return; }
+  const kpis=[[g.total,"Auditorías realizadas","tot"],[g.fin,"Finalizadas"],[g.curso,"En curso"],[g.planes,"Planes de auditoría"],[g.empresas,"Empresas auditadas"],[g.prom==null?"—":fmt1(g.prom)+" %","Cumplimiento promedio (finalizadas)"]];
+  const maxMes=Math.max(1,...g.porMes.map(m=>m.n));
+  const totCat=g.cats.ace+g.cats.mod+g.cats.crit;
+  const grupos=g.porGrupo.slice().sort((a,b)=>a.pct-b.pct);
+  host.innerHTML=`
+  <div class="kpis ger-kpis">${kpis.map(([n,l,c])=>`<div class="kpi ${c||""}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("")}</div>
+
+  <div class="ger-2">
+    <div class="ger-sec"><h3>Auditorías por consultor</h3><p class="sub">Carga de trabajo y resultado promedio de las auditorías que finalizó cada consultor.</p>
+      <table class="rep ger-cons"><thead><tr><th>Consultor</th><th class="num">Auditorías</th><th class="num">Finalizadas</th><th class="num">En curso</th><th class="num">Planes</th><th class="num">Cumpl. prom.</th></tr></thead><tbody>
+      ${g.porConsultor.map(c=>`<tr><td>${esc(c.nombre)}</td><td class="num"><b>${c.total}</b></td><td class="num">${c.fin}</td><td class="num">${c.curso}</td><td class="num">${c.planes}</td><td class="num">${c.prom==null?"—":fmt1(c.prom)+" %"}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+    <div class="ger-sec"><h3>Auditorías realizadas por mes</h3><p class="sub">Según la fecha de la auditoría (últimos 12 meses con datos).</p>
+      ${g.porMes.length?`<div class="gcols">${g.porMes.map(m=>`<div class="c"><span>${m.n||""}</span><i style="height:${m.n/maxMes*100}%"></i></div>`).join("")}</div>
+      <div class="gcols-x">${g.porMes.map(m=>`<span>${m.etiqueta}</span>`).join("")}</div>`:`<p class="sub">Sin fechas registradas.</p>`}
+      <h3 style="margin-top:22px">Resultado de las empresas</h3><p class="sub">Clasificación de las ${totCat} auditoría(s) finalizada(s).</p>
+      ${totCat?`<div class="gstack">${["crit","mod","ace"].filter(k=>g.cats[k]).map(k=>`<i style="width:${g.cats[k]/totCat*100}%;background:${CAT_COL[k]}" title="${CAT_TXT[k]}: ${g.cats[k]}"></i>`).join("")}</div>
+      <div class="gley">${["crit","mod","ace"].map(k=>`<span style="--c:${CAT_COL[k]}">${CAT_TXT[k]}: <b>${g.cats[k]}</b></span>`).join("")}</div>`:`<p class="sub">Aún no hay auditorías finalizadas.</p>`}
+    </div>
+  </div>
+
+  <div class="ger-sec"><h3>Hallazgos más repetidos entre clientes</h3>
+    <p class="sub">Los ${g.hallazgos.length} ítems o pasos con más no conformidades. Muestran dónde fallan más las empresas y qué asesorías o capacitaciones se les pueden ofrecer.</p>
+    ${g.hallazgos.length?`<table class="rep"><thead><tr><th style="width:70px">Ítem</th><th>Requisito</th><th>Sistema</th><th class="num">No conformidades</th><th class="num">Con O.M.</th><th class="num">% de auditorías</th></tr></thead><tbody>
+    ${g.hallazgos.map(h=>`<tr><td><b>${esc(h.c)}</b></td><td>${esc(h.d)}</td><td>${h.sis==="pesv"?"PESV":"SG-SST"}</td><td class="num"><b style="color:var(--no)">${h.nc}</b></td><td class="num">${h.om}</td><td class="num">${Math.round(h.pct)} %</td></tr>`).join("")}
+    </tbody></table>`:`<p class="sub">No hay hallazgos registrados.</p>`}
+  </div>
+
+  ${grupos.length?`<div class="ger-sec"><h3>Cumplimiento promedio por ${GER.sis==="pesv"?"fase":GER.sis==="sst"?"estándar":"estándar y fase"}</h3>
+    <p class="sub">Promedio de las auditorías finalizadas, de menor a mayor.</p>
+    ${grupos.map(o=>`<div class="gbar"><span>${esc(o.nombre)}${GER.sis==="todos"?` <small style="color:var(--muted)">${o.sis==="pesv"?"PESV":"SG-SST"}</small>`:""}</span><div class="t"><i style="width:${o.pct}%;background:${o.pct>=86?CAT_COL.ace:o.pct>=61?CAT_COL.mod:CAT_COL.crit}"></i></div><b>${Math.round(o.pct)} %</b></div>`).join("")}
+  </div>`:""}
+
+  <div class="ger-sec"><h3>Listado de auditorías</h3><p class="sub">${g.listado.length} registro(s) · ${esc(gerFiltroTxt(g))}</p>
+    <div style="overflow-x:auto"><table class="rep"><thead><tr><th>Empresa</th><th>NIT</th><th>Sistema</th><th>Consultor</th><th>Estado</th><th>Fecha</th><th class="num">Cumplimiento</th><th>Resultado</th></tr></thead><tbody>
+    ${g.listado.map(r=>`<tr><td>${esc(r.empresa)}</td><td>${esc(r.nit||"—")}</td><td>${r.sistema}</td><td>${esc(r.consultor)}</td><td>${r.estado}</td><td style="white-space:nowrap">${esc(r.fecha||"—")}</td><td class="num">${r.pct==null?"—":fmt1(r.pct)+" %"}</td><td>${r.cat?`<b style="color:${CAT_COL[r.catK]}">${esc(r.cat)}</b>`:"—"}</td></tr>`).join("")}
+    </tbody></table></div>
+  </div>`;
+}
+function gerCsv(){
+  const g=datosGerencial();
+  const q=v=>{ v=v==null?"":String(v); return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const filas=[["Empresa","NIT","Sistema","Consultor","Estado","Fecha","Cumplimiento (%)","Resultado","No conformidades","Con oportunidad de mejora"],
+    ...g.listado.map(r=>[r.empresa,r.nit,r.sistema,r.consultor,r.estado,r.fecha,r.pct==null?"":fmt1(r.pct),r.cat,r.nc==null?"":r.nc,r.om==null?"":r.om])];
+  const blob=new Blob(["\ufeff"+filas.map(f=>f.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Auditorias_Saber_Laboral_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  toast("Listado descargado");
+}
+async function gerPptx(){
+  const g=datosGerencial(); if(!g.total){ toast("No hay auditorías con estos filtros"); return; }
+  toast("Preparando la presentación…");
+  try{ await cargarPptx(); }catch(_){ toast("No se pudo cargar el generador de PowerPoint. Revisa la conexión e inténtalo de nuevo."); return; }
+  try{
+    const logo=await imgAPng("logo-transparente.png");
+    const hoy=new Date(), fecha=`${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+    const pptx=new PptxGenJS();
+    construirGerencial(pptx,{...g, alcance:gerFiltroTxt(g), fecha, logo, catTxt:CAT_TXT});
+    await pptx.writeFile({fileName:`Informe_gerencial_Saber_Laboral_${hoy.toISOString().slice(0,10)}.pptx`});
+    toast("Presentación descargada");
+  }catch(err){ console.error(err); toast("No se pudo generar la presentación."); }
+}
+document.getElementById("gerCsv").onclick=gerCsv;
+document.getElementById("gerPptx").onclick=gerPptx;
+
 /* =====================================================================
    PRESENTACIÓN DE RESULTADOS (PowerPoint editable · PptxGenJS)
    Las diapositivas se arman en presentacion.js; aquí se reúnen los datos.
@@ -4114,10 +4291,10 @@ function cargarScript(src,integrity){
     sc.onload=ok; sc.onerror=()=>ko(new Error(src)); document.head.appendChild(sc); });
 }
 function cargarPptx(){
-  if(window.PptxGenJS && window.construirPresentacion) return Promise.resolve();
+  if(window.PptxGenJS && window.construirGerencial) return Promise.resolve();
   if(!pptxProm) pptxProm=Promise.all([
     window.PptxGenJS?null:cargarScript(PPTX_JS.src,PPTX_JS.integrity),
-    window.construirPresentacion?null:cargarScript("presentacion.js?v=1")
+    window.construirGerencial?null:cargarScript("presentacion.js?v=2")
   ]).catch(err=>{ pptxProm=null; throw err; });
   return pptxProm;
 }
@@ -4192,6 +4369,7 @@ function showView(id){
   if(id==="viewPerfil")renderPerfil();
   if(id==="viewLogos")renderLogos();
   if(id==="viewCal")renderCal();
+  if(id==="viewGerencial"){ renderGerencial(); Promise.resolve(NUBE.cargarEquipo(true)).then(()=>{ if(document.getElementById("viewGerencial").classList.contains("active")) renderGerencial(); }); }
   if(id==="viewTextos")renderTextos();
 }
 
@@ -4335,6 +4513,8 @@ document.getElementById("calHoy").onclick=()=>{ const n=new Date(); calY=n.getFu
 document.getElementById("calYear").onchange=function(){ calY=+this.value; GC.sel=null; renderCal(); };
 document.getElementById("calBack").onclick=()=>showView("viewDash");
 document.getElementById("btnCal").onclick=()=>showView("viewCal");
+document.getElementById("btnGerencial").onclick=()=>showView("viewGerencial");
+document.getElementById("gerBack").onclick=()=>showView("viewDash");
 
 // Perfil → Google Calendar
 function renderPfGcal(){
@@ -4437,7 +4617,7 @@ document.addEventListener("keydown",ev=>{ const bg=document.getElementById("evBg
     else { ind.style.width=""; ind.style.transform=`translateY(${a.offsetTop}px)`; }
     ind.style.opacity=1;
   }
-  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
+  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewGerencial:"btnGerencial",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
   window.marcarRail=function(vista){
     const id=VISTA[vista];
     rail.querySelectorAll(".rail-it").forEach(b=>{ const on=b.id===id; b.classList.toggle("activo",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
