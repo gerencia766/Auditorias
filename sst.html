@@ -92,6 +92,7 @@
   .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
   .kpi.tot .n{color:var(--brand-2)}
   /* ---------- Informe gerencial ---------- */
+  .rail-it[hidden]{display:none!important}
   .ger-acc{display:flex;gap:8px;flex-wrap:wrap}
   .ger-filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
   .ger-filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -855,6 +856,7 @@
     <button class="rail-it" style="--i:2" type="button" id="btnHome"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="rail-tx">Panel de auditorías</span></button>
     <button class="rail-it" style="--i:3" type="button" id="btnCal"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span class="rail-tx">Calendario</span></button>
     <button class="rail-it" style="--i:3" type="button" id="btnGerencial"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></span><span class="rail-tx">Informe gerencial</span></button>
+    <button class="rail-it" style="--i:3" type="button" id="btnPapelera" hidden><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></span><span class="rail-tx">Papelera</span></button>
     <button class="rail-it" style="--i:4" type="button" id="btnPerfil"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><span class="rail-tx">Perfiles de auditores</span></button>
     <span class="rail-sep" aria-hidden="true"></span>
     <button class="rail-it" style="--i:5" type="button" id="btnLogos"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="rail-tx">Logos del informe</span></button>
@@ -899,6 +901,16 @@
     </div></div>
     <div class="ger-filtros no-print" id="gerFiltros"></div>
     <div id="gerHost"></div>
+  </section>
+
+  <!-- ============ PAPELERA (administradores) ============ -->
+  <section class="view" id="viewPapelera">
+    <button class="btn sec sm" id="papBack" style="margin-bottom:14px">← Volver al panel</button>
+    <div class="dash-head"><div>
+      <h2 style="font-size:24px">Papelera</h2>
+      <p>Auditorías eliminadas por el equipo. Nada se borra de verdad hasta que un administrador lo decida. Abajo está el registro de quién hizo cada acción y cuándo.</p>
+    </div><button class="btn sec sm" id="papRecargar" type="button">Actualizar</button></div>
+    <div id="papHost"><div class="ger-sec ger-vacio">Cargando…</div></div>
   </section>
 
   <!-- ============ CALENDARIO ============ -->
@@ -1479,7 +1491,8 @@ const NUBE = (() => {
   }
 
   /* ---------- equipo ---------- */
-  let lectura = null, equipoTs = 0;
+  let lectura = null, equipoTs = 0, admin = false, conPapelera = true;
+  const PAPELERA = new Map();               // id -> auditoría en la papelera (solo la ven los administradores)
   const equipo = { miNombre: "", nombres: new Map(), otros: [] };
   const cacheAjeno = new Map();
   function dbPropio() { return lectura ? lectura.propio : DB; }
@@ -1492,7 +1505,9 @@ const NUBE = (() => {
     if (!sb || !user || (!forzar && Date.now() - equipoTs < 45000)) return;
     equipoTs = Date.now();
     try {
-      const [nom, otros, us] = await Promise.all([sb.from("equipo").select("email,nombre"), sb.rpc("equipo_estados"), sb.rpc("equipo_usuarios")]);
+      const [nom, otros, us, adm] = await Promise.all([sb.from("equipo").select("email,nombre"), sb.rpc("equipo_estados"), sb.rpc("equipo_usuarios"), sb.rpc("es_admin")]);
+      admin = !adm.error && adm.data === true;
+      const bp = document.getElementById("btnPapelera"); if (bp) bp.hidden = !admin;
       if (nom.error) throw nom.error;
       if (otros.error) throw otros.error;
       equipo.nombres = new Map((nom.data || []).map(r => [r.email.toLowerCase(), r.nombre]));
@@ -1585,8 +1600,13 @@ const NUBE = (() => {
     if (enCurso || sucio) return Promise.resolve();
     refrescando = (async () => {
       try {
-        const { data: lista, error } = await sb.from(TAB_AUD).select("id,owner,editores,version");
+        let { data: lista, error } = await sb.from(TAB_AUD).select(conPapelera ? "id,owner,editores,version,eliminada_en,eliminada_por" : "id,owner,editores,version");
+        if (error && error.code === "42703" && conPapelera) {      // la base aún no tiene la papelera (falta correr papelera.sql)
+          conPapelera = false; ({ data: lista, error } = await sb.from(TAB_AUD).select("id,owner,editores,version"));
+        }
         if (error) throw error;
+        PAPELERA.clear();
+        lista = lista.filter(r => { if (r.eliminada_en) { PAPELERA.set(r.id, r); return false; } return true; });
         const vistos = new Set(lista.map(r => r.id));
         for (const id of [...remoto.keys()]) if (!vistos.has(id)) remoto.delete(id);
         const pedir = lista.filter(r => (remoto.get(r.id) || {}).version !== r.version).map(r => r.id);
@@ -1725,7 +1745,14 @@ const NUBE = (() => {
     }
     for (const [id, m] of [...META]) {
       if (vivos.has(id)) continue;
-      if (m.owner === user.id) { const { error } = await sb.from(TAB_AUD).delete().eq("id", id); if (error) throw error; }
+      if (m.owner === user.id) {
+        // Nunca se borra de verdad: va a la papelera, con registro de quién y cuándo
+        const { error } = await sb.rpc("auditoria_a_papelera", { p_id: id });
+        if (error) {
+          if (error.code === "PGRST202") { const r2 = await sb.from(TAB_AUD).delete().eq("id", id); if (r2.error) throw r2.error; }   // base sin papelera.sql
+          else throw error;
+        }
+      }
       META.delete(id); remoto.delete(id);
     }
   }
@@ -1928,7 +1955,29 @@ const NUBE = (() => {
     document.addEventListener("visibilitychange", () => { if (user && document.visibilityState === "visible") refrescar(); });
   }
 
-  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar,
+  /* ---------- papelera (administradores) ---------- */
+  async function listaPapelera() {
+    if (!admin) return { items: [], bitacora: [] };
+    const [pa, bi] = await Promise.all([
+      sb.from(TAB_AUD).select("id,owner,eliminada_en,eliminada_por,razon:datos->>razon,nit:datos->>nit,fecha:datos->>fecha,tipo:datos->>tipo,set:datos->>set,estado:datos->>estado")
+        .not("eliminada_en", "is", null).order("eliminada_en", { ascending: false }),
+      sb.from("auditorias_bitacora").select("auditoria_id,accion,empresa,owner,hecho_por,hecho_por_email,en").order("en", { ascending: false }).limit(80)
+    ]);
+    if (pa.error) throw pa.error;
+    return { items: (pa.data || []).map(r => ({ ...r, dueno: nombreDe(r.owner), por: r.eliminada_por ? nombreDe(r.eliminada_por) : "—" })),
+             bitacora: bi.error ? [] : (bi.data || []).map(r => ({ ...r, dueno: nombreDe(r.owner), por: r.hecho_por ? nombreDe(r.hecho_por) : (r.hecho_por_email || "—") })) };
+  }
+  async function restaurar(id) {
+    const { error } = await sb.rpc("auditoria_restaurar", { p_id: id }); if (error) throw error;
+    await refrescar();
+  }
+  async function eliminarDefinitiva(id) {
+    const { error } = await sb.rpc("auditoria_eliminar_definitiva", { p_id: id }); if (error) throw error;
+    PAPELERA.delete(id);
+  }
+  const esAdmin = () => admin;
+
+  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar, listaPapelera, restaurar, eliminarDefinitiva, esAdmin,
     enLectura: () => !!lectura, miNombre: () => equipo.miNombre, uid: () => user && user.id,
     usuarios: () => usuarios.slice(), nombreDe, infoAud, fijarEditores, perfilesEquipo,
     hidratarObj: async (obj, owner) => (await hidratar(obj, owner)).db,
@@ -2592,7 +2641,7 @@ window.dupEmp=async function(id){
 };
 window.delEmp=async function(id){
   if(!NUBE.infoAud(id).esDueno){ toast("Solo quien creó la auditoría puede eliminarla"); return; }
-  if(!await preguntar("¿Eliminar esta auditoría? No se puede deshacer.","Eliminar","Eliminar auditoría")) return;
+  if(!await preguntar("¿Enviar esta auditoría a la papelera? Dejará de verse en el panel. Los administradores pueden restaurarla.","Enviar a la papelera","Eliminar auditoría")) return;
   DB.empresas=DB.empresas.filter(e=>e.id!==id); save(); renderDash();
 };
 
@@ -4146,6 +4195,46 @@ async function exportWord(){
 
 
 
+
+/* =====================================================================
+   PAPELERA (solo administradores: ver, restaurar, eliminar definitivamente)
+   ===================================================================== */
+const ACCION_TXT={papelera:"Envió a la papelera",restaurada:"Restauró",eliminada_definitiva:"Eliminó definitivamente"};
+const fechaHora=t=>{ if(!t) return "—"; const d=new Date(t); return d.toLocaleString("es-CO",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}); };
+async function renderPapelera(){
+  const host=document.getElementById("papHost");
+  if(!NUBE.esAdmin()){ host.innerHTML=`<div class="ger-sec ger-vacio">Solo los administradores pueden ver la papelera.</div>`; return; }
+  host.innerHTML=`<div class="ger-sec ger-vacio">Cargando…</div>`;
+  let d; try{ d=await NUBE.listaPapelera(); }
+  catch(err){ console.error(err); host.innerHTML=`<div class="ger-sec ger-vacio">No se pudo cargar la papelera. ${esc(err.message||"")}</div>`; return; }
+  const sis=r=>(r.tipo==="pesv"||PESV_SETS.includes(Number(r.set)))?"PESV":"SG-SST";
+  host.innerHTML=`
+  <div class="ger-sec"><h3>Auditorías en la papelera (${d.items.length})</h3>
+    <p class="sub">Restaurar la devuelve al panel de su dueño tal como estaba.</p>
+    ${d.items.length?`<div style="overflow-x:auto"><table class="rep"><thead><tr><th>Empresa</th><th>NIT</th><th>Sistema</th><th>Dueño</th><th>Eliminada por</th><th>Cuándo</th><th></th></tr></thead><tbody>
+    ${d.items.map(r=>`<tr><td><b>${esc(r.razon||"(sin nombre)")}</b><br><small style="color:var(--muted)">Auditoría del ${esc(r.fecha||"—")}</small></td><td>${esc(r.nit||"—")}</td><td>${sis(r)}</td><td>${esc(r.dueno)}</td>
+      <td>${esc(r.por)}</td><td style="white-space:nowrap">${fechaHora(r.eliminada_en)}</td>
+      <td style="white-space:nowrap"><button class="btn sm" type="button" onclick="papRestaurar('${esc(r.id)}')">Restaurar</button>
+      <button class="btn sec sm" type="button" onclick="papEliminar('${esc(r.id)}')">Eliminar definitivamente</button></td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="sub">La papelera está vacía.</p>`}
+  </div>
+  <div class="ger-sec"><h3>Registro de acciones</h3>
+    <p class="sub">Últimas ${d.bitacora.length} acciones sobre auditorías. Este registro empezó cuando se activó la papelera.</p>
+    ${d.bitacora.length?`<div style="overflow-x:auto"><table class="rep"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Empresa</th><th>Dueño</th></tr></thead><tbody>
+    ${d.bitacora.map(b=>`<tr><td style="white-space:nowrap">${fechaHora(b.en)}</td><td>${esc(b.por)}</td><td>${ACCION_TXT[b.accion]||esc(b.accion)}</td><td>${esc(b.empresa||"—")}</td><td>${esc(b.dueno)}</td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="sub">Aún no hay acciones registradas.</p>`}
+  </div>`;
+}
+window.papRestaurar=async function(id){
+  try{ await NUBE.restaurar(id); toast("Auditoría restaurada: ya aparece en el panel de su dueño"); renderPapelera(); }
+  catch(err){ toast("No se pudo restaurar: "+(err.message||"")); }
+};
+window.papEliminar=async function(id){
+  if(!await preguntar("¿Eliminar definitivamente esta auditoría? Ya no se podrá restaurar desde la app (queda una copia en el registro de la base de datos).","Eliminar definitivamente","Eliminar definitivamente")) return;
+  try{ await NUBE.eliminarDefinitiva(id); toast("Auditoría eliminada definitivamente"); renderPapelera(); }
+  catch(err){ toast("No se pudo eliminar: "+(err.message||"")); }
+};
+
 /* =====================================================================
    INFORME GERENCIAL (todas las auditorías del equipo)
    Se calcula en el navegador con lo que ya carga el panel: NUBE.empresasEquipo().
@@ -4369,6 +4458,7 @@ function showView(id){
   if(id==="viewPerfil")renderPerfil();
   if(id==="viewLogos")renderLogos();
   if(id==="viewCal")renderCal();
+  if(id==="viewPapelera") renderPapelera();
   if(id==="viewGerencial"){ renderGerencial(); Promise.resolve(NUBE.cargarEquipo(true)).then(()=>{ if(document.getElementById("viewGerencial").classList.contains("active")) renderGerencial(); }); }
   if(id==="viewTextos")renderTextos();
 }
@@ -4514,6 +4604,9 @@ document.getElementById("calYear").onchange=function(){ calY=+this.value; GC.sel
 document.getElementById("calBack").onclick=()=>showView("viewDash");
 document.getElementById("btnCal").onclick=()=>showView("viewCal");
 document.getElementById("btnGerencial").onclick=()=>showView("viewGerencial");
+document.getElementById("btnPapelera").onclick=()=>showView("viewPapelera");
+document.getElementById("papBack").onclick=()=>showView("viewDash");
+document.getElementById("papRecargar").onclick=()=>renderPapelera();
 document.getElementById("gerBack").onclick=()=>showView("viewDash");
 
 // Perfil → Google Calendar
@@ -4617,7 +4710,7 @@ document.addEventListener("keydown",ev=>{ const bg=document.getElementById("evBg
     else { ind.style.width=""; ind.style.transform=`translateY(${a.offsetTop}px)`; }
     ind.style.opacity=1;
   }
-  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewGerencial:"btnGerencial",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
+  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewGerencial:"btnGerencial",viewPapelera:"btnPapelera",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
   window.marcarRail=function(vista){
     const id=VISTA[vista];
     rail.querySelectorAll(".rail-it").forEach(b=>{ const on=b.id===id; b.classList.toggle("activo",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
