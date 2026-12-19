@@ -1350,7 +1350,9 @@ const NUBE = (() => {
   const PEND_ED = new Map();                // id -> editores elegidos que aún no se guardan
   const remoto = new Map();                 // id -> fila visible de la tabla auditorias
   const LEGADO = new Set();                 // auditorías anteriores: se quedan en la fila personal, sin cambios
-  let teniaEmpresas = false;
+  const LEGADO_DATOS = new Map();           // id -> copia guardada de cada auditoría anterior (para no perderla nunca)
+  const BORRAR = new Set();                 // ids que el usuario envió a la papelera con la ✕ (únicos que se pueden quitar)
+  let teniaEmpresas = false, recuperar = false;
 
   const $ = id => document.getElementById(id);
   const cfgOk = () => /^https:\/\/.+/.test(CONFIG.SUPABASE_URL) && !CONFIG.SUPABASE_URL.includes("TU-PROYECTO")
@@ -1684,14 +1686,30 @@ const NUBE = (() => {
         }
       }
       if (!sucio && !bloqueado) { estado("ok"); sincronizarAgenda(); }
+      if (recuperar) { recuperar = false; setTimeout(() => refrescar(), 0); }
     })().finally(() => { enCurso = null; });
     return enCurso;
   }
   async function guardarPersonal() {
     const p = { ...dbPropio() };
     const anteriores = (p.empresas || []).filter(e => LEGADO.has(e.id));
-    if (anteriores.length || teniaEmpresas) p.empresas = anteriores; else delete p.empresas;
-    const datos = await deshidratar(p), str = JSON.stringify(datos);
+    const presentes = new Set(anteriores.map(e => e.id)), conservar = [];
+    for (const id of [...LEGADO]) {
+      if (presentes.has(id)) continue;
+      const copia = LEGADO_DATOS.get(id);
+      if (BORRAR.has(id) && copia) {
+        // auditoría anterior eliminada con la ✕: se pasa a la tabla nueva y se envía a la papelera
+        const ins = await sb.from(TAB_AUD).insert({ id, owner: user.id, editores: [], datos: copia, version: 1 });
+        if (ins.error && ins.error.code !== "23505") throw ins.error;
+        const pa = await sb.rpc("auditoria_a_papelera", { p_id: id });
+        if (pa.error) throw pa.error;
+        BORRAR.delete(id); LEGADO.delete(id); LEGADO_DATOS.delete(id);
+      } else if (copia) conservar.push(copia);        // desapareció sola: se conserva tal como estaba
+    }
+    if (anteriores.length || conservar.length || teniaEmpresas) p.empresas = anteriores; else delete p.empresas;
+    const datos = await deshidratar(p);
+    if (conservar.length) datos.empresas = (datos.empresas || []).concat(conservar);
+    const str = JSON.stringify(datos);
     if (str === basePersonal) return;
     if (existe) {
       const { data, error } = await sb.from(TABLA).update({ datos, version: version + 1 })
@@ -1705,6 +1723,7 @@ const NUBE = (() => {
       existe = true; version = data[0].version;
     }
     basePersonal = str;
+    (datos.empresas || []).forEach(e => e && e.id && LEGADO_DATOS.set(e.id, e));
   }
   async function guardarAuditorias() {
     const db = dbPropio(); db.empresas = db.empresas || [];
@@ -1745,6 +1764,13 @@ const NUBE = (() => {
     }
     for (const [id, m] of [...META]) {
       if (vivos.has(id)) continue;
+      if (!BORRAR.has(id)) {
+        // Desapareció de este navegador sin que nadie la eliminara: no se toca en la nube y se vuelve a descargar
+        console.warn("Auditoría ausente en este navegador; se recupera de la nube:", id);
+        META.delete(id); remoto.delete(id); recuperar = true;
+        continue;
+      }
+      BORRAR.delete(id);
       if (m.owner === user.id) {
         // Nunca se borra de verdad: va a la papelera, con registro de quién y cuándo
         const { error } = await sb.rpc("auditoria_a_papelera", { p_id: id });
@@ -1855,7 +1881,7 @@ const NUBE = (() => {
     const { data, error } = await sb.from(TABLA).select("datos,version").eq("user_id", u.id).maybeSingle();
     if (error) { await fallarEntrada("No se pudieron cargar tus datos: " + error.message); return; }
     let nuevo = { auditores: [] }, fallos = 0;
-    LEGADO.clear(); teniaEmpresas = false;
+    LEGADO.clear(); LEGADO_DATOS.clear(); BORRAR.clear(); teniaEmpresas = false;
     if (data) {
       existe = true; version = data.version;
       const datos = data.datos || {};
@@ -1863,6 +1889,7 @@ const NUBE = (() => {
       (datos.empresas || []).forEach(e => e && e.id && LEGADO.add(e.id));
       const r = await hidratar(datos); nuevo = r.db; fallos = r.fallos;
       basePersonal = JSON.stringify(normalizar(datos, u.id));
+      (JSON.parse(basePersonal).empresas || []).forEach(e => e && e.id && LEGADO_DATOS.set(e.id, e));
     } else basePersonal = null;
     DB = Object.assign({}, nuevo); DB.empresas = (nuevo.empresas || []).slice();
     pantalla("cargando", "Cargando las auditorías del equipo…");
@@ -1976,8 +2003,9 @@ const NUBE = (() => {
     PAPELERA.delete(id);
   }
   const esAdmin = () => admin;
+  const pedirBorrado = id => { BORRAR.add(id); };
 
-  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar, listaPapelera, restaurar, eliminarDefinitiva, esAdmin,
+  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar, listaPapelera, restaurar, eliminarDefinitiva, esAdmin, pedirBorrado,
     enLectura: () => !!lectura, miNombre: () => equipo.miNombre, uid: () => user && user.id,
     usuarios: () => usuarios.slice(), nombreDe, infoAud, fijarEditores, perfilesEquipo,
     hidratarObj: async (obj, owner) => (await hidratar(obj, owner)).db,
@@ -2591,7 +2619,7 @@ function renderDash(){
         <div class="encargado${propia&&x.dueno?" yo":""}">Encargado: <b>${esc(x.encargado)}</b>${!propia?` <span>· solo lectura</span>`:!x.dueno?` <span>· puedes editarla</span>`:""}</div>
         ${x.editores&&x.editores.length?`<div class="encargado">También editan: <b>${x.editores.map(esc).join(", ")}</b></div>`:""}</div>
       <div class="meta">
-        ${esPesv(e)?'':`<span class="tag risk">Riesgo ${e.riesgo}</span>`}
+        ${esPesv(e)||!e.riesgo?'':`<span class="tag risk">Riesgo ${esc(e.riesgo)}</span>`}
         <span class="tag">${TX(e).setTxt(e)}</span>
         <span class="tag">${e.trab||'—'} trab.</span>
         ${e.estado==='cerrada'?'<span class="tag cerr">Cerrada</span>':''}
@@ -2642,6 +2670,7 @@ window.dupEmp=async function(id){
 window.delEmp=async function(id){
   if(!NUBE.infoAud(id).esDueno){ toast("Solo quien creó la auditoría puede eliminarla"); return; }
   if(!await preguntar("¿Enviar esta auditoría a la papelera? Dejará de verse en el panel. Los administradores pueden restaurarla.","Enviar a la papelera","Eliminar auditoría")) return;
+  NUBE.pedirBorrado(id);
   DB.empresas=DB.empresas.filter(e=>e.id!==id); save(); renderDash();
 };
 
@@ -2908,7 +2937,7 @@ function renderHead(){
         <div class="ah-eyebrow"><span class="sis-chip ${tipoDe(e)}">${TX(e).corto}</span><span class="est-chip ${cerr?'cerr':'curso'}">${cerr?'Finalizada':'En curso'}</span>${e.plan?`<span class="est-chip plan">Desde plan de auditoría</span>`:''}</div>
         <h2>${esc(e.razon)}</h2>
         <div class="facts">
-          ${esPesv(e)?'':`<span class="tag risk">Riesgo ${e.riesgo}</span>`}
+          ${esPesv(e)||!e.riesgo?'':`<span class="tag risk">Riesgo ${esc(e.riesgo)}</span>`}
           <span class="tag">NIT ${esc(e.nit||'—')}</span>
           <span class="tag">${TX(e).setTxt(e)}</span>
           <span class="tag">${e.trab||'—'} trabajadores</span>
@@ -3724,7 +3753,7 @@ function renderReport(){
 
   <div class="rep-sec" style="page-break-before:always">
     <h3>${esPesv(e)?'Lista de verificación del PESV — Resolución 40595 de 2022 · '+esc(TX(e).setTxt(e)):'Tabla de valores y calificación — Artículo 27 (Res. 0312 de 2019) · Decreto 1072 de 2015 (Libro 2 - Parte 2 - Título 4 - Capítulo 6)'}</h3>
-    <p style="font-size:11px;color:var(--muted)">Empresa: ${esc(e.razon)} · NIT ${esc(e.nit||'—')} · ${esPesv(e)?`${esc(e.veh||'—')} vehículos · ${esc(e.cond||'—')} conductores`:`Riesgo ${e.riesgo}`} · ${e.trab||'—'} trabajadores · Fecha ${esc(e.fecha||'—')}</p>
+    <p style="font-size:11px;color:var(--muted)">Empresa: ${esc(e.razon)} · NIT ${esc(e.nit||'—')} · ${esPesv(e)?`${esc(e.veh||'—')} vehículos · ${esc(e.cond||'—')} conductores`:`Riesgo ${esc(e.riesgo||"sin definir")}`} · ${e.trab||'—'} trabajadores · Fecha ${esc(e.fecha||'—')}</p>
     <table class="rep tabla-int">
       <thead><tr><th style="width:44px">${esPesv(e)?'Paso':'Ítem'}</th><th>${esPesv(e)?'Paso / criterio de verificación':'Estándar / requisito'}</th><th>${esPesv(e)?'Peso':'Valor'}</th><th>Cumple</th><th>No cumple</th><th>No aplica</th></tr></thead>
       <tbody>
