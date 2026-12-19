@@ -93,6 +93,8 @@
   .kpi.tot .n{color:var(--brand-2)}
   /* ---------- Informe gerencial ---------- */
   .rail-it[hidden]{display:none!important}
+  #bitHost td:nth-child(5){min-width:260px}
+  #bitHost td:nth-child(3){min-width:150px}
   .ger-acc{display:flex;gap:8px;flex-wrap:wrap}
   .ger-filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
   .ger-filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -857,6 +859,7 @@
     <button class="rail-it" style="--i:3" type="button" id="btnCal"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span class="rail-tx">Calendario</span></button>
     <button class="rail-it" style="--i:3" type="button" id="btnGerencial"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></span><span class="rail-tx">Informe gerencial</span></button>
     <button class="rail-it" style="--i:3" type="button" id="btnPapelera" hidden><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></span><span class="rail-tx">Papelera</span></button>
+    <button class="rail-it" style="--i:3" type="button" id="btnBitacora" hidden><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><span class="rail-tx">Bitácora</span></button>
     <button class="rail-it" style="--i:4" type="button" id="btnPerfil"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><span class="rail-tx">Perfiles de auditores</span></button>
     <span class="rail-sep" aria-hidden="true"></span>
     <button class="rail-it" style="--i:5" type="button" id="btnLogos"><span class="rail-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="rail-tx">Logos del informe</span></button>
@@ -911,6 +914,17 @@
       <p>Auditorías eliminadas por el equipo. Nada se borra de verdad hasta que un administrador lo decida. Abajo está el registro de quién hizo cada acción y cuándo.</p>
     </div><button class="btn sec sm" id="papRecargar" type="button">Actualizar</button></div>
     <div id="papHost"><div class="ger-sec ger-vacio">Cargando…</div></div>
+  </section>
+
+  <!-- ============ BITÁCORA (administradores) ============ -->
+  <section class="view" id="viewBitacora">
+    <button class="btn sec sm" id="bitBack" style="margin-bottom:14px">← Volver al panel</button>
+    <div class="dash-head"><div>
+      <h2 style="font-size:24px">Bitácora</h2>
+      <p>Registro automático de los cambios importantes en las auditorías: quién, qué y cuándo. Nadie lo puede modificar. Donde hay copia guardada, la auditoría se puede recuperar.</p>
+    </div><button class="btn sec sm" id="bitRecargar" type="button">Actualizar</button></div>
+    <div class="ger-filtros" id="bitFiltros"></div>
+    <div id="bitHost"><div class="ger-sec ger-vacio">Cargando…</div></div>
   </section>
 
   <!-- ============ CALENDARIO ============ -->
@@ -1269,7 +1283,7 @@
       <p>Un resumen de lo que cambió en la herramienta y de lo que viene.</p>
     </div>
     <div class="nov-body">
-      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></div><div><b>Informe gerencial</b><span>Nuevo en el menú: auditorías por consultor y por mes, resultado de las empresas y los hallazgos que más se repiten entre clientes. Se descarga en PowerPoint o el listado en Excel.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></div><div><b>Presentación de resultados</b><span>En el informe, «Descargar presentación» genera un PowerPoint editable para la reunión de cierre: resultado global, gráficas, hallazgos, plan de acción y conclusiones.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
+      <div><h3 class="nov-sec"><i></i>Ya disponible</h3><div class="nov-grid"><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div><div><b>Papelera y bitácora</b><span>La ✕ ya no borra: envía la auditoría a la papelera y los administradores pueden restaurarla. Los cambios importantes quedan registrados en una bitácora.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg></div><div><b>Informe gerencial</b><span>Nuevo en el menú: auditorías por consultor y por mes, resultado de las empresas y los hallazgos que más se repiten entre clientes. Se descarga en PowerPoint o el listado en Excel.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></div><div><b>Presentación de resultados</b><span>En el informe, «Descargar presentación» genera un PowerPoint editable para la reunión de cierre: resultado global, gráficas, hallazgos, plan de acción y conclusiones.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg></div><div><b>Plan de auditoría</b><span>Botón «+ Plan de auditoría»: registra empresa, fechas, horario, temas y equipo; el cronograma se calcula solo. Con «Hacer auditoría» el plan se convierte en la auditoría con todo precargado.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></div><div><b>Auditoría PESV</b><span>Entra desde el inicio a «Auditoría PESV»: 24 pasos de la Resolución 40595 de 2022 con su lista de verificación, por nivel básico, estándar o avanzado. Mismo equipo, calendario, actas e informe.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><b>Nueva página de inicio</b><span>La dirección principal es ahora la portada de Auditorías: desde ahí entras a SG-SST y a PESV.</span></div></div><div class="nov-it dest"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.2 1.5 4.6 4"/></svg></div><div><b>Auditorías compartidas</b><span>Al crear una auditoría nueva eliges qué compañeros podrán editarla después. Solo quien la crea puede eliminarla o cambiar esos permisos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><path d="M14.5 9h4"/><path d="M14.5 13h4"/></svg></div><div><b>Perfiles de todo el equipo</b><span>En «Equipo auditor» puedes agregar dos o más auditores, también perfiles de tus compañeros, con su firma y soportes.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div><div><b>Finalizadas por mes</b><span>«Auditorías finalizadas» las agrupa por mes, con la cantidad y el promedio de cumplimiento.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1.5 5 4 5 3-3 4.5-3 2 1 3.5 1"/><path d="M3 21h18"/></svg></div><div><b>Firmas al final del informe</b><span>Van en la última página, después del plan de acción y de los anexos.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></div><div><b>Menú más limpio</b><span>Logos, textos y respaldos están en «Configuración». Un clic en el logo te lleva a la portada.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14l2 4 2-4 2 4 2-4"/></svg></div><div><b>Word con imágenes</b><span>«Descargar Word» incluye logos, gráficas, fotos de evidencia y firmas. Ábrelo en Microsoft Word.</span></div></div><div class="nov-it"><div class="nov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1D71B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Lista de chequeo actualizada</b><span>El ítem 1.1.8 cita la Res. 3461 de 2025 (Comité de Convivencia, reuniones mensuales) y los 60 ítems tienen criterio y normatividad.</span></div></div></div></div>
       <div><h3 class="nov-sec"><i></i>Cómo compartir una auditoría nueva</h3>
         <div class="nov-pasos">
           <div class="nov-paso"><em>1</em><div><b>Crea la auditoría</b>Botón «+ Nueva auditoría», como siempre.</div></div>
@@ -1351,6 +1365,7 @@ const NUBE = (() => {
   const remoto = new Map();                 // id -> fila visible de la tabla auditorias
   const LEGADO = new Set();                 // auditorías anteriores: se quedan en la fila personal, sin cambios
   const LEGADO_DATOS = new Map();           // id -> copia guardada de cada auditoría anterior (para no perderla nunca)
+  const LEGADO_AVISADA = new Set();          // auditorías anteriores ya reportadas en la bitácora (una vez por sesión)
   const BORRAR = new Set();                 // ids que el usuario envió a la papelera con la ✕ (únicos que se pueden quitar)
   let teniaEmpresas = false, recuperar = false;
 
@@ -1509,7 +1524,7 @@ const NUBE = (() => {
     try {
       const [nom, otros, us, adm] = await Promise.all([sb.from("equipo").select("email,nombre"), sb.rpc("equipo_estados"), sb.rpc("equipo_usuarios"), sb.rpc("es_admin")]);
       admin = !adm.error && adm.data === true;
-      const bp = document.getElementById("btnPapelera"); if (bp) bp.hidden = !admin;
+      ["btnPapelera", "btnBitacora"].forEach(b => { const el = document.getElementById(b); if (el) el.hidden = !admin; });
       if (nom.error) throw nom.error;
       if (otros.error) throw otros.error;
       equipo.nombres = new Map((nom.data || []).map(r => [r.email.toLowerCase(), r.nombre]));
@@ -1704,7 +1719,10 @@ const NUBE = (() => {
         const pa = await sb.rpc("auditoria_a_papelera", { p_id: id });
         if (pa.error) throw pa.error;
         BORRAR.delete(id); LEGADO.delete(id); LEGADO_DATOS.delete(id);
-      } else if (copia) conservar.push(copia);        // desapareció sola: se conserva tal como estaba
+      } else if (copia) {                              // desapareció sola: se conserva tal como estaba
+        conservar.push(copia);
+        if (!LEGADO_AVISADA.has(id)) { LEGADO_AVISADA.add(id); avisarRecuperada(id, "Auditoría anterior «" + (copia.razon || id) + "» desapareció del navegador; se conservó en la nube"); }
+      }
     }
     if (anteriores.length || conservar.length || teniaEmpresas) p.empresas = anteriores; else delete p.empresas;
     const datos = await deshidratar(p);
@@ -1767,6 +1785,7 @@ const NUBE = (() => {
       if (!BORRAR.has(id)) {
         // Desapareció de este navegador sin que nadie la eliminara: no se toca en la nube y se vuelve a descargar
         console.warn("Auditoría ausente en este navegador; se recupera de la nube:", id);
+        avisarRecuperada(id, "Desapareció del navegador sin que nadie la eliminara; se volvió a descargar de la nube");
         META.delete(id); remoto.delete(id); recuperar = true;
         continue;
       }
@@ -1988,11 +2007,25 @@ const NUBE = (() => {
     const [pa, bi] = await Promise.all([
       sb.from(TAB_AUD).select("id,owner,eliminada_en,eliminada_por,razon:datos->>razon,nit:datos->>nit,fecha:datos->>fecha,tipo:datos->>tipo,set:datos->>set,estado:datos->>estado")
         .not("eliminada_en", "is", null).order("eliminada_en", { ascending: false }),
-      sb.from("auditorias_bitacora").select("auditoria_id,accion,empresa,owner,hecho_por,hecho_por_email,en").order("en", { ascending: false }).limit(80)
+      Promise.resolve({ data: [] })
     ]);
     if (pa.error) throw pa.error;
     return { items: (pa.data || []).map(r => ({ ...r, dueno: nombreDe(r.owner), por: r.eliminada_por ? nombreDe(r.eliminada_por) : "—" })),
              bitacora: bi.error ? [] : (bi.data || []).map(r => ({ ...r, dueno: nombreDe(r.owner), por: r.hecho_por ? nombreDe(r.hecho_por) : (r.hecho_por_email || "—") })) };
+  }
+  async function listaBitacora() {
+    if (!admin) return [];
+    let r = await sb.from("auditorias_bitacora").select("id,auditoria_id,accion,empresa,owner,hecho_por,hecho_por_email,en,detalle,tiene:copia->>id").order("en", { ascending: false }).limit(400);
+    if (r.error && r.error.code === "42703") r = await sb.from("auditorias_bitacora").select("id,auditoria_id,accion,empresa,owner,hecho_por,hecho_por_email,en").order("en", { ascending: false }).limit(400);
+    if (r.error) throw r.error;
+    return (r.data || []).map(x => ({ ...x, dueno: x.owner ? nombreDe(x.owner) : "—", por: x.hecho_por ? nombreDe(x.hecho_por) : (x.hecho_por_email || "—") }));
+  }
+  async function recuperarEvento(ev) {
+    const { data, error } = await sb.rpc("recuperar_desde_bitacora", { p_evento: ev }); if (error) throw error;
+    await refrescar(); return data;
+  }
+  function avisarRecuperada(id, detalle) {
+    try { sb.rpc("registrar_evento", { p_id: id, p_accion: "recuperada_auto", p_detalle: detalle }).then(() => {}, () => {}); } catch (_) { }
   }
   async function restaurar(id) {
     const { error } = await sb.rpc("auditoria_restaurar", { p_id: id }); if (error) throw error;
@@ -2005,7 +2038,7 @@ const NUBE = (() => {
   const esAdmin = () => admin;
   const pedirBorrado = id => { BORRAR.add(id); };
 
-  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar, listaPapelera, restaurar, eliminarDefinitiva, esAdmin, pedirBorrado,
+  return { iniciar, marcar, agendaEquipo, cargarEquipo, empresasEquipo, verInformeAjeno, salirLectura, refrescar, listaPapelera, listaBitacora, recuperarEvento, restaurar, eliminarDefinitiva, esAdmin, pedirBorrado,
     enLectura: () => !!lectura, miNombre: () => equipo.miNombre, uid: () => user && user.id,
     usuarios: () => usuarios.slice(), nombreDe, infoAud, fijarEditores, perfilesEquipo,
     hidratarObj: async (obj, owner) => (await hidratar(obj, owner)).db,
@@ -4228,7 +4261,43 @@ async function exportWord(){
 /* =====================================================================
    PAPELERA (solo administradores: ver, restaurar, eliminar definitivamente)
    ===================================================================== */
-const ACCION_TXT={papelera:"Envió a la papelera",restaurada:"Restauró",eliminada_definitiva:"Eliminó definitivamente"};
+const ACCION_TXT={creada:"Creó la auditoría",estado:"Cambió el estado",finalizada:"Finalizó la auditoría",reabierta:"Reabrió la auditoría",
+  editores:"Cambió quién puede editar",empresa:"Cambió nombre o NIT",papelera:"Envió a la papelera",restaurada:"Restauró de la papelera",
+  eliminada_definitiva:"Eliminó definitivamente",anterior_quitada:"Auditoría anterior salió de la lista",recuperada_auto:"La app recuperó una auditoría"};
+const ACCION_ALERTA=new Set(["papelera","eliminada_definitiva","anterior_quitada","recuperada_auto"]);
+const BIT={datos:null, accion:"todas", quien:"todos", texto:""};
+async function renderBitacora(){
+  const host=document.getElementById("bitHost"), fil=document.getElementById("bitFiltros");
+  if(!NUBE.esAdmin()){ fil.innerHTML=""; host.innerHTML=`<div class="ger-sec ger-vacio">Solo los administradores pueden ver la bitácora.</div>`; return; }
+  if(!BIT.datos){
+    host.innerHTML=`<div class="ger-sec ger-vacio">Cargando…</div>`;
+    try{ BIT.datos=await NUBE.listaBitacora(); }
+    catch(err){ console.error(err); host.innerHTML=`<div class="ger-sec ger-vacio">No se pudo cargar la bitácora. ${esc(err.message||"")}</div>`; return; }
+  }
+  const quienes=[...new Set(BIT.datos.map(b=>b.por))].sort((a,b)=>a.localeCompare(b,"es"));
+  const sel=(id,lbl,val,ops)=>`<label>${lbl}<select id="${id}">${ops.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  fil.innerHTML=sel("bitAcc","Acción",BIT.accion,[["todas","Todas"],["alertas","Solo alertas (borrados y recuperaciones)"],...Object.entries(ACCION_TXT)])+
+    sel("bitQuien","Quién",BIT.quien,[["todos","Todo el equipo"],...quienes.map(q=>[q,q])])+
+    `<label>Empresa<input id="bitTxt" type="search" placeholder="Buscar empresa" value="${esc(BIT.texto)}"></label>`;
+  document.getElementById("bitAcc").onchange=e=>{ BIT.accion=e.target.value; renderBitacora(); };
+  document.getElementById("bitQuien").onchange=e=>{ BIT.quien=e.target.value; renderBitacora(); };
+  document.getElementById("bitTxt").oninput=e=>{ BIT.texto=e.target.value; clearTimeout(BIT.t); BIT.t=setTimeout(()=>{ renderBitacora(); const i=document.getElementById("bitTxt"); i.focus(); i.setSelectionRange(i.value.length,i.value.length); },250); };
+  const t=BIT.texto.trim().toLowerCase();
+  const lista=BIT.datos.filter(b=>(BIT.accion==="todas"||(BIT.accion==="alertas"?ACCION_ALERTA.has(b.accion):b.accion===BIT.accion))
+    &&(BIT.quien==="todos"||b.por===BIT.quien)&&(!t||String(b.empresa||"").toLowerCase().includes(t)));
+  host.innerHTML=`<div class="ger-sec"><h3>${lista.length} evento(s)</h3><p class="sub">Se muestran los últimos 400 eventos. La bitácora empezó a registrar cuando se activó en la base de datos.</p>
+    ${lista.length?`<div style="overflow-x:auto"><table class="rep"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Empresa</th><th>Detalle</th><th>Dueño</th><th></th></tr></thead><tbody>
+    ${lista.map(b=>`<tr${ACCION_ALERTA.has(b.accion)?' style="background:#fdf3f2"':''}><td style="white-space:nowrap">${fechaHora(b.en)}</td><td>${esc(b.por)}</td>
+      <td><b${ACCION_ALERTA.has(b.accion)?' style="color:var(--no)"':''}>${ACCION_TXT[b.accion]||esc(b.accion)}</b></td><td>${esc(b.empresa||"—")}</td>
+      <td>${esc(b.detalle||"")}</td><td>${esc(b.dueno)}</td>
+      <td>${b.tiene?`<button class="btn sm" type="button" onclick="bitRecuperar(${Number(b.id)})">Recuperar</button>`:""}</td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="sub">No hay eventos con estos filtros.</p>`}</div>`;
+}
+window.bitRecuperar=async function(ev){
+  if(!await preguntar("¿Recuperar esta auditoría con la copia guardada en la bitácora? Volverá al panel de su dueño.","Recuperar","Recuperar auditoría")) return;
+  try{ await NUBE.recuperarEvento(ev); toast("Auditoría recuperada: ya aparece en el panel de su dueño"); BIT.datos=null; renderBitacora(); }
+  catch(err){ toast("No se pudo recuperar: "+(err.message||"")); }
+};
 const fechaHora=t=>{ if(!t) return "—"; const d=new Date(t); return d.toLocaleString("es-CO",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}); };
 async function renderPapelera(){
   const host=document.getElementById("papHost");
@@ -4247,12 +4316,7 @@ async function renderPapelera(){
       <button class="btn sec sm" type="button" onclick="papEliminar('${esc(r.id)}')">Eliminar definitivamente</button></td></tr>`).join("")}
     </tbody></table></div>`:`<p class="sub">La papelera está vacía.</p>`}
   </div>
-  <div class="ger-sec"><h3>Registro de acciones</h3>
-    <p class="sub">Últimas ${d.bitacora.length} acciones sobre auditorías. Este registro empezó cuando se activó la papelera.</p>
-    ${d.bitacora.length?`<div style="overflow-x:auto"><table class="rep"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Empresa</th><th>Dueño</th></tr></thead><tbody>
-    ${d.bitacora.map(b=>`<tr><td style="white-space:nowrap">${fechaHora(b.en)}</td><td>${esc(b.por)}</td><td>${ACCION_TXT[b.accion]||esc(b.accion)}</td><td>${esc(b.empresa||"—")}</td><td>${esc(b.dueno)}</td></tr>`).join("")}
-    </tbody></table></div>`:`<p class="sub">Aún no hay acciones registradas.</p>`}
-  </div>`;
+  <p class="sub">El historial completo de cambios está en <a href="#" onclick="showView('viewBitacora');return false">Bitácora</a>.</p>`;
 }
 window.papRestaurar=async function(id){
   try{ await NUBE.restaurar(id); toast("Auditoría restaurada: ya aparece en el panel de su dueño"); renderPapelera(); }
@@ -4488,6 +4552,7 @@ function showView(id){
   if(id==="viewLogos")renderLogos();
   if(id==="viewCal")renderCal();
   if(id==="viewPapelera") renderPapelera();
+  if(id==="viewBitacora"){ BIT.datos=null; renderBitacora(); }
   if(id==="viewGerencial"){ renderGerencial(); Promise.resolve(NUBE.cargarEquipo(true)).then(()=>{ if(document.getElementById("viewGerencial").classList.contains("active")) renderGerencial(); }); }
   if(id==="viewTextos")renderTextos();
 }
@@ -4636,6 +4701,9 @@ document.getElementById("btnGerencial").onclick=()=>showView("viewGerencial");
 document.getElementById("btnPapelera").onclick=()=>showView("viewPapelera");
 document.getElementById("papBack").onclick=()=>showView("viewDash");
 document.getElementById("papRecargar").onclick=()=>renderPapelera();
+document.getElementById("btnBitacora").onclick=()=>showView("viewBitacora");
+document.getElementById("bitBack").onclick=()=>showView("viewDash");
+document.getElementById("bitRecargar").onclick=()=>{ BIT.datos=null; renderBitacora(); };
 document.getElementById("gerBack").onclick=()=>showView("viewDash");
 
 // Perfil → Google Calendar
@@ -4739,7 +4807,7 @@ document.addEventListener("keydown",ev=>{ const bg=document.getElementById("evBg
     else { ind.style.width=""; ind.style.transform=`translateY(${a.offsetTop}px)`; }
     ind.style.opacity=1;
   }
-  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewGerencial:"btnGerencial",viewPapelera:"btnPapelera",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
+  const VISTA={viewDash:"btnHome",viewAudit:"btnHome",viewReport:"btnHome",viewCal:"btnCal",viewGerencial:"btnGerencial",viewPapelera:"btnPapelera",viewBitacora:"btnBitacora",viewPerfil:"btnPerfil",viewLogos:"btnLogos",viewTextos:"btnTextos"};
   window.marcarRail=function(vista){
     const id=VISTA[vista];
     rail.querySelectorAll(".rail-it").forEach(b=>{ const on=b.id===id; b.classList.toggle("activo",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
