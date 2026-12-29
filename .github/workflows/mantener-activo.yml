@@ -1,0 +1,31 @@
+# Evita que Supabase pause el proyecto gratuito por falta de uso.
+# Una vez al día hace una consulta mínima, sin iniciar sesión: la base responde vacío
+# (no se lee ningún dato), pero cuenta como actividad.
+name: Mantener activa la base de datos
+
+on:
+  schedule:
+    - cron: "17 13 * * *"     # todos los días, 8:17 a. m. hora de Colombia
+  workflow_dispatch:           # también se puede correr a mano desde la pestaña Actions
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sst.html
+          sparse-checkout-cone-mode: false
+      - name: Consultar la base
+        run: |
+          URL=$(grep -o 'SUPABASE_URL: *"[^"]*"' sst.html | head -1 | sed 's/.*"\(.*\)"/\1/')
+          KEY=$(grep -o 'SUPABASE_ANON_KEY: *"[^"]*"' sst.html | head -1 | sed 's/.*"\(.*\)"/\1/')
+          test -n "$URL" && test -n "$KEY" || { echo "No se encontró la configuración de Supabase en sst.html"; exit 1; }
+          CODIGO=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/auditorias?select=id&limit=1" \
+                    -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "Respuesta de Supabase: $CODIGO"
+          if [ "$CODIGO" != "200" ]; then
+            echo "::error::La base no respondió bien ($CODIGO). Puede estar pausada: entra a supabase.com y usa «Resume project»."
+            exit 1
+          fi
